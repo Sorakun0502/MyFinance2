@@ -23,6 +23,7 @@ namespace MyFinance
 		public MainWindow()
 		{
 			InitializeComponent();
+			int i = 1;
 		}
 	}
 }
