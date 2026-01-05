@@ -24,6 +24,7 @@ namespace MyFinance
 		{
 			InitializeComponent();
 			int i = 1;
+			i = 2;
 		}
 	}
 }
