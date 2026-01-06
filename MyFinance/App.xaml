@@ -7,9 +7,28 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <materialDesign:BundledTheme BaseTheme="Light" PrimaryColor="DeepPurple" SecondaryColor="Lime" />
+                <materialDesign:BundledTheme BaseTheme="Light" PrimaryColor="Indigo" SecondaryColor="Lime" />
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <!-- Radialer Gradient nach links geneigt -->
+            <RadialGradientBrush x:Key="PrimaryRadialGradient" 
+                                 Center="0.35,0.5" 
+                                 RadiusX="0.8" 
+                                 RadiusY="0.8"
+                                 GradientOrigin="0.35,0.5">
+                <GradientStop Color="#1852AC" Offset="0"/>
+                <GradientStop Color="#000813" Offset="1"/>
+            </RadialGradientBrush>
+
+            <!-- Standard-Style für alle Windows -->
+            <Style TargetType="Window">
+                <Setter Property="Background" Value="{StaticResource PrimaryRadialGradient}"/>
+                <Setter Property="FontFamily" Value="Helvetica"/>
+            </Style>
+            <Style TargetType="Page">
+                <Setter Property="Background" Value="{StaticResource PrimaryRadialGradient}"/>
+                <Setter Property="FontFamily" Value="Helvetica"/>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
