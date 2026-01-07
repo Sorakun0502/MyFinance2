@@ -21,11 +21,12 @@
             </RadialGradientBrush>
 
             <!-- Standard-Style für alle Windows -->
-            <Style TargetType="Window">
+            <Style TargetType="Window" BasedOn="{StaticResource {x:Type Window}}">
                 <Setter Property="Background" Value="{StaticResource PrimaryRadialGradient}"/>
                 <Setter Property="FontFamily" Value="Helvetica"/>
             </Style>
-            <Style TargetType="Page">
+
+            <Style TargetType="Page" BasedOn="{StaticResource {x:Type Page}}">
                 <Setter Property="Background" Value="{StaticResource PrimaryRadialGradient}"/>
                 <Setter Property="FontFamily" Value="Helvetica"/>
             </Style>

@@ -23,8 +23,18 @@ namespace MyFinance
 		public MainWindow()
 		{
 			InitializeComponent();
-			int i = 1;
-			i = 3;
+		}
+
+		private void Avatar_MouseDown(object sender, MouseButtonEventArgs e)
+		{
+			throw new NotImplementedException();
+		}
+
+		private void Window_Loaded(object sender, RoutedEventArgs e)
+		{
+			this.Visibility = Visibility.Hidden;
+			LoginScreen login = new LoginScreen(this);
+			login.Show();
 		}
 	}
 }

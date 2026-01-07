@@ -19,9 +19,25 @@ namespace MyFinance
 	/// </summary>
 	public partial class LoginScreen : Window
 	{
-		public LoginScreen()
+		MainWindow window;
+		bool MaindowVisible;
+		public LoginScreen(MainWindow mainWindow)
 		{
 			InitializeComponent();
+			window = mainWindow;
+		}
+
+		private void Window_Closed(object sender, EventArgs e)
+		{
+			if(!MaindowVisible)
+				window.Close();
+		}
+
+		private void LoginButton_Click(object sender, RoutedEventArgs e)
+		{
+			MaindowVisible = true;
+			window.Show();
+			this.Close();
 		}
 	}
 }
