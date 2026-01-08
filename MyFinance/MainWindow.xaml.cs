@@ -1,17 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace MyFinance
 {
@@ -20,9 +9,11 @@ namespace MyFinance
 	/// </summary>
 	public partial class MainWindow : Window
 	{
-		public MainWindow()
+		LoginScreen _loginScreen;
+		public MainWindow(LoginScreen loginScreen)
 		{
 			InitializeComponent();
+			_loginScreen = loginScreen;
 		}
 
 		private void Avatar_MouseDown(object sender, MouseButtonEventArgs e)
@@ -32,9 +23,12 @@ namespace MyFinance
 
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			this.Visibility = Visibility.Hidden;
-			LoginScreen login = new LoginScreen(this);
-			login.Show();
+			
+		}
+
+		private void Window_Closed(object sender, EventArgs e)
+		{
+			_loginScreen.Close();
 		}
 	}
 }

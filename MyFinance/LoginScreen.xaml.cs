@@ -1,16 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace MyFinance
 {
@@ -19,25 +9,55 @@ namespace MyFinance
 	/// </summary>
 	public partial class LoginScreen : Window
 	{
-		MainWindow window;
-		bool MaindowVisible;
-		public LoginScreen(MainWindow mainWindow)
+		public LoginScreen()
 		{
 			InitializeComponent();
-			window = mainWindow;
 		}
 
 		private void Window_Closed(object sender, EventArgs e)
 		{
-			if(!MaindowVisible)
-				window.Close();
+
 		}
 
 		private void LoginButton_Click(object sender, RoutedEventArgs e)
 		{
-			MaindowVisible = true;
-			window.Show();
-			this.Close();
+			string user = UsernameTextBox.Text;
+			string password = PasswordBox.Password;
+
+			bool isValidLogin = DatabaseHelper.ValidateLogin(user, password);
+
+			if (isValidLogin)
+			{
+				MainWindow mainWindow = new MainWindow(this);
+				mainWindow.Show();
+				this.Visibility = Visibility.Collapsed;
+			}
+		}
+
+		private void RegisterNewUser_Click(object sender, RoutedEventArgs e)
+		{
+			Login.Visibility = Visibility.Collapsed;
+			Register.Visibility = Visibility.Visible;
+		}
+
+		private void BackToLogin_Click(object sender, RoutedEventArgs e)
+		{
+			Register.Visibility = Visibility.Collapsed;
+			Login.Visibility = Visibility.Visible;
+		}
+
+		private void RegisterButton_Click(object sender, RoutedEventArgs e)
+		{
+			bool isSucess = false;
+			string username = UsernameTextBoxRegister.Text;	
+			string password = PasswordBoxRegister.Password;
+			string confimpassword = ConfirmPasswordBox.Password;
+			if (password == confimpassword)
+				isSucess = DatabaseHelper.CreateUser(username, password);
+			else
+				MessageBox.Show("Passwörter stimmen nicht überein!", "Warnung", MessageBoxButton.OK, MessageBoxImage.Warning);
+			if(isSucess)
+				MessageBox.Show("Benutzerkonto erfolgreich angelegt.","Erfolg",MessageBoxButton.OK, MessageBoxImage.Information);
 		}
 	}
 }

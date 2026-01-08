@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:MyFinance"
         mc:Ignorable="d"
         Title="MyFinance - Login" 
-        Height="680" 
+        Height="760" 
         Width="400"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
@@ -16,7 +16,7 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="700"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
@@ -25,7 +25,8 @@
                            Margin="40"
                            Padding="40"
                            VerticalAlignment="Center"
-                           Background="Transparent">
+                           Background="Transparent"
+                           x:Name="Login">
             <StackPanel>
                 <!-- Profile Icon -->
                 <Border Background="#B0B0B0"
@@ -91,21 +92,133 @@
                        Margin="0,0,0,15"
                        Click="LoginButton_Click"/>
 
-                <!-- Forgot Password Link -->
-                <Button Content="Passwort vergessen?"
+                <!-- Register new user Link -->
+                <Button Content="Registrieren"
                        Style="{StaticResource MaterialDesignFlatButton}"
                        Foreground="#B0B0B0"
                        HorizontalAlignment="Center"
-                       FontSize="12"/>
+                       FontSize="12"
+                       Click="RegisterNewUser_Click"/>
             </StackPanel>
         </materialDesign:Card>
 
+        <Grid Grid.Row="0" Visibility="Collapsed" x:Name="Register">
+            <Grid>
+
+                <!-- Register Card -->
+                <materialDesign:Card
+                       Margin="40"
+                       Padding="40"
+                       VerticalAlignment="Center"
+                       Background="Transparent">
+                    <StackPanel>
+                        <!-- Profile Icon -->
+                        <Border Background="#4CAF50"
+                    Width="100"
+                    Height="100"
+                    CornerRadius="50"
+                    Margin="0,0,0,30"
+                    HorizontalAlignment="Center">
+                            <materialDesign:PackIcon Kind="AccountPlus"
+                                       Width="60"
+                                       Height="60"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"/>
+                        </Border>
+
+                        <!-- Title -->
+                        <TextBlock Text="Registrieren"
+                      FontSize="28"
+                      FontWeight="Bold"
+                      Foreground="White"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,40"/>
+
+                        <!-- Username Field -->
+                        <TextBox x:Name="UsernameTextBoxRegister"
+                    materialDesign:HintAssist.Hint="Benutzername"
+                    Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                    Foreground="White"
+                    Margin="0,0,0,20"
+                    FontSize="16"
+                    materialDesign:TextFieldAssist.UnderlineBrush="White">
+                            <TextBox.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"/>
+                                </Style>
+                            </TextBox.Resources>
+                        </TextBox>
+
+                        <!-- Password Field -->
+                        <PasswordBox x:Name="PasswordBoxRegister"
+                        materialDesign:HintAssist.Hint="Passwort"
+                        Style="{StaticResource MaterialDesignOutlinedPasswordBox}"
+                        Foreground="White"
+                        Margin="0,0,0,20"
+                        FontSize="16"
+                        materialDesign:TextFieldAssist.UnderlineBrush="White">
+                            <PasswordBox.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"/>
+                                </Style>
+                            </PasswordBox.Resources>
+                        </PasswordBox>
+
+                        <!-- Confirm Password Field -->
+                        <PasswordBox x:Name="ConfirmPasswordBox"
+                        materialDesign:HintAssist.Hint="Passwort bestätigen"
+                        Style="{StaticResource MaterialDesignOutlinedPasswordBox}"
+                        Foreground="White"
+                        Margin="0,0,0,30"
+                        FontSize="16"
+                        materialDesign:TextFieldAssist.UnderlineBrush="White">
+                            <PasswordBox.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"/>
+                                </Style>
+                            </PasswordBox.Resources>
+                        </PasswordBox>
+
+                        <!-- Register Button -->
+                        <Button Content="Registrieren"
+                   Style="{StaticResource MaterialDesignRaisedButton}"
+                   Background="#4CAF50"
+                   Foreground="White"
+                   Height="45"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Margin="0,0,0,15"
+                   Click="RegisterButton_Click"/>
+
+                        <!-- Back to Login Link -->
+                        <StackPanel Orientation="Horizontal" 
+                      HorizontalAlignment="Center"
+                      Margin="0,10,0,0">
+                            <TextBlock Text="Bereits registriert?"
+                         Foreground="#B0B0B0"
+                         FontSize="12"
+                         VerticalAlignment="Center"
+                         Margin="0,0,5,0"/>
+                            <Button Content="Zum Login"
+                       Style="{StaticResource MaterialDesignFlatButton}"
+                       Foreground="White"
+                       FontSize="12"
+                       Padding="5,0"
+                       Click="BackToLogin_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </materialDesign:Card>
+            </Grid>
+        </Grid>
         <!-- Footer -->
         <TextBlock Grid.Row="1"
                   Text="MyFinance © 2026"
                   Foreground="#666"
                   HorizontalAlignment="Center"
+                   VerticalAlignment="Bottom"
                   Margin="0,0,0,20"
                   FontSize="12"/>
     </Grid>
+    
 </Window>
