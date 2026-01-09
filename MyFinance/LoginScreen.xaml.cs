@@ -1,6 +1,8 @@
-﻿using System;
+﻿using MyFinance.Models;
+using System;
 using System.Windows;
 using System.Windows.Controls;
+using MyFinance.Repositories;
 
 namespace MyFinance
 {
@@ -9,10 +11,12 @@ namespace MyFinance
 	/// </summary>
 	public partial class LoginScreen : Window
 	{
-		public LoginScreen()
+		UserRepsository repo = new UserRepsository();
+        public LoginScreen()
 		{
 			InitializeComponent();
-		}
+			
+        }
 
 		private void Window_Closed(object sender, EventArgs e)
 		{
@@ -24,14 +28,16 @@ namespace MyFinance
 			string user = UsernameTextBox.Text;
 			string password = PasswordBox.Password;
 
-			bool isValidLogin = DatabaseHelper.ValidateLogin(user, password);
-
-			if (isValidLogin)
+			if (repo.ValidateLogin(user, password))
 			{
-				MainWindow mainWindow = new MainWindow(this);
-				mainWindow.Show();
+				User validUser = repo.GetUserByName(user);
+
+				UserSession.Login(validUser);
+
+                MainWindow mainWindow = new MainWindow(this);
 				this.Visibility = Visibility.Collapsed;
-			}
+				mainWindow.Show();
+            }
 		}
 
 		private void RegisterNewUser_Click(object sender, RoutedEventArgs e)
@@ -48,13 +54,14 @@ namespace MyFinance
 
 		private void RegisterButton_Click(object sender, RoutedEventArgs e)
 		{
-			bool isSucess = false;
+			UserRepsository userRepsository = new UserRepsository();
+            bool isSucess = false;
 			string username = UsernameTextBoxRegister.Text;	
 			string password = PasswordBoxRegister.Password;
 			string confimpassword = ConfirmPasswordBox.Password;
 			if (password == confimpassword)
-				isSucess = DatabaseHelper.CreateUser(username, password);
-			else
+				isSucess = userRepsository.CreateUser(username, password);
+            else
 				MessageBox.Show("Passwörter stimmen nicht überein!", "Warnung", MessageBoxButton.OK, MessageBoxImage.Warning);
 			if(isSucess)
 				MessageBox.Show("Benutzerkonto erfolgreich angelegt.","Erfolg",MessageBoxButton.OK, MessageBoxImage.Information);

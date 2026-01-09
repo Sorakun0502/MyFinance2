@@ -6,7 +6,7 @@ using System.Windows;
 
 namespace MyFinance
 {
-	static class DatabaseHelper
+	static class Login_DatabaseHelper
 	{
 
 		private static string ConnectionString = "Host=aws-1-eu-west-1.pooler.supabase.com;Database=postgres;Username=postgres.kwcqjsulounnrkzovcot;Password=Myfinancedb123;SSL Mode=Require;Trust Server Certificate=true;Timeout=30;";
@@ -71,7 +71,7 @@ namespace MyFinance
 		}
 		public static bool ValidateLogin(string username, string password)
 		{
-			if(string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 				return false;
 			try
 			{
@@ -100,7 +100,7 @@ namespace MyFinance
 		}
 		public static bool CreateUser(string username, string password)
 		{
-			if(string.IsNullOrEmpty (username) || string.IsNullOrEmpty(password))
+			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 			{
 				MessageBox.Show("Benutzername und Passwort sind erforderlich!", "Validierungsfehler", MessageBoxButton.OK, MessageBoxImage.Warning);
 				return false;
