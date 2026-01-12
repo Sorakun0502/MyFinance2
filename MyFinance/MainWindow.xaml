@@ -325,7 +325,7 @@
                                Margin="10,0,0,0"
                                Background="Transparent" Grid.RowSpan="2"
                                BorderBrush="#1A1A2E" BorderThickness="2">
-                <StackPanel>
+                <StackPanel Cursor="">
                     <!-- Menu Header -->
                     <TextBlock Text="Sparziele"
                               FontSize="16"
@@ -337,42 +337,7 @@
                     <Separator Background="#333" Margin="0,0,0,10" />
 
                     <!-- Menu Items -->
-                    <Button Content="Konton ändern"
-                          Style="{StaticResource MaterialDesignFlatButton}"
-                          Foreground="White"
-                          HorizontalContentAlignment="Left"
-                          Padding="20,15"
-                          Margin="5" />
-
-                    <Button Content="Statistiken"
-                          Style="{StaticResource MaterialDesignFlatButton}"
-                          Foreground="White"
-                          HorizontalContentAlignment="Left"
-                          Padding="20,15"
-                          Margin="5" />
-
-                    <Button Content="Einführen"
-                          Style="{StaticResource MaterialDesignFlatButton}"
-                          Foreground="White"
-                          HorizontalContentAlignment="Left"
-                          Padding="20,15"
-                          Margin="5" />
-
-                    <Button Content="Payments"
-                          Style="{StaticResource MaterialDesignFlatButton}"
-                          Foreground="White"
-                          HorizontalContentAlignment="Left"
-                          Padding="20,15"
-                          Margin="5" />
-
-                    <Separator Background="#333" Margin="0,10" />
-
-                    <Button Content="Abmelden"
-                          Style="{StaticResource MaterialDesignFlatButton}"
-                          Foreground="#FF6B6B"
-                          HorizontalContentAlignment="Left"
-                          Padding="20,15"
-                          Margin="5" />
+                    
                 </StackPanel>
             </materialDesign:Card>
         </Grid>

@@ -29,11 +29,7 @@ namespace MyFinance
 			TransactionRespitory transactionRespitory = new TransactionRespitory();
 			var transactions = transactionRespitory.GetTransactionByUser(UserSession.UserId);
 			RecentTransactions.Clear();
-			foreach (var transaction in transactions)
-			{
-				RecentTransactions.Add(transaction);
-			}
-			RecentTransactionsList.ItemsSource = RecentTransactions;
+
         }	
 
         private void Avatar_MouseDown(object sender, MouseButtonEventArgs e)
@@ -61,5 +57,10 @@ namespace MyFinance
             TransactionRespitory transactionRespitory = new TransactionRespitory();
 			transactionRespitory.AddTransaction(UserSession.UserId,recieverSender, (decimal)amount, note, isIncome);
         }
-	}
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+    }
 }
