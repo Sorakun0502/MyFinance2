@@ -7,7 +7,7 @@ namespace MyFinance.Repositories
 	static class DatabaseHelper
 	{
 		private static readonly string ConnectionString = "Host=aws-1-eu-west-1.pooler.supabase.com;Database=postgres;Username=postgres.kwcqjsulounnrkzovcot;Password=Myfinancedb123;SSL Mode=Require;Trust Server Certificate=true;Timeout=30;";
-
+		
 		public static NpgsqlConnection GetConnection()
 		{
 			return new NpgsqlConnection(ConnectionString);

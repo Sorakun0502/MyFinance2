@@ -3,8 +3,10 @@ using Npgsql;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace MyFinance.Repositories
 {
@@ -103,6 +105,12 @@ namespace MyFinance.Repositories
                         }
                     }
                 }
+
+                return transactions;
+            }
+            catch(Exception ex)
+            {
+                throw new InvalidOperationException("Fehler beim holen der Transaktion. " + ex.Message);
             }
         }
     }

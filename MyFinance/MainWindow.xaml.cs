@@ -24,7 +24,19 @@ namespace MyFinance
             RecentTransactions = new ObservableCollection<TransactionListItem>();
         }
 
-		private void Avatar_MouseDown(object sender, MouseButtonEventArgs e)
+		public void LoadRecentTransactions()
+		{
+			TransactionRespitory transactionRespitory = new TransactionRespitory();
+			var transactions = transactionRespitory.GetTransactionByUser(UserSession.UserId);
+			RecentTransactions.Clear();
+			foreach (var transaction in transactions)
+			{
+				RecentTransactions.Add(transaction);
+			}
+			RecentTransactionsList.ItemsSource = RecentTransactions;
+        }	
+
+        private void Avatar_MouseDown(object sender, MouseButtonEventArgs e)
 		{
 			throw new NotImplementedException();
 		}

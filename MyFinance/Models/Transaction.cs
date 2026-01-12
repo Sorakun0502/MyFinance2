@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MyFinance.Models
 {
@@ -13,7 +9,7 @@ namespace MyFinance.Models
 		public string ReceiverSender { get; set; }
 		public decimal Amount { get; set; }
 		public string Notes { get; set; }
-		public bool IsIncome { get; set { IsIncome => Amount > 0 ? true : false } }
+		public bool IsIncome { get { return Amount > 0; } }
 		public DateTime Date { get; set; }
 	}
 }

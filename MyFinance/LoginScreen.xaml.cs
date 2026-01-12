@@ -37,6 +37,8 @@ namespace MyFinance
                 MainWindow mainWindow = new MainWindow(this);
 				this.Visibility = Visibility.Collapsed;
 				mainWindow.Show();
+
+				
             }
 		}
 

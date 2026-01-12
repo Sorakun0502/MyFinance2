@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace MyFinance.Models
 {
-    public class UserSession
+    public static class UserSession
     {
         public static User CurrentUser { get; set; }
         public static int UserId => CurrentUser != null ? CurrentUser.UserID : -1;
