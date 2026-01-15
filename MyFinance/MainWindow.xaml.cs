@@ -1,11 +1,6 @@
 ﻿using MyFinance.Models;
-using MyFinance.Repositories;
 using MyFinance.Pages;
 using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.Reflection;
 using System.Windows;
 using System.Windows.Input;
 
@@ -27,12 +22,13 @@ namespace MyFinance
 				this.Close();
 				return;
 			}
+			Application.Current.MainWindow = this;
             _loginScreen = loginScreen;
 			ContentFrame.Navigate(new MainWindowPage());
         }
         private void Avatar_MouseDown(object sender, MouseButtonEventArgs e)
 		{
-			throw new NotImplementedException();
+			ContentFrame.Navigate(new ProfilePage());
 		}
 
 		private void Window_Closed(object sender, EventArgs e)
