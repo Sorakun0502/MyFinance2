@@ -22,10 +22,10 @@ namespace MyFinance.Pages
     public partial class NeuesSparzielPage : Page
     {
         private readonly SparPlaner _sparPlaner;
-        public NeuesSparzielPage(SparPlaner sparPlaner)
+        public NeuesSparzielPage()
         {
             InitializeComponent();
-            _sparPlaner = sparPlaner;
+            
         }
 
         private void TextBox_GotFocus(object sender, RoutedEventArgs e)
@@ -80,11 +80,17 @@ namespace MyFinance.Pages
             _sparPlaner.SparzieleListe.Add(neuesSparziel);
 
             // 5. Zurück zur SparPlaner-Seite
-            NavigationService.GoBack();
+            if (NavigationService!= null && NavigationService.CanGoBack)
+            {
+                NavigationService.GoBack();
+            }
         }
         private void AbbrechenButton_Click( object sender, RoutedEventArgs e )
         {
-            NavigationService.GoBack();
+            if (NavigationService != null && NavigationService.CanGoBack)
+            {
+                NavigationService.GoBack();
+            }
         }
     }
 

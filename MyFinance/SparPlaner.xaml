@@ -30,7 +30,7 @@
         <!-- ========================= -->
         <!-- ZEILE 0: ZURÜCK BUTTON -->
         <!-- ========================= -->
-        <Button Grid.Row="0" Grid.Column="0" Content="Zurück" Background="Transparent" Foreground="White" Padding="10,5" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+        <Button Grid.Row="0" Grid.Column="0" Content="Zurück" Background="Transparent" Foreground="White" Padding="10,5" HorizontalAlignment="Left" Margin="0,0,0,10" Click="Zurueck_Click"/>
         <!-- ========================= -->
         <!-- ZEILE 1: ÜBERSCHRIFTEN -->
         <!-- ========================= -->

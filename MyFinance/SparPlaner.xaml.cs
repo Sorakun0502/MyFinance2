@@ -60,16 +60,18 @@ namespace MyFinance
 
         private void NeuesSparzielButton_Click(object sender, RoutedEventArgs e)
         {
-            if (NavigationService != null)
-            {
-                // NeuesSparzielPage erzeugen, this übergeben
-                NeuesSparzielPage page = new NeuesSparzielPage(_sparPlaner);
-                NavigationService.Navigate(page);
-            }
-            else
-            {
-                MessageBox.Show("NavigationService ist nicht verfügbar!");
-            }
+            ((MainWindow)Application.Current.MainWindow).ContentFrame.NavigationService.Navigate(new NeuesSparzielPage());
+        }
+
+        private void OverlayFrame_Navigated(object sender, NavigationEventArgs e)
+        {
+            // OverlayFrame unsichtbar machen. 
+            
+        }
+
+        private void Zurueck_Click(object sender, RoutedEventArgs e)
+        {
+            ((MainWindow)Application.Current.MainWindow).ContentFrame.NavigationService.GoBack();
         }
     }
 }
