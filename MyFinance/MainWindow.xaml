@@ -9,6 +9,7 @@
         Title="MainWindow" Height="auto" Width="auto"
         Background="{StaticResource PrimaryRadialGradient}"
         Loaded="Window_Loaded" Closed="Window_Closed">
+
     <Window.Resources>
         <!-- Transaction Item Style -->
         <Style x:Key="TransactionItem" TargetType="Border">
