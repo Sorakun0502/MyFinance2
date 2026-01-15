@@ -9,7 +9,7 @@ namespace MyFinance.Models
 {
     public static class UserSession
     {
-        public static User CurrentUser { get; set; }
+        private static User CurrentUser { get; set; }
         public static int UserId => CurrentUser != null ? CurrentUser.UserID : -1;
         public static DateTime LoginTime { get; set; } 
 

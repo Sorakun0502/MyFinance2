@@ -2,33 +2,25 @@
 using Npgsql;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http.Headers;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 
 namespace MyFinance.Repositories
 {
     class TransactionRespitory
     {
-       /// <summary>
-       /// Adds a new transaction record for the specified user.
-       /// </summary>
-       /// <remarks>The sign of the <paramref name="amount"/> parameter is automatically adjusted based on
-       /// the value of <paramref name="IsIncome"/>. The transaction date is set to the current UTC time.</remarks>
-       /// <param name="userid">The unique identifier of the user to whom the transaction is associated.</param>
-       /// <param name="recieverSender">The name of the transaction's recipient or sender. Cannot be null, empty, or consist only of white-space
-       /// characters.</param>
-       /// <param name="amount">The monetary amount of the transaction. Must be greater than zero. The sign is determined by the value of
-       /// <paramref name="IsIncome"/>.</param>
-       /// <param name="notes">Optional notes or description for the transaction. Can be null.</param>
-       /// <param name="IsIncome">Indicates whether the transaction is an income. Set to <see langword="true"/> for income transactions;
-       /// otherwise, <see langword="false"/> for expenses.</param>
-       /// <returns>true if the transaction was successfully added; otherwise, false.</returns>
-       /// <exception cref="ArgumentException">Thrown when <paramref name="recieverSender"/> is null, empty, or consists only of white-space characters, or
-       /// when <paramref name="amount"/> is less than or equal to zero.</exception>
-       /// <exception cref="ApplicationException">Thrown when an error occurs while adding the transaction to the database.</exception>
+        /// <summary>
+        /// Adds a new transaction for the specified user to the database.
+        /// Validates input values, normalizes the amount based on income or expense,
+        /// and inserts the transaction with the current UTC timestamp.
+        /// Returns true if the transaction was successfully inserted.
+        /// </summary>
+        /// <param name="userid">The ID of the user owning the transaction.</param>
+        /// <param name="recieverSender">The sender or receiver of the transaction.</param>
+        /// <param name="amount">The transaction amount (will be normalized).</param>
+        /// <param name="notes">Optional notes for the transaction.</param>
+        /// <param name="IsIncome">Determines whether the transaction is income or expense.</param>
+        /// <returns>>True if the transaction was inserted successfully; otherwise false.</returns>
+        /// <exception cref="ArgumentException">Thrown when the sender/receiver is empty or the amount is less than or equal to zero.</exception>
+        /// <exception cref="ApplicationException">Thrown when an error occurs while inserting the transaction into the database.</exception>
         public bool AddTransaction(int userid, string recieverSender, decimal amount, string notes, bool IsIncome)
         {
             if(string.IsNullOrWhiteSpace(recieverSender))
@@ -82,23 +74,23 @@ namespace MyFinance.Repositories
                 {
                     conn.Open();
 
-                    string query = @"SELECT * FROM buchung WHERE user_id = @user_id ORDER BY DATE DESC";
+                    string query = @"SELECT * FROM buchung WHERE user_id = @user_id ORDER BY datum DESC";
 
                     using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                     {
-                        cmd.Parameters.AddWithValue("@user_id", UserSession.UserId);
+                        cmd.Parameters.AddWithValue("@user_id", userid);
                         using(NpgsqlDataReader reader = cmd.ExecuteReader())
                         {
                             while (reader.Read())
                             {
                                 transactions.Add(new Transaction
                                 {
-                                    TransactionId = reader.GetInt32(0),
-                                    Date = reader.GetDateTime(1),
-                                    Amount = reader.GetDecimal(2),
-                                    UserId = reader.GetInt32(3),
-                                    ReceiverSender = reader.GetString(4),
-                                    Notes = reader.GetString(5),
+                                    TransactionId = reader.GetInt32(reader.GetOrdinal("b_id")),
+                                    Date = reader.GetDateTime(reader.GetOrdinal("datum")),
+                                    Amount = reader.GetDecimal(reader.GetOrdinal("betrag")),
+                                    UserId = reader.GetInt32(reader.GetOrdinal("user_id")),
+                                    ReceiverSender = reader.GetString(reader.GetOrdinal("sender_reciever")),
+                                    Notes = reader.GetString(reader.GetOrdinal("notiz")),
                                     
                                 });
                             }
@@ -111,6 +103,32 @@ namespace MyFinance.Repositories
             catch(Exception ex)
             {
                 throw new InvalidOperationException("Fehler beim holen der Transaktion. " + ex.Message);
+            }
+        }
+        public decimal GetBalance(int userid)
+        {
+            decimal balance = 0;
+            try
+            {
+                using (NpgsqlConnection conn = DatabaseHelper.GetConnection())
+                {
+                    conn.Open();
+                    string query = @"SELECT SUM(betrag) as balance FROM buchung WHERE user_id = @user_id";
+                    using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@user_id", userid);
+                        object result = cmd.ExecuteScalar();
+                        if (result != DBNull.Value)
+                        {
+                            balance = Convert.ToDecimal(result);
+                        }
+                    }
+                }
+                return balance;
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException("Fehler beim holen des Kontostands. " + ex.Message);
             }
         }
     }

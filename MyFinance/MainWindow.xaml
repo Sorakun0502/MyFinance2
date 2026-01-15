@@ -6,9 +6,8 @@
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:local="clr-namespace:MyFinance"
         mc:Ignorable="d"
-        Title="MainWindow" Height="auto" Width="auto" 
-        Background="{StaticResource PrimaryRadialGradient}"
-        Loaded="Window_Loaded" Closed="Window_Closed">
+        Title="MainWindow" Height="auto" Width="auto"
+        Background="{StaticResource PrimaryRadialGradient}" Closed="Window_Closed">
 
     <Window.Resources>
         <!-- Transaction Item Style -->
@@ -20,327 +19,322 @@
         </Style>
     </Window.Resources>
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <Grid Grid.Row="0" Background="Transparent" Height="80">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-
-            <!-- User Icon & Title -->
-            <StackPanel Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center" Margin="20,0">
-                <Border Background="#B0B0B0"
+        <Grid Visibility="Visible">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Background="Transparent" Height="80">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <!-- User Icon & Title -->
+                <StackPanel Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center" Margin="20,0">
+                    <Border Background="#B0B0B0"
                         Width="50"
                         Height="50"
                         CornerRadius="25"
                         Margin="0,0,15,0"
                         MouseDown="Avatar_MouseDown">
-                    <materialDesign:PackIcon Kind="Account"
+                        <materialDesign:PackIcon Kind="Account"
                                            Width="30"
                                            Height="30"
                                            Foreground="White"
                                            VerticalAlignment="Center"
                                            HorizontalAlignment="Center" />
-                </Border>
-                <TextBlock Text="MyFinance"
+                    </Border>
+                    <TextBlock Text="MyFinance"
                           FontSize="32"
                           FontWeight="Bold"
                           Foreground="White"
-                          VerticalAlignment="Center" />
-            </StackPanel>
-            <!-- User Menu Button -->
-            <materialDesign:PopupBox Grid.Column="2"
+                          VerticalAlignment="Center" MouseLeftButtonDown="MyFinanceSign_LeftMouseButtonDown"/>
+                </StackPanel>
+                <!-- User Menu Button -->
+                <materialDesign:PopupBox Grid.Column="2"
                          PlacementMode="BottomAndAlignRightEdges"
                          VerticalAlignment="Center"
                          Margin="20,0"
                          StaysOpen="False"
                          Padding="0">
-                <materialDesign:PopupBox.ToggleContent>
-                    <materialDesign:PackIcon Kind="Menu" 
-                               Width="30" 
-                               Height="30" 
-                               Foreground="White"/>
-                </materialDesign:PopupBox.ToggleContent>
+                    <materialDesign:PopupBox.ToggleContent>
+                        <materialDesign:PackIcon Kind="Menu"
+                               Width="30"
+                               Height="30"
+                               Foreground="White" />
+                    </materialDesign:PopupBox.ToggleContent>
 
-                <materialDesign:PopupBox.PopupContent>
-                    <materialDesign:Card Background="#1A1A2E" 
+                    <materialDesign:PopupBox.PopupContent>
+                        <materialDesign:Card Background="#1A1A2E"
                             Padding="10"
                             UniformCornerRadius="5">
-                        <StackPanel Width="200">
-                            <Button Content="Sparplan"
+                            <StackPanel Width="200">
+                                <Button Content="Sparplan"
                         Style="{StaticResource MaterialDesignFlatButton}"
                         Foreground="White"
-                        HorizontalContentAlignment="Left"/>
-                            <Button Content="Finanzen"
+                        HorizontalContentAlignment="Left" Click="SparplanerButton_Click" />
+                                <Button Content="Finanzen"
                         Style="{StaticResource MaterialDesignFlatButton}"
                         Foreground="White"
-                        HorizontalContentAlignment="Left"/>
-                            <Separator Background="#333" Margin="5"/>
-                            <Button Content="Über"
+                        HorizontalContentAlignment="Left" />
+                                <Separator Background="#333" Margin="5" />
+                                <Button Content="Über"
                         Style="{StaticResource MaterialDesignFlatButton}"
                         Foreground="White"
-                        HorizontalContentAlignment="Left"/>
-                            <Button Content="Hilfe"
+                        HorizontalContentAlignment="Left" />
+                                <Button Content="Hilfe"
                         Style="{StaticResource MaterialDesignFlatButton}"
                         Foreground="White"
-                        HorizontalContentAlignment="Left"/>
-                        </StackPanel>
-                    </materialDesign:Card>
-                </materialDesign:PopupBox.PopupContent>
-            </materialDesign:PopupBox>
-        </Grid>
-        <!-- Main Content -->
-        <Grid Grid.Row="1" Margin="20">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="153*" />
-                <RowDefinition Height="443*" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="300" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="auto" />
-            </Grid.ColumnDefinitions>
+                        HorizontalContentAlignment="Left" />
+                            </StackPanel>
+                        </materialDesign:Card>
+                    </materialDesign:PopupBox.PopupContent>
+                </materialDesign:PopupBox>
+            </Grid>
+            <!-- Main Content -->
+            <Grid x:Name="MainScreenWindow" Grid.Row="1" Margin="20" Visibility="Visible">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="153*" />
+                    <RowDefinition Height="443*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
 
-            <!-- Left Sidebar - Overview -->
-            <materialDesign:Card Grid.Column="0"
+                <!-- Left Sidebar - Overview -->
+                <materialDesign:Card Grid.Column="0"
                                Padding="0"
                                Margin="0,0,10,0"
                                Background="Transparent" Grid.RowSpan="2"
                                BorderBrush="#1A1A2E" BorderThickness="2">
-                <StackPanel>
-                    <!-- Overview Header -->
-                    <TextBlock Text="Overview"
+                    <StackPanel>
+                        <!-- Overview Header -->
+                        <TextBlock Text="Overview"
                               FontSize="20"
                               FontWeight="Bold"
                               Foreground="White"
                               Margin="20,20,20,10" />
 
-                    <Separator Background="#1A1A2E" Margin="0,0,0,10" />
+                        <Separator Background="#1A1A2E" Margin="0,0,0,10" />
 
-                    <!-- Transaction List -->
-                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="250">
-                        <StackPanel Margin="20,0">
-                            <!-- Transaction Item 1 -->
-                            <Border Style="{StaticResource TransactionItem}" Background="#2D5F2D">
-                                <Grid>
-                                    <TextBlock Text="Muster Gmbh"
+                        <!-- RecentTransaction List -->
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Height="250">
+                            <StackPanel Margin="20,0,20,20">
+                                <ItemsControl ItemsSource="{Binding RecentTransactions}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource TransactionItem}" Background="#193c0b" Opacity="0.8">
+                                                <Grid>
+                                                    <TextBlock Text="{Binding ReceiverSender}"
+                                                    Foreground="White"
+                                                    FontWeight="SemiBold"
+                                                    HorizontalAlignment="Left" />
+                                                    <TextBlock Text="{Binding Amount}"
+                                                    Foreground="White"
+                                                    FontWeight="Bold"
+                                                    HorizontalAlignment="Right" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <Separator Background="#1A1A2E" Margin="0,20,0,10" />
+
+                        <!-- Second List -->
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Height="250">
+                            <StackPanel Margin="20,0,20,20">
+                                <!-- Transaction Item 3 -->
+                                <Border Style="{StaticResource TransactionItem}" Background="#193c0b" Opacity="0.8">
+                                    <Grid>
+                                        <TextBlock Text="Muster Gmbh"
                                              Foreground="White"
                                              FontWeight="SemiBold"
                                              HorizontalAlignment="Left" />
-                                    <TextBlock Text="1 500.99 €"
+                                        <TextBlock Text="1 500.99 €"
                                              Foreground="White"
                                              FontWeight="Bold"
                                              HorizontalAlignment="Right" />
-                                </Grid>
-                            </Border>
-
-                            <!-- Transaction Item 2 -->
-                            <Border Style="{StaticResource TransactionItem}" Background="#8B6914">
-                                <Grid>
-                                    <TextBlock Text="Lebensmittel_Joro"
+                                    </Grid>
+                                </Border>
+                                <!-- Transaction Item 4 -->
+                                <Border Style="{StaticResource TransactionItem}" Background="#4f0707">
+                                    <Grid>
+                                        <TextBlock Text="Lebensmittel_Joro"
                                              Foreground="White"
                                              FontWeight="SemiBold"
                                              HorizontalAlignment="Left" />
-                                    <TextBlock Text="24.99 €"
+                                        <TextBlock Text="24.99 €"
                                              Foreground="White"
                                              FontWeight="Bold"
                                              HorizontalAlignment="Right" />
-                                </Grid>
-                            </Border>
-                        </StackPanel>
-                    </ScrollViewer>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </StackPanel>
+                </materialDesign:Card>
 
-                    <Separator Background="#1A1A2E" Margin="0,20,0,10" />
+                <!-- Center Content -->
+                <Grid Grid.Column="1" Margin="10,0,10,0" Grid.RowSpan="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
 
-                    <!-- Second List -->
-                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="250">
-                        <StackPanel Margin="20,0,20,20">
-                            <!-- Transaction Item 3 -->
-                            <Border Style="{StaticResource TransactionItem}" Background="#2D5F2D">
-                                <Grid>
-                                    <TextBlock Text="Muster Gmbh"
-                                             Foreground="White"
-                                             FontWeight="SemiBold"
-                                             HorizontalAlignment="Left" />
-                                    <TextBlock Text="1 500.99 €"
-                                             Foreground="White"
-                                             FontWeight="Bold"
-                                             HorizontalAlignment="Right" />
-                                </Grid>
-                            </Border>
-
-                            <!-- Transaction Item 4 -->
-                            <Border Style="{StaticResource TransactionItem}" Background="#8B6914">
-                                <Grid>
-                                    <TextBlock Text="Lebensmittel_Joro"
-                                             Foreground="White"
-                                             FontWeight="SemiBold"
-                                             HorizontalAlignment="Left" />
-                                    <TextBlock Text="24.99 €"
-                                             Foreground="White"
-                                             FontWeight="Bold"
-                                             HorizontalAlignment="Right" />
-                                </Grid>
-                            </Border>
-                        </StackPanel>
-                    </ScrollViewer>
-                </StackPanel>
-            </materialDesign:Card>
-
-            <!-- Center Content -->
-            <Grid Grid.Column="1" Margin="10,0,10,0" Grid.RowSpan="2">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-
-                <!-- Balance Card -->
-                <materialDesign:Card Grid.Row="0"
+                    <!-- Balance Card -->
+                    <materialDesign:Card Grid.Row="0"
                                    Padding="30,20"
                                    Margin="0,0,0,20"
-                                   Background="#2D5F2D">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-                        <TextBlock Text="Kontostand"
+                                   Background="#193c0b"
+                                   Opacity="0.8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Kontostand"
                                  FontSize="18"
                                  Foreground="White"
                                  VerticalAlignment="Top"
                                  HorizontalAlignment="Center"
-                                 Grid.Row="0" />
-                        <TextBlock Text="-1297.96€"
+                                 Grid.Row="0"/>
+                            <TextBlock x:Name="BalanceTextBlock" Text="-1297.96€"
                                  FontSize="32"
                                  FontWeight="Bold"
                                  Foreground="White"
                                  VerticalAlignment="Center"
                                  HorizontalAlignment="Center"
                                  Grid.Row="1" />
-                    </Grid>
-                </materialDesign:Card>
+                        </Grid>
+                    </materialDesign:Card>
 
-                <!-- Chart Area -->
-                <materialDesign:Card Grid.Row="1"
+                    <!-- Chart Area -->
+                    <materialDesign:Card Grid.Row="1"
                                    Padding="20"
                                    Background="Transparent"
                                    BorderBrush="#1A1A2E"
                                    BorderThickness="2">
-                    <Grid>
-                        <!-- Placeholder for Chart -->
-                        <TextBlock Text="Chart Area"
+                        <Grid>
+                            <!-- Placeholder for Chart -->
+                            <TextBlock Text="Chart Area"
                                  FontSize="24"
                                  Foreground="#444"
                                  HorizontalAlignment="Center"
                                  VerticalAlignment="Center" />
-                    </Grid>
-                </materialDesign:Card>
+                        </Grid>
+                    </materialDesign:Card>
 
-                <!-- Input Form -->
-                <materialDesign:Card Grid.Row="2"
+                    <!-- Input Form -->
+                    <materialDesign:Card Grid.Row="2"
                                    Padding="30"
                                    Margin="0,20,0,0"
                                    Background="Transparent"
                                    BorderBrush="#1A1A2E" BorderThickness="2">
-                    <StackPanel>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="auto" />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
 
-                            <!-- Absender/Empfänger -->
-                            <TextBlock Grid.Row="0" Grid.Column="0"
+                                <!-- Absender/Empfänger -->
+                                <TextBlock Grid.Row="0" Grid.Column="0"
                                      Text="Absender/Empfänger :"
                                      Foreground="White"
                                      VerticalAlignment="Center"
                                      Margin="0,0,20,15" />
-                            <TextBox x:Name="RecieverSenderTextbox" Grid.Row="0" Grid.Column="1"
+                                <TextBox x:Name="RecieverSenderTextbox" Grid.Row="0" Grid.Column="1"
                                    Background="White"
                                    Margin="0,0,0,15"
                                    materialDesign:HintAssist.Hint="Name eingeben" />
 
-                            <!-- Betrag -->
-                            <TextBlock Grid.Row="1" Grid.Column="0"
+                                <!-- Betrag -->
+                                <TextBlock Grid.Row="1" Grid.Column="0"
                                      Text="Betrag :"
                                      Foreground="White"
                                      VerticalAlignment="Center"
                                      Margin="0,0,20,15" />
-                            <TextBox x:Name="AmountTextbox" Grid.Row="1" Grid.Column="1"
+                                <TextBox x:Name="AmountTextbox" Grid.Row="1" Grid.Column="1"
                                    Background="White"
                                    Margin="0,0,0,15"
                                    materialDesign:HintAssist.Hint="Betrag eingeben" />
 
-                            <!-- Notizen -->
-                            <TextBlock Grid.Row="2" Grid.Column="0"
+                                <!-- Notizen -->
+                                <TextBlock Grid.Row="2" Grid.Column="0"
                                      Text="Notizen :"
                                      Foreground="White"
                                      VerticalAlignment="Center"
                                      Margin="0,0,20,15" />
-                            <TextBox x:Name="NotesTextbox" Grid.Row="2" Grid.Column="1"
+                                <TextBox x:Name="NotesTextbox" Grid.Row="2" Grid.Column="1"
                                    Background="White"
                                    Margin="0,0,0,15"
                                    materialDesign:HintAssist.Hint="Notizen hinzufügen" />
 
-                            <!-- Radio Buttons -->
-                            <StackPanel Grid.Row="3" Grid.Column="1"
+                                <!-- Radio Buttons -->
+                                <StackPanel Grid.Row="3" Grid.Column="1"
                                       Orientation="Horizontal"
                                       Margin="0,10,0,0">
-                                <RadioButton x:Name="IsIncomeRadioBtn" Content="Einnahmen"
+                                    <RadioButton x:Name="IsIncomeRadioBtn" Content="Einnahmen"
                                            Foreground="White"
                                            Margin="0,0,30,0"
                                            IsChecked="True" />
-                                <RadioButton Content="Ausgaben"
+                                    <RadioButton Content="Ausgaben"
                                            Foreground="White" />
-                            </StackPanel>
-                        </Grid>
+                                </StackPanel>
+                            </Grid>
 
-                        <!-- Save Button -->
-                        <Button Content="Speichern"
+                            <!-- Save Button -->
+                            <Button Content="Speichern"
                               Style="{StaticResource MaterialDesignRaisedButton}"
-                              Background="#4CAF50"
+                              Background="Transparent"
                               Foreground="White"
                               Width="150"
                               Height="40"
                               Margin="0,20,0,0"
-                              HorizontalAlignment="Right" 
-                              Click="NewBookingSave_Click"/>
-                    </StackPanel>
-                </materialDesign:Card>
-            </Grid>
+                              HorizontalAlignment="Right"
+                              Click="NewBookingSave_Click" />
+                        </StackPanel>
+                    </materialDesign:Card>
+                </Grid>
 
-            <!-- Right Sidebar - Menu -->
-            <materialDesign:Card Grid.Column="2"
+                <!-- Right Sidebar - Menu -->
+                <materialDesign:Card Grid.Column="2"
                                Padding="0"
                                Margin="10,0,0,0"
                                Background="Transparent" Grid.RowSpan="2"
                                BorderBrush="#1A1A2E" BorderThickness="2">
-                <StackPanel Cursor="">
-                    <!-- Menu Header -->
-                    <TextBlock Text="Sparziele"
+                    <StackPanel Cursor="">
+                        <!-- Menu Header -->
+                        <TextBlock Text="Sparziele"
                               FontSize="16"
                               FontWeight="Bold"
                               Foreground="White"
                               Margin="20,20,20,10"
                               TextAlignment="Center" />
 
-                    <Separator Background="#333" Margin="0,0,0,10" />
+                        <Separator Background="#333" Margin="0,0,0,10" />
 
-                    <!-- Menu Items -->
-                    
-                </StackPanel>
-            </materialDesign:Card>
+                        <!-- Menu Items -->
+                    </StackPanel>
+                </materialDesign:Card>
+            </Grid>
+            <Frame x:Name="ContentFrame"
+                   Grid.Row="1"
+                   Background="Transparent"
+                   NavigationUIVisibility="Hidden" Visibility="Collapsed"/>
         </Grid>
     </Grid>
 </Window>
