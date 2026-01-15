@@ -19,6 +19,7 @@ namespace MyFinance
         public ObservableCollection<Transaction> AllTransactions { get; set; }
 		public ObservableCollection<Transaction> RecentTransactions { get; set; }
 		LoginScreen _loginScreen;
+		SparPlaner _sparPlaner;
 		public MainWindow(LoginScreen loginScreen)
 		{
 			InitializeComponent();
@@ -43,6 +44,10 @@ namespace MyFinance
             this.DataContext = this;
 
 			
+        }
+		MainWindow(SparPlaner sparPlaner)
+		{
+			_sparPlaner = sparPlaner;
         }
         /// <summary>
         /// Loads all transactions of the currently logged-in user from the repository.
@@ -94,11 +99,6 @@ namespace MyFinance
 			throw new NotImplementedException();
 		}
 
-		private void Window_Loaded(object sender, RoutedEventArgs e)
-		{
-
-        }
-
 		private void Window_Closed(object sender, EventArgs e)
 		{
 			_loginScreen.Close();
@@ -134,7 +134,13 @@ namespace MyFinance
 
         private void SparplanerButton_Click(object sender, RoutedEventArgs e)
         {
-			
+			ContentFrame.Visibility = Visibility.Visible;
+            ContentFrame.Navigate(new SparPlaner());
+        }
+
+        private void MyFinanceSign_LeftMouseButtonDown(object sender, MouseButtonEventArgs e)
+        {
+
         }
     }
 }

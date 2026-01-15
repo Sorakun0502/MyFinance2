@@ -73,7 +73,7 @@
                             Foreground="White"
                             Margin="0,0,0,30"
                             FontSize="16"
-                            materialDesign:TextFieldAssist.UnderlineBrush="White">
+                            materialDesign:TextFieldAssist.UnderlineBrush="White" KeyDown="PasswordBox_KeyDown">
                     <PasswordBox.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="5"/>

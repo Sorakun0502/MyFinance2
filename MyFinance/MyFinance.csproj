@@ -84,6 +84,9 @@
     <Compile Include="Pages\NeuesSparzielPage.xaml.cs">
       <DependentUpon>NeuesSparzielPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\ProfilPage.xaml.cs">
+      <DependentUpon>ProfilPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Repositories\DatabaseHelper.cs" />
     <Compile Include="Repositories\TransactionRespitory.cs" />
     <Compile Include="Repositories\UserRepsository.cs" />
@@ -110,6 +113,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="Pages\NeuesSparzielPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ProfilPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

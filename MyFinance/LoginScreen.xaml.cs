@@ -68,5 +68,13 @@ namespace MyFinance
 			if(isSucess)
 				MessageBox.Show("Benutzerkonto erfolgreich angelegt.","Erfolg",MessageBoxButton.OK, MessageBoxImage.Information);
 		}
-	}
+
+        private void PasswordBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+			if (e.Key == System.Windows.Input.Key.Enter)
+			{
+				LoginButton_Click(this, new RoutedEventArgs());
+            }
+        }
+    }
 }
