@@ -76,6 +76,7 @@
     </ApplicationDefinition>
     <Compile Include="Models\BuchungSparziel.cs" />
     <Compile Include="Models\Konto.cs" />
+    <Compile Include="Models\LoginHistoryItem.cs" />
     <Compile Include="Models\Sparziel.cs" />
     <Compile Include="Models\Transaction.cs" />
     <Compile Include="Models\TransactionListItem.cs" />

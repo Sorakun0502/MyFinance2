@@ -123,7 +123,16 @@ namespace MyFinance.Repositories
 				{
 					conn.Open();
 
-					string query = @"SELECT user_Id, username, registered_since FROM usertable WHERE username=@username";
+					string query = @"SELECT u.user_id, u.username, u.registered_since, l.login_timestamp
+									FROM usertable u
+									INNER JOIN login_history l
+									ON l.userid = u.user_id
+									WHERE u.username = @username
+									AND l.login_timestamp = (
+									  SELECT MAX(login_timestamp)
+									  FROM login_history
+									  WHERE username = @username
+									);";
 
 					using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
 					{
@@ -137,7 +146,8 @@ namespace MyFinance.Repositories
 								{
 									UserID = reader.GetInt32(0),
 									UserName = reader.GetString(1),
-									RegisteredSince = reader.GetDateTime(2)
+									RegisteredSince = reader.GetDateTime(2),
+									LastLogin = reader.GetDateTime(3)
                                 };
 							}
 						}
