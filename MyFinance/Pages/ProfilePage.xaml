@@ -7,7 +7,7 @@
       xmlns:local="clr-namespace:MyFinance"
       mc:Ignorable="d" 
       d:DesignHeight="800" d:DesignWidth="1200"
-      Background="{StaticResource PrimaryRadialGradient}">
+      Background="Transparent">
 
     <Page.Resources>
         <Style x:Key="ProfileCard" TargetType="materialDesign:Card">
@@ -93,7 +93,7 @@
 
                         <Button Content="Bild ändern"
                                 Style="{StaticResource MaterialDesignRaisedButton}"
-                                Background="#193c0b"
+                                Background="Transparent"
                                 Foreground="White"
                                 Width="150"
                                 Click="ChangeProfileImage_Click"/>
@@ -192,7 +192,7 @@
 
                         <Button Content="Änderungen speichern"
                                 Style="{StaticResource MaterialDesignRaisedButton}"
-                                Background="#193c0b"
+                                Background="Transparent"
                                 Foreground="White"
                                 Width="200"
                                 Height="40"
@@ -258,7 +258,7 @@
 
                         <Button Content="Passwort ändern"
                                 Style="{StaticResource MaterialDesignRaisedButton}"
-                                Background="#193c0b"
+                                Background="Transparent"
                                 Foreground="White"
                                 Width="200"
                                 Height="40"
@@ -275,11 +275,18 @@
                             <TextBlock Text="Anmeldeverlauf" 
                                        Style="{StaticResource SectionTitle}"
                                        Margin="0"/>
+                            <ItemsControl ItemsSource="{Binding LoginHistory}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
                             <Button 
                                     Style="{StaticResource MaterialDesignFlatButton}"
                                     Foreground="White"
                                     HorizontalAlignment="Right"
-                                    Click="RefreshLoginHistory_Click">
+                                    Click="RefreshLoginHistory_Click" >
                                 <Button.Content>
                                     <StackPanel Orientation="Horizontal">
                                         <materialDesign:PackIcon Kind="Refresh" 

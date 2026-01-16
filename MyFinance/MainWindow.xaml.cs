@@ -26,9 +26,18 @@ namespace MyFinance
             _loginScreen = loginScreen;
 			ContentFrame.Navigate(new MainWindowPage());
         }
-        private void Avatar_MouseDown(object sender, MouseButtonEventArgs e)
+		private void Avatar_MouseDown(object sender, MouseButtonEventArgs e)
 		{
-			ContentFrame.Navigate(new ProfilePage());
+
+			if (ContentFrame.Content is ProfilePage)
+			{
+				if (ContentFrame.CanGoBack)
+					ContentFrame.GoBack();
+			}
+			else
+			{
+                ContentFrame.Navigate(new ProfilePage());
+            }
 		}
 
 		private void Window_Closed(object sender, EventArgs e)

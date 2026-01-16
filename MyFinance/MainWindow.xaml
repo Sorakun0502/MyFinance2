@@ -37,7 +37,7 @@
                         Height="50"
                         CornerRadius="25"
                         Margin="0,0,15,0"
-                        MouseDown="Avatar_MouseDown">
+                        MouseDown="Avatar_MouseDown" Cursor="Hand">
                         <materialDesign:PackIcon Kind="Account"
                                            Width="30"
                                            Height="30"
