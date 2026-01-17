@@ -27,18 +27,22 @@ namespace MyFinance
 		{
 			string user = UsernameTextBox.Text;
 			string password = PasswordBox.Password;
-
-			if (repo.ValidateLogin(user, password))
+			try
 			{
-				User validUser = repo.GetUserByName(user);
+				if (repo.ValidateLogin(user, password))
+				{
+					User validUser = repo.GetUserByName(user);
+					repo.Log_LoginDateTimeByUserId(validUser.UserID, DatabaseHelper.GetConnection());
+					UserSession.Login(validUser);
 
-				UserSession.Login(validUser);
-
-                MainWindow mainWindow = new MainWindow(this);
-				this.Visibility = Visibility.Collapsed;
-				mainWindow.Show();
-
-				
+					MainWindow mainWindow = new MainWindow(this);
+					this.Visibility = Visibility.Collapsed;
+					mainWindow.Show();
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show("Fehler bei der Anmeldung: " + ex.Message, "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
             }
 		}
 
@@ -58,9 +62,11 @@ namespace MyFinance
 		{
 			UserRepsository userRepsository = new UserRepsository();
             bool isSucess = false;
+			
 			string username = UsernameTextBoxRegister.Text;	
 			string password = PasswordBoxRegister.Password;
 			string confimpassword = ConfirmPasswordBox.Password;
+			
 			if (password == confimpassword)
 				isSucess = userRepsository.CreateUser(username, password);
             else

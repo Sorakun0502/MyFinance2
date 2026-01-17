@@ -1,14 +1,12 @@
 ﻿using MyFinance.Models;
 using Npgsql;
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Documents;
 
 namespace MyFinance.Repositories
 {
@@ -86,12 +84,13 @@ namespace MyFinance.Repositories
 					}
 
 					string hashedPassword = HashPassword(password);
-					string insertQuery = @"INSERT INTO UserTable(Username, Password) VALUES (@username, @password)";
+					string insertQuery = @"INSERT INTO UserTable(Username, Password, registered_since) VALUES (@username, @password, @registered_since)";
 
 					using (NpgsqlCommand cmd = new NpgsqlCommand(insertQuery, conn))
 					{
 						cmd.Parameters.AddWithValue("@username", username);
 						cmd.Parameters.AddWithValue("@password", hashedPassword);
+						cmd.Parameters.AddWithValue("@registered_since", DateTime.Now);
 
 						int rowsaffected = cmd.ExecuteNonQuery();
 
@@ -124,7 +123,7 @@ namespace MyFinance.Repositories
 				{
 					conn.Open();
 
-					string query = @"SELECT user_Id, username FROM usertable WHERE username=@username";
+					string query = @"SELECT user_Id, username, registered_since FROM usertable WHERE username=@username";
 
 					using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
 					{
@@ -137,8 +136,9 @@ namespace MyFinance.Repositories
 								return new User
 								{
 									UserID = reader.GetInt32(0),
-									UserName = reader.GetString(1)
-								};
+									UserName = reader.GetString(1),
+									RegisteredSince = reader.GetDateTime(2)
+                                };
 							}
 						}
 					}
@@ -198,8 +198,7 @@ namespace MyFinance.Repositories
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show($"Fehler beim ändern des Passworts: {ex.Message}");
-				return false;
+				throw new InvalidOperationException($"Fehler beim ändern des Passworts: {ex.Message}");
 			}
 		}
 		/// <summary>
@@ -229,10 +228,58 @@ namespace MyFinance.Repositories
 			}
 			catch(Exception ex)
 			{
-				MessageBox.Show($"Fehler beim Löschen des Benutzers: {ex.Message}");
-				return false;
+				throw new Exception($"Fehler beim Löschen des Benutzers: {ex.Message}");
 			}
 		}
+		public List<DateTime> GetAllLoginsByUserId(int userId,NpgsqlConnection conn)
+		{
+			List<DateTime> loginDates = new List<DateTime>();
+			try
+			{
+				using (conn)
+				{
+					conn.Open();
+					string query = "select login_timestamp from login_history where userid=@userid order by login_timestamp desc";
+					using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
+					{
+						cmd.Parameters.AddWithValue("@userid", userId);
+						using (NpgsqlDataReader reader = cmd.ExecuteReader())
+						{
+							while (reader.Read())
+							{
+								loginDates.Add(reader.GetDateTime(0));
+							}
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				throw new Exception($"Fehler beim Abrufen der Login-Daten: {ex.Message}");
+			}
+			return loginDates;
+		}
+		public void Log_LoginDateTimeByUserId(int userId,NpgsqlConnection conn)
+		{
+			try
+			{
+				using (conn)
+				{
+					conn.Open();
+					string query = "insert into login_history(login_timestamp,userid) values (@login_timestamp,@userid)";
+					using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
+					{
+						cmd.Parameters.AddWithValue("@login_timestamp", DateTime.Now);
+						cmd.Parameters.AddWithValue("@userid", userId);
+						cmd.ExecuteNonQuery();
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				throw new Exception($"Fehler beim Protokollieren des Login-Zeitpunkts: {ex.Message}");
+			}
+        }
 		/// <summary>
 		/// Determines whether a user with the specified username exists in the database.
 		/// </summary>
@@ -255,8 +302,7 @@ namespace MyFinance.Repositories
 
 					if (exists > 0)
 					{
-						MessageBox.Show("BenutzerName bereits vergeben!", "Fehler", MessageBoxButton.OK, MessageBoxImage.Warning);
-						return false;
+						throw new Exception("BenutzerName bereits vergeben!");
 					}
 				}
 			}

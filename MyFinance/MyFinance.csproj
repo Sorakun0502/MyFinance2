@@ -74,8 +74,8 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="Login_DatabaseHelper.cs" />
     <Compile Include="Models\BuchungSparziel.cs" />
+    <Compile Include="Models\Konto.cs" />
     <Compile Include="Models\Sparziel.cs" />
     <Compile Include="Models\Transaction.cs" />
     <Compile Include="Models\TransactionListItem.cs" />
@@ -90,8 +90,8 @@
     <Compile Include="Pages\NeuesSparzielPage.xaml.cs">
       <DependentUpon>NeuesSparzielPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Pages\ProfilPage.xaml.cs">
-      <DependentUpon>ProfilPage.xaml</DependentUpon>
+    <Compile Include="Pages\ProfilePage.xaml.cs">
+      <DependentUpon>ProfilePage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\SparzielBearbeiten.xaml.cs">
       <DependentUpon>SparzielBearbeiten.xaml</DependentUpon>
@@ -138,7 +138,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Pages\ProfilPage.xaml">
+    <Page Include="Pages\ProfilePage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
