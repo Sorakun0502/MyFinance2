@@ -81,6 +81,9 @@
     <Compile Include="Models\TransactionListItem.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Models\UserSession.cs" />
+    <Compile Include="Pages\BuchungSparzielEinzahlen.xaml.cs">
+      <DependentUpon>BuchungSparzielEinzahlen.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\MainWindowPage.xaml.cs">
       <DependentUpon>MainWindowPage.xaml</DependentUpon>
     </Compile>
@@ -90,11 +93,19 @@
     <Compile Include="Pages\ProfilPage.xaml.cs">
       <DependentUpon>ProfilPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\SparzielBearbeiten.xaml.cs">
+      <DependentUpon>SparzielBearbeiten.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Repositories\BuchungSparzielRepository.cs" />
     <Compile Include="Repositories\DatabaseHelper.cs" />
+    <Compile Include="Repositories\SparzielRepository.cs" />
     <Compile Include="Repositories\TransactionRespitory.cs" />
     <Compile Include="Repositories\UserRepsository.cs" />
     <Compile Include="SparPlaner.xaml.cs">
       <DependentUpon>SparPlaner.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="SparzielAuswahlWindow.xaml.cs">
+      <DependentUpon>SparzielAuswahlWindow.xaml</DependentUpon>
     </Compile>
     <Page Include="LoginScreen.xaml">
       <SubType>Designer</SubType>
@@ -115,6 +126,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Pages\BuchungSparzielEinzahlen.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\MainWindowPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -127,7 +142,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\SparzielBearbeiten.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="SparPlaner.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="SparzielAuswahlWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
