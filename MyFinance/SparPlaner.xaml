@@ -7,7 +7,6 @@
       mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800"
       xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-      Background="#1E1E2E"
       Title="SparPlaner">
 
     <Grid Margin="20">
@@ -44,7 +43,12 @@
                 <ItemsControl x:Name="SparzieleItems">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Background="#1E1E2E" CornerRadius="8" Padding="15" Margin="0,0,0,12">
+                            <Border Background="Transparent" 
+                                    CornerRadius="8" 
+                                    Padding="15" 
+                                    Margin="0,0,0,12"
+                                    BorderBrush="Black"
+                                    BorderThickness="1">
                                 <StackPanel>
                                     <TextBlock Text="{Binding Bezeichnung}" FontSize="18" FontWeight="SemiBold" Foreground="White"/>
                                     <TextBlock Text="{Binding FortschrittText}" Foreground="#B0B0B0" Margin="0,5,0,8"/>

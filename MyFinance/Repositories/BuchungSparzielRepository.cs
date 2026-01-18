@@ -28,8 +28,34 @@ namespace MyFinance.Repositories
                 {
                     conn.Open();
 
-                    string query = @"INSERT INTO buchungen (sz_id, betrag, datum, notiz)
-                                   VALUES (@sz_id, @betrag, @datum, @notiz)
+                    // Erst die user_id vom Sparziel holen
+                    string getUserQuery = @"SELECT user_id FROM sparziele WHERE ""SZ_ID"" = @sz_id";
+                    long userId;
+
+                    using (NpgsqlCommand getUserCmd = new NpgsqlCommand(getUserQuery, conn))
+                    {
+                        getUserCmd.Parameters.AddWithValue("@sz_id", sparzielId);
+                        object userResult = getUserCmd.ExecuteScalar();
+
+                        if (userResult == null)
+                            throw new InvalidOperationException("Sparziel nicht gefunden.");
+
+                        userId = Convert.ToInt64(userResult);
+                    }
+
+                    // Sparziel-Bezeichnung holen für bessere Nachvollziehbarkeit
+                    string getSparzielQuery = @"SELECT ""Bezeichnung"" FROM sparziele WHERE ""SZ_ID"" = @sz_id";
+                    string sparzielName;
+
+                    using (NpgsqlCommand getSparzielCmd = new NpgsqlCommand(getSparzielQuery, conn))
+                    {
+                        getSparzielCmd.Parameters.AddWithValue("@sz_id", sparzielId);
+                        sparzielName = getSparzielCmd.ExecuteScalar()?.ToString() ?? "Sparziel";
+                    }
+
+                    // Buchung erstellen
+                    string query = @"INSERT INTO buchung (sz_id, betrag, datum, notiz, user_id, sender_reciever)
+                                   VALUES (@sz_id, @betrag, @datum, @notiz, @user_id, @sender_reciever)
                                    RETURNING b_id";
 
                     using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
@@ -38,6 +64,8 @@ namespace MyFinance.Repositories
                         cmd.Parameters.AddWithValue("@betrag", betrag);
                         cmd.Parameters.AddWithValue("@datum", DateTime.UtcNow);
                         cmd.Parameters.AddWithValue("@notiz", notiz ?? "");
+                        cmd.Parameters.AddWithValue("@user_id", userId);
+                        cmd.Parameters.AddWithValue("@sender_reciever", $"Sparziel: {sparzielName}");
 
                         object result = cmd.ExecuteScalar();
                         return Convert.ToInt64(result);
@@ -72,9 +100,9 @@ namespace MyFinance.Repositories
                             s.""Bezeichnung"" as sparziel_name,
                             b.betrag,
                             b.notiz
-                        FROM buchungen b
+                        FROM buchung b
                         INNER JOIN sparziele s ON b.sz_id = s.""SZ_ID""
-                        WHERE s.user_id = @user_id
+                        WHERE s.user_id = @user_id AND b.sz_id IS NOT NULL
                         ORDER BY b.datum DESC";
 
                     using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
@@ -131,7 +159,7 @@ namespace MyFinance.Repositories
                             s.""Bezeichnung"" as sparziel_name,
                             b.betrag,
                             b.notiz
-                        FROM buchungen b
+                        FROM buchung b
                         INNER JOIN sparziele s ON b.sz_id = s.""SZ_ID""
                         WHERE b.sz_id = @sz_id
                         ORDER BY b.datum DESC";
@@ -181,7 +209,7 @@ namespace MyFinance.Repositories
                 {
                     conn.Open();
 
-                    string query = "DELETE FROM buchungen WHERE b_id = @b_id";
+                    string query = "DELETE FROM buchung WHERE b_id = @b_id";
 
                     using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                     {

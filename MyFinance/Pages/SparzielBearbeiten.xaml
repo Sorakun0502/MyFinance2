@@ -5,7 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:MyFinance.Pages"
       mc:Ignorable="d" d:DesignWidth="450"
-      Background="#1E1E2E"
+      Background="{StaticResource PrimaryRadialGradient}"
       Title="Sparziel bearbeiten" Height="438">
 
     <Grid Margin="20">

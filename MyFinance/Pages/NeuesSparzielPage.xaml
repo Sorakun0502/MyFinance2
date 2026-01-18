@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:MyFinance.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="200" d:DesignWidth="400"
-      Background="#1E1E2E"
+      Background="{StaticResource PrimaryRadialGradient}"
       Title="NeuesSparzielPage">
 
     <StackPanel Margin="20" VerticalAlignment="Center">

@@ -93,7 +93,7 @@ namespace MyFinance.Repositories
                             s.""user_id"",
                             COALESCE(SUM(b.betrag), 0) as aktueller_betrag
                         FROM sparziele s
-                        LEFT JOIN buchungen b ON s.""SZ_ID"" = b.sz_id
+                        LEFT JOIN buchung b ON s.""SZ_ID"" = b.sz_id
                         WHERE s.user_id = @user_id
                         GROUP BY s.""SZ_ID"", s.""Bezeichnung"", s.""Betrag"", s.""user_id""
                         ORDER BY s.""SZ_ID"" DESC";
