@@ -61,16 +61,6 @@ namespace MyFinance
                     SparzieleListe.Add(sparziel);
                 }
 
-                // Leer-Zustand behandeln
-                if (SparzieleListe.Count == 0)
-                {
-                    MessageBox.Show(
-                        "Sie haben noch keine Sparziele erstellt.\n\n" +
-                        "Klicken Sie auf 'Neues Sparziel', um Ihr erstes Sparziel anzulegen!",
-                        "Keine Sparziele vorhanden",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
-                }
             }
             catch (Exception ex)
             {

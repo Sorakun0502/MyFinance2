@@ -29,6 +29,16 @@ namespace MyFinance.Pages
         {
             InitializeComponent();
             _repository = new SparzielRepository();
+
+            this.KeyDown += NeuesSparzielPage_KeyDown;
+        }
+
+        private void NeuesSparzielPage_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter)
+            {
+                HinzufuegenButton_Click(this, new RoutedEventArgs());
+            }
         }
 
         private void TextBox_GotFocus(object sender, RoutedEventArgs e)

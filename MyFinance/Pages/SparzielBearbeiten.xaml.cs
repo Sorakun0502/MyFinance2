@@ -24,6 +24,16 @@ namespace MyFinance.Pages
             BezeichnungTextBox.Text = sparziel.Bezeichnung;
             ZielbetragTextBox.Text = sparziel.Betrag.ToString("F2");
             AktuellerStandText.Text = $"Aktueller Stand: {sparziel.Aktuell:F2} €";
+
+            this.KeyDown += SparzielBearbeitenPage_KeyDown;
+        }
+
+        private void SparzielBearbeitenPage_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter)
+            {
+                SpeichernButton_Click(this, new RoutedEventArgs());
+            }
         }
 
         private void SpeichernButton_Click(object sender, RoutedEventArgs e)

@@ -23,6 +23,16 @@ namespace MyFinance.Pages
 
             // Sparziele laden
             LadeSparziele();
+
+            this.KeyDown += Page_KeyDown;
+        }
+
+        private void Page_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter)
+            {
+                SpeichernButton_Click(this, new RoutedEventArgs());
+            }
         }
 
         /// <summary>
