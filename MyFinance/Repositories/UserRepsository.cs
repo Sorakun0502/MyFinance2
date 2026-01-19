@@ -1,12 +1,10 @@
 ﻿using MyFinance.Models;
 using Npgsql;
 using System;
-using System.CodeDom;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
-using System.Windows.Documents;
 
 namespace MyFinance.Repositories
 {
@@ -131,7 +129,7 @@ namespace MyFinance.Repositories
 									AND l.login_timestamp = (
 									  SELECT MAX(login_timestamp)
 									  FROM login_history
-									  WHERE username = @username
+									  WHERE userid = u.user_id
 									);";
 
 					using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))

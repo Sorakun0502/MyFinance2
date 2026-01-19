@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Runtime.InteropServices;
 
 namespace MyFinance.Models
 {
@@ -9,6 +10,7 @@ namespace MyFinance.Models
         public static string UserName => CurrentUser != null ? CurrentUser.UserName : null;
         public static DateTime RegisteredSince { get { return CurrentUser.RegisteredSince; } } 
         public static DateTime LoginTime { get { return CurrentUser.LastLogin; } }
+        public static string  Os = RuntimeInformation.OSDescription;
 
         public static void Login(User user)
         {

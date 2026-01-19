@@ -102,7 +102,6 @@ namespace MyFinance.Pages
                     MessageBox.Show("Passwort erfolgreich geändert.", "Erfolg",
                         MessageBoxButton.OK, MessageBoxImage.Information);
 
-                    // Felder leeren
                     CurrentPasswordBox.Clear();
                     NewPasswordBox.Clear();
                     ConfirmPasswordBox.Clear();
@@ -119,6 +118,11 @@ namespace MyFinance.Pages
         {
             LoadLoginHistory();
             MessageBox.Show("Anmeldeverlauf wurde aktualisiert.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void DeleteAccount_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

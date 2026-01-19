@@ -268,6 +268,22 @@
                     </StackPanel>
                 </materialDesign:Card>
 
+                <materialDesign:Card Style="{StaticResource ProfileCard}">
+                    <StackPanel>
+                        <TextBlock Text="Kontoverwaltung"
+                                   Style="{StaticResource SectionTitle}" />
+                        <Button Content="Konto löschen"
+                                Style="{StaticResource MaterialDesignRaisedButton}"
+                                Background="Transparent"
+                                Foreground="White"
+                                Width="200"
+                                Height="40"
+                                HorizontalAlignment="Right"
+                                Margin="0,10,0,0"
+                                Click="DeleteAccount_Click" />
+                    </StackPanel>
+                </materialDesign:Card>
+
                 <!-- Anmeldeverlauf Card -->
                 <materialDesign:Card Style="{StaticResource ProfileCard}">
                     <StackPanel>
