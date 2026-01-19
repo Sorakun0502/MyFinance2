@@ -1,0 +1,115 @@
+﻿<Page x:Class="MyFinance.Pages.SparzielBearbeitenPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:MyFinance.Pages"
+      mc:Ignorable="d" d:DesignWidth="450"
+      Background="{StaticResource PrimaryRadialGradient}"
+      Title="Sparziel bearbeiten" Height="438">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Titel -->
+        <TextBlock Grid.Row="0" 
+                   Text="Sparziel bearbeiten" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   Foreground="White" 
+                   Margin="0,0,0,20"/>
+
+        <!-- Formular -->
+        <Border Grid.Row="1" 
+                BorderBrush="White" 
+                BorderThickness="1" 
+                CornerRadius="8" 
+                Padding="20"
+                Background="Transparent">
+            <StackPanel VerticalAlignment="Center">
+                <!-- Bezeichnung -->
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" 
+                               Text="Bezeichnung:" 
+                               VerticalAlignment="Center" 
+                               FontSize="14" 
+                               Foreground="White"/>
+                    <TextBox Grid.Column="1"
+                             x:Name="BezeichnungTextBox"
+                             Background="#2C2C3C"
+                             Foreground="White"
+                             BorderBrush="White"
+                             Padding="5"
+                             Height="35"/>
+                </Grid>
+
+                <!-- Zielbetrag -->
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" 
+                               Text="Zielbetrag (€):" 
+                               VerticalAlignment="Center" 
+                               FontSize="14" 
+                               Foreground="White"/>
+                    <TextBox Grid.Column="1"
+                             x:Name="ZielbetragTextBox"
+                             Background="#2C2C3C"
+                             Foreground="White"
+                             BorderBrush="White"
+                             Padding="5"
+                             Height="35"/>
+                </Grid>
+
+                <!-- Info: Aktueller Stand -->
+                <Border Background="#2C2C3C" 
+                        CornerRadius="5" 
+                        Padding="10"
+                        Margin="0,10,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="AktuellerStandText" 
+                                   Text="Aktueller Stand: 0 €" 
+                                   Foreground="#B0B0B0" 
+                                   FontSize="13"/>
+                        <TextBlock Text="Hinweis: Der aktuelle Stand kann nicht bearbeitet werden." 
+                                   Foreground="#888" 
+                                   FontSize="11" 
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right" 
+                    Margin="0,20,0,0">
+            <Button x:Name="SpeichernButton"
+                    Content="Speichern"
+                    Background="#4CAF50"
+                    Foreground="White"
+                    Padding="15,8"
+                    Margin="0,0,10,0"
+                    Click="SpeichernButton_Click"/>
+            <Button x:Name="AbbrechenButton"
+                    Content="Abbrechen"
+                    Background="Transparent"
+                    BorderBrush="White"
+                    BorderThickness="1"
+                    Foreground="White"
+                    Padding="15,8"
+                    Click="AbbrechenButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>
