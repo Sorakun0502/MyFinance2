@@ -84,6 +84,9 @@
     <Compile Include="Pages\BuchungSparzielEinzahlen.xaml.cs">
       <DependentUpon>BuchungSparzielEinzahlen.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\FinancesPage.xaml.cs">
+      <DependentUpon>FinancesPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\MainWindowPage.xaml.cs">
       <DependentUpon>MainWindowPage.xaml</DependentUpon>
     </Compile>
@@ -130,6 +133,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="Pages\BuchungSparzielEinzahlen.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\FinancesPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

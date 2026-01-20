@@ -1,10 +1,12 @@
 ﻿using MyFinance.Models;
 using Npgsql;
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
+using System.Windows.Documents;
 
 namespace MyFinance.Repositories
 {

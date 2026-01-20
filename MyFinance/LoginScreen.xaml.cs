@@ -60,7 +60,6 @@ namespace MyFinance
 
                 if (isValid)
                 {
-                    // User-Daten holen
                     User validUser = await Task.Run(() => repo.GetUserByName(user));
 
                     await Task.Run(() => repo.Log_LoginDateTimeByUserId(validUser.UserID,

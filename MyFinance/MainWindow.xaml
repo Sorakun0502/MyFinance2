@@ -77,7 +77,7 @@
                                 <Button Content="Finanzen"
                         Style="{StaticResource MaterialDesignFlatButton}"
                         Foreground="White"
-                        HorizontalContentAlignment="Left" />
+                        HorizontalContentAlignment="Left" Click="FinancePageButton_Click"/>
                                 <Separator Background="#333" Margin="5" />
                                 <Button Content="Über"
                         Style="{StaticResource MaterialDesignFlatButton}"

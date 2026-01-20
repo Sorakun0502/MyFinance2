@@ -16,20 +16,16 @@ namespace MyFinance.Pages
     {
         UserRepsository repo = new UserRepsository();
 
-        // ObservableCollection für automatische UI-Updates
         public ObservableCollection<LoginHistoryItem> LoginHistory { get; set; }
 
         public ProfilePage()
         {
             InitializeComponent();
 
-            // DataContext setzen
             this.DataContext = this;
 
-            // Collection initialisieren
             LoginHistory = new ObservableCollection<LoginHistoryItem>();
 
-            // Daten laden
             LoadLoginHistory();
             RegistrationDateText.Text = UserSession.RegisteredSince.ToString("d");
             RegistrationTimeText.Text = UserSession.RegisteredSince.ToString("t");
