@@ -1,7 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
+using MyFinance.Models;
 using MyFinance.Repositories;
 
 namespace MyFinance.Pages
@@ -11,11 +15,16 @@ namespace MyFinance.Pages
     /// </summary>
     public partial class FinancesPage : Page
     {
+        ObservableCollection<Transaction> transactions;
         public FinancesPage()
         {
             InitializeComponent();
+            TransactionRespitory transactionRespitory = new TransactionRespitory();
+            transactions = new ObservableCollection<Transaction>(transactionRespitory.GetTransactionByUser(UserSession.UserId));
+            
+            TransaktionenGrid.ItemsSource = transactions;
+            BilanzText.Text = transactionRespitory.GetBalance(UserSession.UserId).ToString("C2");
         }
-
         private void ZurueckButton_Click(object sender, RoutedEventArgs e)
         {
             if (NavigationService != null && NavigationService.CanGoBack)
@@ -26,16 +35,6 @@ namespace MyFinance.Pages
         }
 
         private void FixkostenButton_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void VorherigerMonatButton_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void NaechsterMonatButton_Click(object sender, RoutedEventArgs e)
         {
 
         }

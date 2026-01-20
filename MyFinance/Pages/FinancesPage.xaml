@@ -7,7 +7,6 @@
       xmlns:local="clr-namespace:MyFinance.Pages"
       mc:Ignorable="d"
       d:DesignHeight="800" d:DesignWidth="1200"
-      Background="{StaticResource PrimaryRadialGradient}"
       Title="Finanzen">
 
     <Grid Margin="20">
@@ -99,42 +98,6 @@
                                    Margin="0,0,0,10"/>
 
                         <Separator Background="#333" Margin="0,0,0,10"/>
-
-                        <!-- Monat Navigation -->
-                        <Grid Margin="0,0,0,15">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <Button Grid.Column="0"
-                                    Content="◄"
-                                    Background="Transparent"
-                                    Foreground="White"
-                                    BorderBrush="White"
-                                    BorderThickness="1"
-                                    Padding="10,5"
-                                    Click="VorherigerMonatButton_Click"/>
-
-                            <TextBlock Grid.Column="1"
-                                       x:Name="AktuellerMonatText"
-                                       Text="Januar 2026"
-                                       FontSize="16"
-                                       FontWeight="SemiBold"
-                                       Foreground="White"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"/>
-
-                            <Button Grid.Column="2"
-                                    Content="►"
-                                    Background="Transparent"
-                                    Foreground="White"
-                                    BorderBrush="White"
-                                    BorderThickness="1"
-                                    Padding="10,5"
-                                    Click="NaechsterMonatButton_Click"/>
-                        </Grid>
                     </StackPanel>
 
                     <!-- Kalender Grid -->
@@ -144,13 +107,13 @@
                               Foreground="White"
                               BorderBrush="Transparent"
                               BorderThickness="0"
-                              SelectionMode="SingleDate"
+                              SelectionMode="MultipleRange"
                               SelectedDatesChanged="TransaktionenKalender_SelectedDatesChanged">
                         <Calendar.CalendarDayButtonStyle>
                             <Style TargetType="CalendarDayButton">
                                 <Setter Property="Background" Value="Transparent"/>
                                 <Setter Property="Foreground" Value="White"/>
-                                <Setter Property="FontSize" Value="12"/>
+                                <Setter Property="FontSize" Value="30"/>
                                 <Setter Property="Margin" Value="2"/>
                                 <Style.Triggers>
                                     <Trigger Property="IsToday" Value="True">
@@ -310,10 +273,12 @@
                                                 <Style TargetType="Border">
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsIncome}" Value="True">
-                                                            <Setter Property="Background" Value="#2D5F2D"/>
+                                                            <Setter Property="Background" Value="{Binding ColorCode}"/>
+                                                            <Setter Property="MinWidth" Value="80"/>
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding IsIncome}" Value="False">
-                                                            <Setter Property="Background" Value="#8B6914"/>
+                                                            <Setter Property="Background" Value="{Binding ColorCode}"/>
+                                                            <Setter Property="MinWidth" Value="80"/>
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
@@ -326,9 +291,11 @@
                                                         <Style.Triggers>
                                                             <DataTrigger Binding="{Binding IsIncome}" Value="True">
                                                                 <Setter Property="Text" Value="{Binding Amount, StringFormat=+{0:F2} €}"/>
+                                                                <Setter Property="HorizontalAlignment" Value="Center"/>
                                                             </DataTrigger>
                                                             <DataTrigger Binding="{Binding IsIncome}" Value="False">
-                                                                <Setter Property="Text" Value="{Binding Amount}"/>
+                                                                <Setter Property="Text" Value="{Binding Amount, StringFormat={}{0:F2} €}"/>
+                                                                <Setter Property="HorizontalAlignment" Value="Center"/>
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
