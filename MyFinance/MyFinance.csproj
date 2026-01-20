@@ -107,9 +107,6 @@
     <Compile Include="SparPlaner.xaml.cs">
       <DependentUpon>SparPlaner.xaml</DependentUpon>
     </Compile>
-    <Compile Include="SparzielAuswahlWindow.xaml.cs">
-      <DependentUpon>SparzielAuswahlWindow.xaml</DependentUpon>
-    </Compile>
     <Page Include="LoginScreen.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -154,10 +151,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="SparPlaner.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="SparzielAuswahlWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -25,6 +25,47 @@ namespace MyFinance.Pages
             _buchungRepository = new BuchungSparzielRepository();
 
             LadeSparzielDetails();
+
+            this.Loaded += SparzielDetailsPage_Loaded;
+
+            LadeSparzielDetails();
+        }
+
+        private void SparzielDetailsPage_Loaded(object sender, RoutedEventArgs e)
+        {
+            List<Sparziel> aktualisierteSparziele = _sparzielRepository.GetSparzielByUser(UserSession.UserId);
+
+            Sparziel aktuellesSparziel = null;
+
+            for (int i = 0; i < aktualisierteSparziele.Count; i++)
+            {
+                if (aktualisierteSparziele[i].SZ_ID == _sparziel.SZ_ID)
+                {
+                    aktuellesSparziel = aktualisierteSparziele[i];
+                    break;
+                }
+            }
+
+            if (aktuellesSparziel == null)
+            {
+                MessageBox.Show("Das Sparziel wurde gelöscht.", "Hinweis", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                if (NavigationService != null && NavigationService.CanGoBack)
+                {
+                    NavigationService.GoBack();
+                }
+                return;
+            }
+
+            _sparziel.Bezeichnung = aktuellesSparziel.Bezeichnung;
+            _sparziel.Betrag = aktuellesSparziel.Betrag;
+            _sparziel.Aktuell = aktuellesSparziel.Aktuell;
+            _sparziel.User_ID = aktuellesSparziel.User_ID;
+
+            LadeSparzielDetails();
+
+
+
         }
 
         /// <summary>
