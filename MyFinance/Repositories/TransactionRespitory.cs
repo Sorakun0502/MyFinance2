@@ -74,7 +74,7 @@ namespace MyFinance.Repositories
                 {
                     conn.Open();
 
-                    string query = @"SELECT * FROM buchung WHERE user_id = @user_id ORDER BY datum DESC";
+                    string query = @"SELECT * FROM buchung WHERE user_id = @user_id and sz_id is null ORDER BY datum DESC";
 
                     using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                     {
@@ -113,7 +113,7 @@ namespace MyFinance.Repositories
                 using (NpgsqlConnection conn = DatabaseHelper.GetConnection())
                 {
                     conn.Open();
-                    string query = @"SELECT SUM(betrag) as balance FROM buchung WHERE user_id = @user_id";
+                    string query = @"SELECT SUM(betrag) as balance FROM buchung WHERE user_id = @user_id and sz_id is null;";
                     using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@user_id", userid);

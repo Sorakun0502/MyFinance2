@@ -30,9 +30,10 @@ namespace MyFinance.Pages
         public MainWindowPage()
         {
             InitializeComponent();
+            
             AllTransactions = new ObservableCollection<Transaction>();
             RecentTransactions = new ObservableCollection<Transaction>();
-            // Initialize repository
+
             _transactionRespitory = new TransactionRespitory();
 
             LoadTransactions();

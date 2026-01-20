@@ -19,7 +19,7 @@
             <RowDefinition Height="700"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
-        <materialDesign:Snackbar MessageQueue="{materialDesign:MessageQueue}" x:Name="aSnackbar" VerticalAlignment="Top" Background="#4f0707"/>
+        <materialDesign:Snackbar MessageQueue="{materialDesign:MessageQueue}" x:Name="aSnackbar" VerticalAlignment="Top" Background="#4f0707" />
         <!-- Login Card -->
         <materialDesign:Card Grid.Row="0"
                            Margin="40"
