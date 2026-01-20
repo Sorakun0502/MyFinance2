@@ -96,6 +96,9 @@
     <Compile Include="Pages\SparzielBearbeiten.xaml.cs">
       <DependentUpon>SparzielBearbeiten.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\SparzielDetailsPage.xaml.cs">
+      <DependentUpon>SparzielDetailsPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Repositories\BuchungSparzielRepository.cs" />
     <Compile Include="Repositories\DatabaseHelper.cs" />
     <Compile Include="Repositories\SparzielRepository.cs" />
@@ -143,6 +146,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\SparzielBearbeiten.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\SparzielDetailsPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

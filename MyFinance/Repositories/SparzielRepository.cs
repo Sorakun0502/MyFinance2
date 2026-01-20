@@ -43,8 +43,8 @@ namespace MyFinance.Repositories
 
                     // 3. SQL-Query: Definiert die SQL Anweisung
                     // RETURNING SZ_ID gibt uns die ID des neu eingefügten Datensatzes zurück.
-                    string query = @"INSERT INTO sparziele (""Bezeichnung"", ""Betrag"", user_id)
-                                   VALUES (@bezeichnung, @betrag, @user_id)
+                    string query = @"INSERT INTO sparziele (""Bezeichnung"", ""Betrag"", user_id, erstellt_am)
+                                   VALUES (@bezeichnung, @betrag, @user_id, @erstellt_am)
                                    RETURNING ""SZ_ID""";
 
                     // 4. Command: Erstellt das SQL-Command Objekt
@@ -54,6 +54,7 @@ namespace MyFinance.Repositories
                         cmd.Parameters.AddWithValue("@bezeichnung", bezeichnung);
                         cmd.Parameters.AddWithValue("@betrag", zielbetrag);
                         cmd.Parameters.AddWithValue("@user_id", userid);
+                        cmd.Parameters.AddWithValue("@erstellt_am", DateTime.UtcNow);
 
                         // 6. Ausführung: Führt die Query aus und holt die neue ID
                         object result = cmd.ExecuteScalar();
@@ -202,6 +203,80 @@ namespace MyFinance.Repositories
                 throw new ApplicationException("Fehler beim Löschen des Sparziels: " + ex.Message, ex);
             }
         }
+
+        /// <summary>
+        /// Ruft das Erstellungsdatum eines Sparziels ab
+        /// </summary>
+        /// <param name="sparzielId">Die ID des Sparziels</param>
+        /// <returns>Das Erstellungsdatum oder null falls nicht gefunden</returns>
+        public DateTime? GetErstellungsdatum(long sparzielId)
+        {
+            try
+            {
+                using (NpgsqlConnection conn = DatabaseHelper.GetConnection())
+                {
+                    conn.Open();
+
+                    string query = @"SELECT erstellt_am FROM sparziele WHERE ""SZ_ID"" = @sz_id";
+
+                    using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@sz_id", sparzielId);
+
+                        object result = cmd.ExecuteScalar();
+
+                        if (result != null && result != DBNull.Value)
+                        {
+                            return Convert.ToDateTime(result);
+                        }
+
+                        return null;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Fehler beim Abrufen des Erstellungsdatums: " + ex.Message, ex);
+            }
+        }
+
+        /// <summary>
+        /// Ruft das Datum der letzten Einzahlung für ein Sparziel ab
+        /// </summary>
+        /// <param name="sparzielId">Die ID des Sparziels</param>
+        /// <returns>Das Datum der letzten Einzahlung oder null falls keine Einzahlung vorhanden</returns>
+        public DateTime? GetLetzteEinzahlung(long sparzielId)
+        {
+            try
+            {
+                using (NpgsqlConnection conn = DatabaseHelper.GetConnection())
+                {
+                    conn.Open();
+
+                    // Suche nach der letzten Buchung mit positivem Betrag (Einzahlung)
+                    string query = @"SELECT MAX(datum) 
+                                   FROM buchung 
+                                   WHERE sz_id = @sz_id AND betrag > 0";
+
+                    using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@sz_id", sparzielId);
+
+                        object result = cmd.ExecuteScalar();
+
+                        if (result != null && result != DBNull.Value)
+                        {
+                            return Convert.ToDateTime(result);
+                        }
+
+                        return null;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Fehler beim Abrufen der letzten Einzahlung: " + ex.Message, ex);
+            }
+        }
     }
 }
-
