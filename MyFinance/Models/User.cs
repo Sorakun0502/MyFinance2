@@ -11,5 +11,6 @@ namespace MyFinance.Models
 		public int UserID { get; set; }
 		public string UserName { get; set; }
 		public DateTime RegisteredSince { get; set; }
+		public DateTime LastLogin	{ get; set; }
     }
 }

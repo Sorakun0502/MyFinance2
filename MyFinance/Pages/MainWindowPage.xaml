@@ -51,16 +51,22 @@
                         <ItemsControl ItemsSource="{Binding RecentTransactions}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Style="{StaticResource TransactionItem}" Background="#193c0b" Opacity="0.8">
+                                    <Border Style="{StaticResource TransactionItem}" Background="{Binding ColorCode}" Opacity="0.8">
                                         <Grid>
                                             <TextBlock Text="{Binding ReceiverSender}"
                                                     Foreground="White"
                                                     FontWeight="SemiBold"
                                                     HorizontalAlignment="Left" />
-                                            <TextBlock Text="{Binding Amount}"
-                                                    Foreground="White"
-                                                    FontWeight="Bold"
-                                                    HorizontalAlignment="Right" />
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                <TextBlock Text="{Binding Amount}"
+                                                        Foreground="White"
+                                                        FontWeight="Bold"
+                                                        HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding Currency}"
+                                                           Foreground="White"
+                                                           FontWeight="Bold"
+                                                           HorizontalAlignment="Right"/>
+                                            </StackPanel>
                                         </Grid>
                                     </Border>
                                 </DataTemplate>

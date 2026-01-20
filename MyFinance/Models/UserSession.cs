@@ -1,9 +1,5 @@
-﻿using MaterialDesignThemes.Wpf;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
+using System.Runtime.InteropServices;
 
 namespace MyFinance.Models
 {
@@ -11,17 +7,18 @@ namespace MyFinance.Models
     {
         private static User CurrentUser { get; set; }
         public static int UserId => CurrentUser != null ? CurrentUser.UserID : -1;
-        public static DateTime LoginTime { get; set; } 
+        public static string UserName => CurrentUser != null ? CurrentUser.UserName : null;
+        public static DateTime RegisteredSince { get { return CurrentUser.RegisteredSince; } } 
+        public static DateTime LoginTime { get { return CurrentUser.LastLogin; } }
+        public static string  Os = RuntimeInformation.OSDescription;
 
         public static void Login(User user)
         {
             CurrentUser = user;
-            LoginTime = DateTime.Now;
         }
         public static void Logout()
         {
             CurrentUser = null;
-            LoginTime = DateTime.MinValue;
         }
         public static TimeSpan GetSessionDuration()
         {
