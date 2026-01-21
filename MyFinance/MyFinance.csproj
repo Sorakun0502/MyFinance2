@@ -90,6 +90,9 @@
     <Compile Include="Pages\MainWindowPage.xaml.cs">
       <DependentUpon>MainWindowPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\NeueBuchung.xaml.cs">
+      <DependentUpon>NeueBuchung.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\NeuesSparzielPage.xaml.cs">
       <DependentUpon>NeuesSparzielPage.xaml</DependentUpon>
     </Compile>
@@ -141,6 +144,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\MainWindowPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\NeueBuchung.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
