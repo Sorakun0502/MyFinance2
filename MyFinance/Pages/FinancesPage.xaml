@@ -24,7 +24,9 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-
+            
+            <materialDesign:Snackbar MessageQueue="{materialDesign:MessageQueue}" Grid.Column="1" x:Name="SnackbarFinance" VerticalAlignment="Top" HorizontalAlignment="Center" Background="#4f0707" />
+            
             <!-- Zurück Button -->
             <Button Grid.Column="0"
                     Content="← Zurück"
@@ -167,6 +169,12 @@
                                    FontSize="20"
                                    FontWeight="Bold"
                                    Foreground="White"/>
+                        <Button Grid.Column="0" HorizontalAlignment="Right" Click="ShowAllTransactions_Click" Content="Alle Transaktionen"
+                                Background="Transparent"
+                                Foreground="White"
+                                BorderBrush="White"
+                                BorderThickness="1"
+                                Padding="10,5"/>
 
                         <!-- Filter/Such-Bereich -->
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -186,7 +194,8 @@
                     <!-- DataGrid für Transaktionen -->
                     <DataGrid Grid.Row="1"
                               x:Name="TransaktionenGrid"
-                              AutoGenerateColumns="False"
+                              ItemsSource="{Binding transactions}"
+                              AutoGenerateColumns="True"
                               Background="Transparent"
                               Foreground="White"
                               BorderThickness="0"
@@ -195,7 +204,7 @@
                               SelectionMode="Single"
                               SelectionUnit="FullRow"
                               VerticalScrollBarVisibility="Auto"
-                              HorizontalScrollBarVisibility="Disabled"
+                              HorizontalScrollBarVisibility="Auto"
                               MouseRightButtonUp="TransaktionenGrid_MouseRightButtonUp">
 
                         <DataGrid.ContextMenu>
