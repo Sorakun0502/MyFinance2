@@ -10,7 +10,7 @@ using System.Windows.Documents;
 
 namespace MyFinance.Repositories
 {
-	 public class UserRepsository
+	 public class UserRepository
 	{
 		/// <summary>
 		/// Validates the specified username and password against the user database.

@@ -13,5 +13,6 @@ namespace MyFinance.Models
 		public DateTime RegisteredSince { get; set; }
 		public DateTime LastLogin	{ get; set; }
 		public decimal Balance { get; set; }
+		public string ProfilePictureUrl { get; set; }
     }
 }
