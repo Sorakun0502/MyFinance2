@@ -28,7 +28,9 @@
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="auto" />
         </Grid.ColumnDefinitions>
-
+        
+        <materialDesign:Snackbar MessageQueue="{materialDesign:MessageQueue}" x:Name="SnackbarMainWindowPage" VerticalAlignment="Top" Background="#4f0707" />
+        
         <!-- Left Sidebar - Overview -->
         <materialDesign:Card Grid.Column="0"
                                Padding="0"

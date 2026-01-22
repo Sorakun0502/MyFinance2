@@ -9,6 +9,7 @@
       Title="NeueBuchung" Background="Transparent">
 
     <Grid Height="320" Width="500">
+        <materialDesign:Snackbar MessageQueue="{materialDesign:MessageQueue}" x:Name="SnackbarNeueBuchung" VerticalAlignment="Top" Background="#4f0707" />
         <materialDesign:Card Grid.Row="2"
                        Padding="30"
                        Margin="0,20,0,0"

@@ -110,6 +110,7 @@
     <Compile Include="Repositories\SparzielRepository.cs" />
     <Compile Include="Repositories\TransactionRespitory.cs" />
     <Compile Include="Repositories\UserRepsository.cs" />
+    <Compile Include="Services\TransactionService.cs" />
     <Compile Include="SparPlaner.xaml.cs">
       <DependentUpon>SparPlaner.xaml</DependentUpon>
     </Compile>

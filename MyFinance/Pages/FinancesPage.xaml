@@ -219,7 +219,7 @@
                     <!-- DataGrid für Transaktionen -->
                     <DataGrid Grid.Row="1"
                               x:Name="TransaktionenGrid"
-                              ItemsSource="{Binding transactions}"
+                              ItemsSource="{Binding Transactions}"
                               AutoGenerateColumns="False"
                               Background="Transparent"
                               Foreground="White"
@@ -367,7 +367,7 @@
                                            Foreground="#B0B0B0"
                                            Margin="0,0,0,5" />
                                 <TextBlock x:Name="EinnahmenText"
-                                           Text="0,00 €"
+                                           Text="{Binding Income, StringFormat={}{0:C2}}"
                                            FontSize="18"
                                            FontWeight="Bold"
                                            Foreground="#2D5F2D" />
@@ -380,7 +380,7 @@
                                            Foreground="#B0B0B0"
                                            Margin="0,0,0,5" />
                                 <TextBlock x:Name="AusgabenText"
-                                           Text="0,00 €"
+                                           Text="{Binding Expanse, StringFormat={}{0:C2}}"
                                            FontSize="18"
                                            FontWeight="Bold"
                                            Foreground="#8B6914" />
@@ -393,10 +393,10 @@
                                            Foreground="#B0B0B0"
                                            Margin="0,0,0,5" />
                                 <TextBlock x:Name="BilanzText"
-                                           Text="0,00 €"
                                            FontSize="18"
                                            FontWeight="Bold"
-                                           Foreground="White" />
+                                           Foreground="White"
+                                           Text="{Binding Balance, StringFormat={}{0:C2}}"/>
                             </StackPanel>
                         </Grid>
                     </Border>
