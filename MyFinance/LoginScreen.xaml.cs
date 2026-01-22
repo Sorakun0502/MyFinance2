@@ -62,14 +62,23 @@ namespace MyFinance
                 {
                     User validUser = await Task.Run(() => repo.GetUserByName(user));
 
-                    await Task.Run(() => repo.Log_LoginDateTimeByUserId(validUser.UserID,
+                    if(validUser != null)
+                    {
+                        await Task.Run(() => repo.Log_LoginDateTimeByUserId(validUser.UserID,
                         DatabaseHelper.GetConnection()));
+                        
+                        UserSession.Login(validUser);
 
-                    UserSession.Login(validUser);
+                        MainWindow mainWindow = new MainWindow(this);
+                        this.Visibility = Visibility.Collapsed;
+                        mainWindow.Show();
+                    }
+                    else
+                    {
+                        throw new InvalidOperationException("Fehler beim Laden des Benutzers.");
+                    }
 
-                    MainWindow mainWindow = new MainWindow(this);
-                    this.Visibility = Visibility.Collapsed;
-                    mainWindow.Show();
+                    
                 }
                 else
                 {

@@ -246,7 +246,7 @@
                                Padding="0"
                                Margin="10,0,0,0"
                                Background="Transparent" Grid.RowSpan="2"
-                               BorderBrush="#1A1A2E" BorderThickness="2">
+                               BorderBrush="#1A1A2E" BorderThickness="2" MinWidth="300">
             <StackPanel Cursor="">
                 <!-- Menu Header -->
                 <TextBlock Text="Sparziele"
@@ -259,6 +259,50 @@
                 <Separator Background="#333" Margin="0,0,0,10" />
 
                 <!-- Menu Items -->
+                <ScrollViewer Grid.Row="1" 
+                     VerticalScrollBarVisibility="Auto"
+                     Margin="10">
+                    <ItemsControl x:Name="TopSparzieleItems" ItemsSource="{Binding TopFiveSparziel}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="Transparent" 
+                                CornerRadius="8" 
+                                Padding="15" 
+                                Margin="0,0,0,12"
+                                BorderBrush="Black"
+                                BorderThickness="1"
+                                Cursor="Hand"
+                                MouseLeftButtonUp="TopSparziel_Click">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="#2C2C3C"/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Bezeichnung}" 
+                                          FontSize="14" 
+                                          FontWeight="SemiBold" 
+                                          Foreground="White"
+                                          TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text= "{Binding Betrag, StringFormat={}{0:F2} €}" 
+                                          Foreground="#B0B0B0" 
+                                          FontSize="11"
+                                          Margin="0,5,0,8"/>
+                                        <ProgressBar Height="8" 
+                                            Background="#2C2C3C" 
+                                            Foreground="#7CFF4E" 
+                                            BorderThickness="0" 
+                                            Value="{Binding Prozent, Mode=OneWay}"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
             </StackPanel>
         </materialDesign:Card>
     </Grid>

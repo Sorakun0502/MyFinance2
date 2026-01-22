@@ -4,18 +4,8 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace MyFinance.Pages
 {
@@ -25,21 +15,41 @@ namespace MyFinance.Pages
     public partial class MainWindowPage : Page
     {
         TransactionRespitory _transactionRespitory { get; set; }
-        public ObservableCollection<Transaction> AllTransactions { get; set; }
         public ObservableCollection<Transaction> RecentTransactions { get; set; }
+        public ObservableCollection<Sparziel> TopFiveSparziel { get; set; }
         public MainWindowPage()
         {
             InitializeComponent();
-            
-            AllTransactions = new ObservableCollection<Transaction>();
+           
             RecentTransactions = new ObservableCollection<Transaction>();
+            TopFiveSparziel = new ObservableCollection<Sparziel>();
 
             _transactionRespitory = new TransactionRespitory();
 
             LoadTransactions();
+            LoadTopFiveSparziel();
             BalanceTextBlock.Text = LoadBalance();
 
             this.DataContext = this;
+        }
+        private void LoadTopFiveSparziel()
+        {
+            try
+            {
+                SparzielRepository sparzielRepository = new SparzielRepository();
+                List<Sparziel> sparziele = sparzielRepository.GetSparzielByUser(UserSession.UserId);
+                TopFiveSparziel.Clear();
+                int resetCount = Math.Min(5, sparziele.Count);
+                for (int i = 0; i < resetCount; i++)
+                {
+                    TopFiveSparziel.Add(sparziele[i]);
+                }
+                Debug.WriteLine($"LoadTopFiveSparziel(): {sparziele.Count} Sparziele wurden geladen");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Es ist ein Fehler beim Holen der Sparziele aufgetreten\n{ex.Message}");
+            }
         }
         private void LoadTransactions()
         {
@@ -47,13 +57,7 @@ namespace MyFinance.Pages
             {
                 List<Transaction> transactions = _transactionRespitory.GetTransactionByUser(UserSession.UserId);
 
-                AllTransactions.Clear();
                 RecentTransactions.Clear();
-
-                foreach (Transaction transaction in transactions)
-                {
-                    AllTransactions.Add(transaction);
-                }
 
                 int resetCount = Math.Min(5, transactions.Count);
                 for (int i = 0; i < resetCount; i++)
@@ -100,6 +104,21 @@ namespace MyFinance.Pages
             catch (Exception ex)
             {
                 MessageBox.Show($"Es ist ein Fehler beim Erstellen der Buchung aufgetreten\n{ex.Message}");
+            }
+        }
+
+        private void TopSparziel_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            try
+            {
+                if (sender is Border border && border.DataContext is Sparziel ausgewaehltessparziel)
+                {
+                    NavigationService?.Navigate(new SparzielDetailsPage(ausgewaehltessparziel));
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Fehler beim Öffnen der Details:\n{ex.Message}", "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

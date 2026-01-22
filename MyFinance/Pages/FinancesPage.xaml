@@ -7,24 +7,25 @@
       xmlns:local="clr-namespace:MyFinance.Pages"
       mc:Ignorable="d"
       d:DesignHeight="800" d:DesignWidth="1200"
-      Background="{StaticResource PrimaryRadialGradient}"
       Title="Finanzen">
 
     <Grid Margin="20">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" />
             <!-- Header -->
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="*" />
             <!-- Content -->
         </Grid.RowDefinitions>
 
         <!-- Header mit Titel und Fixkosten Button -->
         <Grid Grid.Row="0" Margin="0,0,0,20">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
+
+            <materialDesign:Snackbar MessageQueue="{materialDesign:MessageQueue}" Grid.Column="1" x:Name="SnackbarFinance" VerticalAlignment="Top" HorizontalAlignment="Center" Background="#4f0707" />
 
             <!-- Zurück Button -->
             <Button Grid.Column="0"
@@ -36,7 +37,7 @@
                     Padding="10,5"
                     HorizontalAlignment="Left"
                     Margin="0,0,15,0"
-                    Click="ZurueckButton_Click"/>
+                    Click="ZurueckButton_Click" />
 
             <!-- Titel -->
             <TextBlock Grid.Column="1"
@@ -44,7 +45,7 @@
                        FontSize="26"
                        FontWeight="Bold"
                        Foreground="White"
-                       VerticalAlignment="Center"/>
+                       VerticalAlignment="Center" />
 
             <!-- Fixkosten Button -->
             <Button Grid.Column="2"
@@ -59,7 +60,7 @@
                     <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#45a049"/>
+                                <Setter Property="Background" Value="#45a049" />
                             </Trigger>
                         </Style.Triggers>
                     </Style>
@@ -70,9 +71,9 @@
         <!-- Main Content -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="1.2*"/>
+                <ColumnDefinition Width="1.2*" />
                 <!-- Kalender -->
-                <ColumnDefinition Width="1.8*"/>
+                <ColumnDefinition Width="1.8*" />
                 <!-- Transaktionsliste -->
             </Grid.ColumnDefinitions>
 
@@ -86,8 +87,8 @@
                     Background="Transparent">
                 <Grid>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
                     <!-- Kalender Header -->
@@ -96,45 +97,9 @@
                                    FontSize="20"
                                    FontWeight="Bold"
                                    Foreground="White"
-                                   Margin="0,0,0,10"/>
+                                   Margin="0,0,0,10" />
 
-                        <Separator Background="#333" Margin="0,0,0,10"/>
-
-                        <!-- Monat Navigation -->
-                        <Grid Margin="0,0,0,15">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <Button Grid.Column="0"
-                                    Content="◄"
-                                    Background="Transparent"
-                                    Foreground="White"
-                                    BorderBrush="White"
-                                    BorderThickness="1"
-                                    Padding="10,5"
-                                    Click="VorherigerMonatButton_Click"/>
-
-                            <TextBlock Grid.Column="1"
-                                       x:Name="AktuellerMonatText"
-                                       Text="Januar 2026"
-                                       FontSize="16"
-                                       FontWeight="SemiBold"
-                                       Foreground="White"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"/>
-
-                            <Button Grid.Column="2"
-                                    Content="►"
-                                    Background="Transparent"
-                                    Foreground="White"
-                                    BorderBrush="White"
-                                    BorderThickness="1"
-                                    Padding="10,5"
-                                    Click="NaechsterMonatButton_Click"/>
-                        </Grid>
+                        <Separator Background="#333" Margin="0,0,0,10" />
                     </StackPanel>
 
                     <!-- Kalender Grid -->
@@ -144,33 +109,33 @@
                               Foreground="White"
                               BorderBrush="Transparent"
                               BorderThickness="0"
-                              SelectionMode="SingleDate"
+                              SelectionMode="MultipleRange"
                               SelectedDatesChanged="TransaktionenKalender_SelectedDatesChanged">
                         <Calendar.CalendarDayButtonStyle>
                             <Style TargetType="CalendarDayButton">
-                                <Setter Property="Background" Value="Transparent"/>
-                                <Setter Property="Foreground" Value="White"/>
-                                <Setter Property="FontSize" Value="12"/>
-                                <Setter Property="Margin" Value="2"/>
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Foreground" Value="White" />
+                                <Setter Property="FontSize" Value="30" />
+                                <Setter Property="Margin" Value="2" />
                                 <Style.Triggers>
                                     <Trigger Property="IsToday" Value="True">
-                                        <Setter Property="Background" Value="#4CAF50"/>
-                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="Background" Value="#4CAF50" />
+                                        <Setter Property="Foreground" Value="White" />
                                     </Trigger>
                                     <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#3C3C4C"/>
+                                        <Setter Property="Background" Value="#3C3C4C" />
                                     </Trigger>
                                     <Trigger Property="IsSelected" Value="True">
-                                        <Setter Property="Background" Value="#1852AC"/>
-                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="Background" Value="#1852AC" />
+                                        <Setter Property="Foreground" Value="White" />
                                     </Trigger>
                                 </Style.Triggers>
                             </Style>
                         </Calendar.CalendarDayButtonStyle>
                         <Calendar.CalendarButtonStyle>
                             <Style TargetType="CalendarButton">
-                                <Setter Property="Background" Value="Transparent"/>
-                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Foreground" Value="White" />
                             </Style>
                         </Calendar.CalendarButtonStyle>
                     </Calendar>
@@ -187,28 +152,59 @@
                     Background="Transparent">
                 <Grid>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
                     <!-- Transaktionen Header -->
                     <Grid Grid.Row="0" Margin="0,0,0,15">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-
-                        <TextBlock Grid.Column="0"
-                                   Text="Alle Transaktionen"
-                                   FontSize="20"
-                                   FontWeight="Bold"
-                                   Foreground="White"/>
+                        
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Column="0">
+                            <TextBlock Grid.Column="0"
+                                       Text="Transaktionen"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="White"
+                                       HorizontalAlignment="Left"
+                                       Padding="10,5"/>
+                            
+                        </StackPanel>
 
                         <!-- Filter/Such-Bereich -->
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button Grid.Column="0" HorizontalAlignment="Right" Click="ShowAllTransactions_Click" 
+                                    Content="Filter zurücksetzen"
+                                    Background="Transparent"
+                                    Foreground="White"
+                                    BorderBrush="White"
+                                    BorderThickness="1"
+                                    Padding="10,5"
+                                    Margin="10"/>
+                            <Button Grid.Column="0" HorizontalAlignment="Center" Content="Neue Buchung" Background="#4CAF50"
+                                    Foreground="White"
+                                    Padding="15,2"
+                                    FontSize="14"
+                                    FontWeight="SemiBold" 
+                                    Click="NeueBuchung_Click"
+                                    Margin="10">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#45a049" />
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                             <TextBox x:Name="SuchTextBox"
                                      Width="200"
+                                     Height="30"
                                      Background="#2C2C3C"
                                      Foreground="White"
                                      BorderBrush="White"
@@ -216,13 +212,14 @@
                                      Padding="8,5"
                                      VerticalContentAlignment="Center"
                                      materialDesign:HintAssist.Hint="Suchen..."
-                                     TextChanged="SuchTextBox_TextChanged"/>
+                                     TextChanged="SuchTextBox_TextChanged" />
                         </StackPanel>
                     </Grid>
 
                     <!-- DataGrid für Transaktionen -->
                     <DataGrid Grid.Row="1"
                               x:Name="TransaktionenGrid"
+                              ItemsSource="{Binding transactions}"
                               AutoGenerateColumns="False"
                               Background="Transparent"
                               Foreground="White"
@@ -232,7 +229,7 @@
                               SelectionMode="Single"
                               SelectionUnit="FullRow"
                               VerticalScrollBarVisibility="Auto"
-                              HorizontalScrollBarVisibility="Disabled"
+                              HorizontalScrollBarVisibility="Auto"
                               MouseRightButtonUp="TransaktionenGrid_MouseRightButtonUp">
 
                         <DataGrid.ContextMenu>
@@ -241,22 +238,22 @@
                                           Foreground="White"
                                           Click="TransaktionDetails_Click">
                                     <MenuItem.Icon>
-                                        <materialDesign:PackIcon Kind="InformationOutline" Foreground="White"/>
+                                        <materialDesign:PackIcon Kind="InformationOutline" Foreground="White" />
                                     </MenuItem.Icon>
                                 </MenuItem>
-                                <Separator Background="#555"/>
+                                <Separator Background="#555" />
                                 <MenuItem Header="Transaktion bearbeiten"
                                           Foreground="White"
                                           Click="TransaktionBearbeiten_Click">
                                     <MenuItem.Icon>
-                                        <materialDesign:PackIcon Kind="Pencil" Foreground="White"/>
+                                        <materialDesign:PackIcon Kind="Pencil" Foreground="White" />
                                     </MenuItem.Icon>
                                 </MenuItem>
                                 <MenuItem Header="Transaktion löschen"
                                           Foreground="White"
                                           Click="TransaktionLoeschen_Click">
                                     <MenuItem.Icon>
-                                        <TextBlock Text="🗑️" FontSize="14"/>
+                                        <TextBlock Text="🗑️" FontSize="14" />
                                     </MenuItem.Icon>
                                 </MenuItem>
                             </ContextMenu>
@@ -264,15 +261,15 @@
 
                         <DataGrid.RowStyle>
                             <Style TargetType="DataGridRow">
-                                <Setter Property="Background" Value="Transparent"/>
-                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Foreground" Value="White" />
                                 <Style.Triggers>
                                     <Trigger Property="IsSelected" Value="True">
-                                        <Setter Property="Background" Value="#3C3C4C"/>
-                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="Background" Value="#3C3C4C" />
+                                        <Setter Property="Foreground" Value="White" />
                                     </Trigger>
                                     <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#2C2C3C"/>
+                                        <Setter Property="Background" Value="#2C2C3C" />
                                     </Trigger>
                                 </Style.Triggers>
                             </Style>
@@ -280,11 +277,11 @@
 
                         <DataGrid.ColumnHeaderStyle>
                             <Style TargetType="DataGridColumnHeader">
-                                <Setter Property="Foreground" Value="White"/>
-                                <Setter Property="FontWeight" Value="Bold"/>
-                                <Setter Property="Background" Value="Transparent"/>
-                                <Setter Property="Padding" Value="8"/>
-                                <Setter Property="FontSize" Value="13"/>
+                                <Setter Property="Foreground" Value="White" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Padding" Value="8" />
+                                <Setter Property="FontSize" Value="13" />
                             </Style>
                         </DataGrid.ColumnHeaderStyle>
 
@@ -292,12 +289,12 @@
                             <!-- Datum -->
                             <DataGridTextColumn Header="Datum"
                                                 Width="1.2*"
-                                                Binding="{Binding Date, StringFormat={}{0:dd.MM.yyyy HH:mm}}"/>
+                                                Binding="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}" />
 
                             <!-- Sender/Empfänger -->
                             <DataGridTextColumn Header="Sender/Empfänger"
                                                 Width="1.5*"
-                                                Binding="{Binding ReceiverSender}"/>
+                                                Binding="{Binding ReceiverSender}" />
 
                             <!-- Betrag -->
                             <DataGridTemplateColumn Header="Betrag" Width="1*">
@@ -310,10 +307,12 @@
                                                 <Style TargetType="Border">
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsIncome}" Value="True">
-                                                            <Setter Property="Background" Value="#2D5F2D"/>
+                                                            <Setter Property="Background" Value="{Binding ColorCode}" />
+                                                            <Setter Property="MinWidth" Value="80" />
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding IsIncome}" Value="False">
-                                                            <Setter Property="Background" Value="#8B6914"/>
+                                                            <Setter Property="Background" Value="{Binding ColorCode}" />
+                                                            <Setter Property="MinWidth" Value="80" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
@@ -325,10 +324,12 @@
                                                     <Style TargetType="TextBlock">
                                                         <Style.Triggers>
                                                             <DataTrigger Binding="{Binding IsIncome}" Value="True">
-                                                                <Setter Property="Text" Value="{Binding Amount, StringFormat=+{0:F2} €}"/>
+                                                                <Setter Property="Text" Value="{Binding Amount, StringFormat=+{0:F2} €}" />
+                                                                <Setter Property="HorizontalAlignment" Value="Center" />
                                                             </DataTrigger>
                                                             <DataTrigger Binding="{Binding IsIncome}" Value="False">
-                                                                <Setter Property="Text" Value="{Binding Amount}"/>
+                                                                <Setter Property="Text" Value="{Binding Amount, StringFormat={}{0:F2} €}" />
+                                                                <Setter Property="HorizontalAlignment" Value="Center" />
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
@@ -342,7 +343,7 @@
                             <!-- Notiz -->
                             <DataGridTextColumn Header="Notiz"
                                                 Width="2*"
-                                                Binding="{Binding Notes}"/>
+                                                Binding="{Binding Notes}" />
                         </DataGrid.Columns>
                     </DataGrid>
 
@@ -354,9 +355,9 @@
                             Margin="0,15,0,0">
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
                             <!-- Einnahmen -->
@@ -364,12 +365,12 @@
                                 <TextBlock Text="Einnahmen"
                                            FontSize="12"
                                            Foreground="#B0B0B0"
-                                           Margin="0,0,0,5"/>
+                                           Margin="0,0,0,5" />
                                 <TextBlock x:Name="EinnahmenText"
                                            Text="0,00 €"
                                            FontSize="18"
                                            FontWeight="Bold"
-                                           Foreground="#2D5F2D"/>
+                                           Foreground="#2D5F2D" />
                             </StackPanel>
 
                             <!-- Ausgaben -->
@@ -377,12 +378,12 @@
                                 <TextBlock Text="Ausgaben"
                                            FontSize="12"
                                            Foreground="#B0B0B0"
-                                           Margin="0,0,0,5"/>
+                                           Margin="0,0,0,5" />
                                 <TextBlock x:Name="AusgabenText"
                                            Text="0,00 €"
                                            FontSize="18"
                                            FontWeight="Bold"
-                                           Foreground="#8B6914"/>
+                                           Foreground="#8B6914" />
                             </StackPanel>
 
                             <!-- Bilanz -->
@@ -390,12 +391,12 @@
                                 <TextBlock Text="Bilanz"
                                            FontSize="12"
                                            Foreground="#B0B0B0"
-                                           Margin="0,0,0,5"/>
+                                           Margin="0,0,0,5" />
                                 <TextBlock x:Name="BilanzText"
                                            Text="0,00 €"
                                            FontSize="18"
                                            FontWeight="Bold"
-                                           Foreground="White"/>
+                                           Foreground="White" />
                             </StackPanel>
                         </Grid>
                     </Border>
