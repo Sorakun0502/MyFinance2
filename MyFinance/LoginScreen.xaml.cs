@@ -13,7 +13,7 @@ namespace MyFinance
     /// </summary>
     public partial class LoginScreen : Window
     {
-        private UserRepsository repo = new UserRepsository();
+        private UserRepository repo = new UserRepository();
 
         public LoginScreen()
         {
