@@ -1,15 +1,19 @@
-﻿<Page x:Class="MyFinance.Pages.ProfilePage"
+﻿<!-- ProfilePage.xaml - Pfad: MyFinance/Pages/ProfilePage.xaml -->
+
+<Page x:Class="MyFinance.Pages.ProfilePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-      xmlns:local="clr-namespace:MyFinance"
+      xmlns:local="clr-namespace:MyFinance.Pages"
       mc:Ignorable="d"
       d:DesignHeight="800" d:DesignWidth="1200"
       Background="Transparent">
 
     <Page.Resources>
+        <local:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+
         <Style x:Key="ProfileCard" TargetType="materialDesign:Card">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="#1A1A2E" />
@@ -52,63 +56,155 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- Linke Spalte -->
             <StackPanel Grid.Column="0" Margin="0,0,20,0">
 
-                <!-- Profilbild Card -->
                 <materialDesign:Card Style="{StaticResource ProfileCard}">
                     <StackPanel HorizontalAlignment="Center">
                         <TextBlock Text="Profilbild"
                                    Style="{StaticResource SectionTitle}"
                                    TextAlignment="Center" />
 
-                        <!-- Profilbild -->
-                        <Border Background="#B0B0B0"
-                                Width="150"
-                                Height="150"
-                                CornerRadius="75"
-                                Margin="0,0,0,20"
-                                Cursor="Hand"
-                                MouseDown="ProfileImage_MouseDown">
+                        <Grid Width="200" Height="240" Margin="0,0,0,0">
+                            <Grid Width="150" Height="150" VerticalAlignment="Top" HorizontalAlignment="Center">
+                                <Ellipse Width="150" Height="150">
+                                    <Ellipse.Fill>
+                                        <ImageBrush x:Name="ProfileImageBrush" 
+                                                    Stretch="UniformToFill">
+                                            <ImageBrush.ImageSource>
+                                                <Binding ElementName="ProfileImage" Path="Source"/>
+                                            </ImageBrush.ImageSource>
+                                        </ImageBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
 
-                            <Grid>
+                                <Ellipse Width="150" 
+                                         Height="150" 
+                                         Fill="#B0B0B0"
+                                         x:Name="DefaultAvatarCircle">
+                                    <Ellipse.Visibility>
+                                        <Binding ElementName="ProfileImage" 
+                                                 Path="Source" 
+                                                 Converter="{StaticResource NullToVisibilityConverter}"/>
+                                    </Ellipse.Visibility>
+                                </Ellipse>
 
-                                <!-- Das echte Profilbild -->
-                                <Image x:Name="ProfileImage"
-                                       Stretch="UniformToFill"
-                                       ClipToBounds="True"
-                                       Width="150"
-                                       Height="150"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Center" />
+                                <materialDesign:PackIcon Kind="Account"
+                                                         Width="60"
+                                                         Height="60"
+                                                         Foreground="White"
+                                                         VerticalAlignment="Center"
+                                                         HorizontalAlignment="Center"
+                                                         x:Name="DefaultAvatarIcon">
+                                    <materialDesign:PackIcon.Visibility>
+                                        <Binding ElementName="ProfileImage" 
+                                                 Path="Source" 
+                                                 Converter="{StaticResource NullToVisibilityConverter}"/>
+                                    </materialDesign:PackIcon.Visibility>
+                                </materialDesign:PackIcon>
 
-                                <!-- Overlay -->
-                                <Border Background="#80000000"
-                                        CornerRadius="75"
-                                        Opacity="0"
-                                        x:Name="ImageOverlay">
+                                <Image x:Name="ProfileImage" 
+                                       Visibility="Collapsed"/>
+
+                                <Grid x:Name="HoverOverlay"
+                                      Width="150" 
+                                      Height="150"
+                                      Background="Transparent"
+                                      Cursor="Hand"
+                                      MouseEnter="ProfileImageArea_MouseEnter"
+                                      MouseLeave="ProfileImageArea_MouseLeave"
+                                      MouseLeftButtonDown="ProfileImageArea_Click">
+
+                                    <Ellipse x:Name="DarkOverlay"
+                                             Width="150" 
+                                             Height="150"
+                                             Fill="#80000000"
+                                             Opacity="0"/>
+
                                     <materialDesign:PackIcon Kind="Camera"
                                                              Width="40"
                                                              Height="40"
                                                              Foreground="White"
                                                              VerticalAlignment="Center"
-                                                             HorizontalAlignment="Center" />
-                                </Border>
-
+                                                             HorizontalAlignment="Center"
+                                                             x:Name="CameraIcon"
+                                                             Opacity="0"/>
+                                </Grid>
                             </Grid>
-                        </Border>
 
-                        <Button x:Name="ChangeProfileImageButton"
-                                Content="Bild ändern"
-                                Style="{StaticResource MaterialDesignRaisedButton}"
-                                Background="Transparent"
-                                Foreground="White"
-                                Width="150"
-                                Click="ChangeProfileImage_Click" />
+                            <materialDesign:Card x:Name="ProfileImageDropdown"
+                                                 Background="#2C2C3C"
+                                                 Padding="0"
+                                                 VerticalAlignment="Bottom"
+                                                 HorizontalAlignment="Center"
+                                                 Visibility="Collapsed"
+                                                 Width="200"
+                                                 Panel.ZIndex="1000">
+                                <StackPanel>
+                                    <Button Content="Profilbild bearbeiten"
+                                            Background="Transparent"
+                                            Foreground="White"
+                                            HorizontalContentAlignment="Left"
+                                            Padding="15,10"
+                                            BorderThickness="0"
+                                            Click="EditProfilePicture_Click">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="{TemplateBinding Background}"
+                                                                    Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="Background" Value="#3C3C4C"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+
+                                    <Separator Background="#444" Margin="0"/>
+
+                                    <Button Content="Profilbild löschen"
+                                            Background="Transparent"
+                                            Foreground="White"
+                                            HorizontalContentAlignment="Left"
+                                            Padding="15,10"
+                                            BorderThickness="0"
+                                            Click="DeleteProfilePicture_Click">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="{TemplateBinding Background}"
+                                                                    Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="Background" Value="#3C3C4C"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </StackPanel>
+                            </materialDesign:Card>
+                        </Grid>
                     </StackPanel>
                 </materialDesign:Card>
 
-                <!-- Registrierungsinformationen Card -->
                 <materialDesign:Card Style="{StaticResource ProfileCard}">
                     <StackPanel>
                         <TextBlock Text="Registrierung"
@@ -137,10 +233,8 @@
                 </materialDesign:Card>
             </StackPanel>
 
-            <!-- Rechte Spalte -->
             <StackPanel Grid.Column="1">
 
-                <!-- Persönliche Daten -->
                 <materialDesign:Card Style="{StaticResource ProfileCard}">
                     <StackPanel>
                         <TextBlock Text="Persönliche Daten"
@@ -205,7 +299,6 @@
                     </StackPanel>
                 </materialDesign:Card>
 
-                <!-- Sicherheit -->
                 <materialDesign:Card Style="{StaticResource ProfileCard}">
                     <StackPanel>
                         <TextBlock Text="Sicherheit"
@@ -266,7 +359,6 @@
                     </StackPanel>
                 </materialDesign:Card>
 
-                <!-- Konto löschen -->
                 <materialDesign:Card Style="{StaticResource ProfileCard}">
                     <StackPanel>
                         <TextBlock Text="Kontoverwaltung"
@@ -283,7 +375,6 @@
                     </StackPanel>
                 </materialDesign:Card>
 
-                <!-- Anmeldeverlauf -->
                 <materialDesign:Card Style="{StaticResource ProfileCard}">
                     <StackPanel>
                         <Grid Margin="0,0,0,20">

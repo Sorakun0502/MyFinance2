@@ -96,6 +96,7 @@
     <Compile Include="Pages\NeuesSparzielPage.xaml.cs">
       <DependentUpon>NeuesSparzielPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\NullToVisibilityConverter.cs" />
     <Compile Include="Pages\ProfilePage.xaml.cs">
       <DependentUpon>ProfilePage.xaml</DependentUpon>
     </Compile>

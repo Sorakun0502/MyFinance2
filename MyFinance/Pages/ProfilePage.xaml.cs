@@ -1,13 +1,19 @@
-﻿using Microsoft.Win32;
+﻿// ProfilePage.xaml.cs - Pfad: MyFinance/Pages/ProfilePage.xaml.cs
+
+using Microsoft.Win32;
 using MyFinance.Models;
 using MyFinance.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 
 namespace MyFinance.Pages
@@ -42,13 +48,31 @@ namespace MyFinance.Pages
 
                 if (!string.IsNullOrEmpty(profilePictureUrl))
                 {
-                    BitmapImage bitmap = new BitmapImage();
-                    bitmap.BeginInit();
-                    bitmap.UriSource = new Uri(profilePictureUrl);
-                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    bitmap.EndInit();
+                    try
+                    {
+                        BitmapImage bitmap = new BitmapImage();
+                        bitmap.BeginInit();
+                        bitmap.UriSource = new Uri(profilePictureUrl, UriKind.Absolute);
+                        bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                        bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
+                        bitmap.EndInit();
 
-                    ProfileImage.Source = bitmap;
+                        bitmap.DownloadCompleted += (s, e) =>
+                        {
+                            ProfileImage.Source = bitmap;
+                        };
+
+                        bitmap.DownloadFailed += (s, e) =>
+                        {
+                            MessageBox.Show($"Fehler beim Laden des Profilbilds: {e.ErrorException?.Message}",
+                                "Warnung", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        };
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Fehler beim Setzen des Profilbilds: {ex.Message}",
+                            "Warnung", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    }
                 }
 
                 RegistrationDateText.Text = UserSession.RegisteredSince.ToString("d");
@@ -60,51 +84,6 @@ namespace MyFinance.Pages
             {
                 MessageBox.Show($"Fehler beim Laden des Profils:\n{ex.Message}",
                     "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
-        private async void ChangeProfileImage_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                OpenFileDialog openFileDialog = new OpenFileDialog
-                {
-                    Title = "Profilbild auswählen",
-                    Filter = "Bilddateien|*.jpg;*.jpeg;*.png;*.gif;*.bmp|Alle Dateien|*.*",
-                    FilterIndex = 1
-                };
-
-                if (openFileDialog.ShowDialog() == true)
-                {
-                    ChangeProfileImageButton.IsEnabled = false;
-                    ChangeProfileImageButton.Content = "Wird hochgeladen...";
-
-                    string profilePictureUrl = await _profilePicturesRepo.UploadProfilePicture(
-                        UserSession.UserId,
-                        openFileDialog.FileName
-                    );
-
-                    BitmapImage bitmap = new BitmapImage();
-                    bitmap.BeginInit();
-                    bitmap.UriSource = new Uri(profilePictureUrl);
-                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    bitmap.EndInit();
-
-                    ProfileImage.Source = bitmap;
-
-                    MessageBox.Show("Profilbild erfolgreich aktualisiert!",
-                        "Erfolg", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Fehler beim Ändern des Profilbilds:\n{ex.Message}",
-                    "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            finally
-            {
-                ChangeProfileImageButton.IsEnabled = true;
-                ChangeProfileImageButton.Content = "Bild ändern";
             }
         }
 
@@ -185,17 +164,152 @@ namespace MyFinance.Pages
 
         private void DeleteAccount_Click(object sender, RoutedEventArgs e)
         {
-            
-        }
 
-        private void ProfileImage_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            
         }
 
         private void SavePersonalData_Click(object sender, RoutedEventArgs e)
         {
-            
+
+        }
+
+        private void ProfileImageArea_MouseEnter(object sender, MouseEventArgs e)
+        {
+            DoubleAnimation fadeIn = new DoubleAnimation
+            {
+                From = 0,
+                To = 1,
+                Duration = TimeSpan.FromMilliseconds(200)
+            };
+
+            DarkOverlay.BeginAnimation(UIElement.OpacityProperty, fadeIn);
+            CameraIcon.BeginAnimation(UIElement.OpacityProperty, fadeIn);
+        }
+
+        private void ProfileImageArea_MouseLeave(object sender, MouseEventArgs e)
+        {
+            if (ProfileImageDropdown.Visibility != Visibility.Visible)
+            {
+                DoubleAnimation fadeOut = new DoubleAnimation
+                {
+                    From = 1,
+                    To = 0,
+                    Duration = TimeSpan.FromMilliseconds(200)
+                };
+
+                DarkOverlay.BeginAnimation(UIElement.OpacityProperty, fadeOut);
+                CameraIcon.BeginAnimation(UIElement.OpacityProperty, fadeOut);
+            }
+        }
+
+        private void ProfileImageArea_Click(object sender, MouseButtonEventArgs e)
+        {
+            if (ProfileImageDropdown.Visibility == Visibility.Visible)
+            {
+                ProfileImageDropdown.Visibility = Visibility.Collapsed;
+
+                DoubleAnimation fadeOut = new DoubleAnimation
+                {
+                    From = 1,
+                    To = 0,
+                    Duration = TimeSpan.FromMilliseconds(200)
+                };
+                DarkOverlay.BeginAnimation(UIElement.OpacityProperty, fadeOut);
+                CameraIcon.BeginAnimation(UIElement.OpacityProperty, fadeOut);
+            }
+            else
+            {
+                ProfileImageDropdown.Visibility = Visibility.Visible;
+            }
+        }
+
+        private async void EditProfilePicture_Click(object sender, RoutedEventArgs e)
+        {
+            ProfileImageDropdown.Visibility = Visibility.Collapsed;
+
+            try
+            {
+                OpenFileDialog openFileDialog = new OpenFileDialog
+                {
+                    Title = "Profilbild auswählen",
+                    Filter = "Bilddateien (*.jpg;*.jpeg;*.png;*.gif;*.bmp)|*.jpg;*.jpeg;*.png;*.gif;*.bmp",
+                    FilterIndex = 1
+                };
+
+                if (openFileDialog.ShowDialog() == true)
+                {
+                    DarkOverlay.Opacity = 1;
+                    CameraIcon.Opacity = 0;
+
+                    TextBlock loadingText = new TextBlock
+                    {
+                        Text = "Wird hochgeladen...",
+                        Foreground = Brushes.White,
+                        FontSize = 12,
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment = VerticalAlignment.Center
+                    };
+
+                    HoverOverlay.Children.Add(loadingText);
+
+                    try
+                    {
+                        string profilePictureUrl = await _profilePicturesRepo.UploadProfilePicture(
+                            UserSession.UserId,
+                            openFileDialog.FileName
+                        );
+
+                        BitmapImage bitmap = new BitmapImage();
+                        bitmap.BeginInit();
+                        bitmap.UriSource = new Uri(profilePictureUrl, UriKind.Absolute);
+                        bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                        bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
+                        bitmap.EndInit();
+
+                        ProfileImage.Source = bitmap;
+
+                        MessageBox.Show("Profilbild erfolgreich aktualisiert!",
+                            "Erfolg", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                    finally
+                    {
+                        HoverOverlay.Children.Remove(loadingText);
+                        DarkOverlay.Opacity = 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Fehler beim Ändern des Profilbilds:\n{ex.Message}",
+                    "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private async void DeleteProfilePicture_Click(object sender, RoutedEventArgs e)
+        {
+            ProfileImageDropdown.Visibility = Visibility.Collapsed;
+
+            var result = MessageBox.Show(
+                "Möchten Sie Ihr Profilbild wirklich löschen?",
+                "Profilbild löschen",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    await _profilePicturesRepo.DeleteProfilePicture(UserSession.UserId);
+                    ProfileImage.Source = null;
+
+                    MessageBox.Show("Profilbild erfolgreich gelöscht.",
+                        "Erfolg", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Fehler beim Löschen des Profilbilds:\n{ex.Message}",
+                        "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
     }
 }
