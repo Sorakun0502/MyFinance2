@@ -1,14 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
+﻿using MaterialDesignThemes.Wpf;
+using MyFinance.Models;
+using MyFinance.Services;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
-using MaterialDesignThemes.Wpf;
-using MyFinance.Models;
-using MyFinance.Repositories;
-using MyFinance.Services;
+using System.Windows.Threading;
 
 namespace MyFinance.Pages
 {
@@ -18,6 +15,8 @@ namespace MyFinance.Pages
     public partial class FinancesPage : Page
     {
         private readonly TransactionService _transactionService;
+        private DispatcherTimer _searchTimer;
+        private string _pendingSearchText = string.Empty;
         public FinancesPage()
         {
             InitializeComponent();
@@ -26,10 +25,37 @@ namespace MyFinance.Pages
 
             this.DataContext = _transactionService;
 
-            SnackbarFinance.MessageQueue = new SnackbarMessageQueue();
+            SnackbarFinance.MessageQueue = new SnackbarMessageQueue(TimeSpan.FromSeconds(3));
+
+            _searchTimer = new DispatcherTimer();
+            _searchTimer.Interval = TimeSpan.FromMilliseconds(500);
+            _searchTimer.Tick += SearchTimer_Tick;
 
             LoadTransactions();
         }
+
+        private void SearchTimer_Tick(object sender, EventArgs e)
+        {
+            _searchTimer.Stop();
+            try
+            {
+                if (string.IsNullOrWhiteSpace(_pendingSearchText))
+                {
+                    _transactionService.ResetFilters(UserSession.UserId);
+                    return;
+                }
+
+                _transactionService.SearchByName(UserSession.UserId, _pendingSearchText);
+            }
+            catch
+            {
+                if (!string.IsNullOrWhiteSpace(_pendingSearchText))
+                {
+                    SnackbarFinance.MessageQueue.Enqueue($"Keine Ergebnisse für '{_pendingSearchText}' gefunden");
+                }
+            }
+        }
+
         private void LoadTransactions()
         {
             try
@@ -57,7 +83,7 @@ namespace MyFinance.Pages
 
         private void TransaktionenKalender_SelectedDatesChanged(object sender, SelectionChangedEventArgs e)
         {
-           Calendar calendar = sender as Calendar;
+           System.Windows.Controls.Calendar calendar = sender as System.Windows.Controls.Calendar;
             if (calendar.SelectedDate != null)
             {
                 try
@@ -73,19 +99,10 @@ namespace MyFinance.Pages
 
         private void SuchTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            string searchText = (sender as TextBox)?.Text ?? string.Empty;
+            _pendingSearchText = (sender as TextBox)?.Text ?? string.Empty;
 
-            try
-            {
-                _transactionService.SearchByName(UserSession.UserId, searchText);
-            }
-            catch
-            {
-                if (!string.IsNullOrWhiteSpace(searchText))
-                {
-                    SnackbarFinance.MessageQueue.Enqueue($"Keine Ergebnisse gefunden");
-                }
-            }
+            _searchTimer.Stop();
+            _searchTimer.Start();
         }
         private void TransaktionenGrid_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {

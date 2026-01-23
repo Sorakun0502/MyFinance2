@@ -367,7 +367,7 @@
                                            Foreground="#B0B0B0"
                                            Margin="0,0,0,5" />
                                 <TextBlock x:Name="EinnahmenText"
-                                           Text="{Binding Income, StringFormat={}{0:C2}}"
+                                           Text="{Binding Income, StringFormat={}{0:F2} €}"
                                            FontSize="18"
                                            FontWeight="Bold"
                                            Foreground="#2D5F2D" />
@@ -380,7 +380,7 @@
                                            Foreground="#B0B0B0"
                                            Margin="0,0,0,5" />
                                 <TextBlock x:Name="AusgabenText"
-                                           Text="{Binding Expanse, StringFormat={}{0:C2}}"
+                                           Text="{Binding Expanse, StringFormat={}{0:F2} €}"
                                            FontSize="18"
                                            FontWeight="Bold"
                                            Foreground="#8B6914" />
@@ -396,7 +396,7 @@
                                            FontSize="18"
                                            FontWeight="Bold"
                                            Foreground="White"
-                                           Text="{Binding Balance, StringFormat={}{0:C2}}"/>
+                                           Text="{Binding Balance, StringFormat={}{0:F2} €}"/>
                             </StackPanel>
                         </Grid>
                     </Border>

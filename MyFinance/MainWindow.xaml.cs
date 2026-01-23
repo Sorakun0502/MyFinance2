@@ -61,5 +61,10 @@ namespace MyFinance
 			ContentFrame.Visibility = Visibility.Visible;
 			ContentFrame.Navigate(new FinancesPage());
         }
+
+        private void TestPage_Click(object sender, RoutedEventArgs e)
+        {
+            
+        }
     }
 }

@@ -60,7 +60,7 @@
                                                     FontWeight="SemiBold"
                                                     HorizontalAlignment="Left" />
                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                                <TextBlock Text="{Binding Amount}"
+                                                <TextBlock Text="{Binding Amount, StringFormat={}{0:f2}}"
                                                         Foreground="White"
                                                         FontWeight="Bold"
                                                         HorizontalAlignment="Center" />

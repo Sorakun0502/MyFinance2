@@ -63,34 +63,35 @@
                                           Foreground="White"
                                           Height="35"
                                           DisplayMemberPath="Bezeichnung"
-                                          BorderBrush="Transparent"
-                                          BorderThickness="1"
-                                          Padding="5,0,0,0">
+                                          materialDesign:ColorZoneAssist.Mode="Custom"
+                                          materialDesign:TextFieldAssist.UnderlineBrush="Transparent"
+                                          materialDesign:ComboBoxAssist.ShowSelectedItem="True">
 
                                     <ComboBox.Resources>
+                                        <SolidColorBrush x:Key="MaterialDesignPaper" Color="#2C2C3C" />
+                                        <SolidColorBrush x:Key="MaterialDesignCardBackground" Color="Transparent" />
+
                                         <Style TargetType="Border">
-                                            <Setter Property="Background" Value="#2C2C3C"/>
-                                            <Setter Property="BorderBrush" Value="#2C2C3C"/>
-                                            <Setter Property="BorderThickness" Value="0"/>
+                                            <Setter Property="Background" Value="White"/>
+                                            <Setter Property="BorderThickness" Value="3"/>
                                         </Style>
                                     </ComboBox.Resources>
+
                                     <ComboBox.ItemContainerStyle>
-                                        <Style TargetType="ComboBoxItem">
+                                        <Style TargetType="ComboBoxItem" BasedOn="{StaticResource MaterialDesignComboBoxItemStyle}">
                                             <Setter Property="Background" Value="#2C2C3C"/>
                                             <Setter Property="Foreground" Value="White"/>
-                                            <Setter Property="Padding" Value="8"/>
-                                            <Setter Property="HorizontalContentAlignment" Value="Left"/>
                                             <Style.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
                                                     <Setter Property="Background" Value="#3C3C4C"/>
                                                 </Trigger>
                                                 <Trigger Property="IsSelected" Value="True">
                                                     <Setter Property="Background" Value="#505070"/>
+                                                    <Setter Property="Foreground" Value="White"/>
                                                 </Trigger>
                                             </Style.Triggers>
                                         </Style>
                                     </ComboBox.ItemContainerStyle>
-
                                 </ComboBox>
                             </StackPanel>
 
