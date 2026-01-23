@@ -1,13 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
+﻿using MaterialDesignThemes.Wpf;
+using MyFinance.Models;
+using MyFinance.Services;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
-using MaterialDesignThemes.Wpf;
-using MyFinance.Models;
-using MyFinance.Repositories;
+using System.Windows.Threading;
 
 namespace MyFinance.Pages
 {
@@ -16,59 +14,58 @@ namespace MyFinance.Pages
     /// </summary>
     public partial class FinancesPage : Page
     {
-        public ObservableCollection<Transaction> transactions { get; set; }
+        private readonly TransactionService _transactionService;
+        private DispatcherTimer _searchTimer;
+        private string _pendingSearchText = string.Empty;
         public FinancesPage()
         {
             InitializeComponent();
-            this.DataContext = this;
-            TransactionRespitory transactionRespitory = new TransactionRespitory();
-            transactions = new ObservableCollection<Transaction>(transactionRespitory.GetTransactionByUser(UserSession.UserId));
-            transactions.CollectionChanged += Transactions_CollectionChanged;
 
-            SnackbarFinance.MessageQueue = new SnackbarMessageQueue();
-            
-            Transactions_CollectionChanged(transactions,new System.Collections.Specialized.NotifyCollectionChangedEventArgs(System.Collections.Specialized.NotifyCollectionChangedAction.Reset));
+            _transactionService = TransactionService.Instance;
+
+            this.DataContext = _transactionService;
+
+            SnackbarFinance.MessageQueue = new SnackbarMessageQueue(TimeSpan.FromSeconds(3));
+
+            _searchTimer = new DispatcherTimer();
+            _searchTimer.Interval = TimeSpan.FromMilliseconds(500);
+            _searchTimer.Tick += SearchTimer_Tick;
+
+            LoadTransactions();
         }
 
-        private void Transactions_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        private void SearchTimer_Tick(object sender, EventArgs e)
         {
-            BilanzText.Text = Balance().ToString("C2");
-            AusgabenText.Text = Expanse().ToString("C2");
-            EinnahmenText.Text = Income().ToString("C2");
-        }
-
-        private decimal Balance()
-        {
-            decimal balance = 0;
-            foreach (Transaction transaction in transactions)
+            _searchTimer.Stop();
+            try
             {
-                balance += transaction.Amount;
-            }
-            return balance;
-        }
-        private decimal Expanse()
-        {
-            decimal expanse = 0;
-            foreach (Transaction transaction in transactions)
-            {
-                if(transaction.Amount < 0)
+                if (string.IsNullOrWhiteSpace(_pendingSearchText))
                 {
-                    expanse += transaction.Amount;
+                    _transactionService.ResetFilters(UserSession.UserId);
+                    return;
+                }
+
+                _transactionService.SearchByName(UserSession.UserId, _pendingSearchText);
+            }
+            catch
+            {
+                if (!string.IsNullOrWhiteSpace(_pendingSearchText))
+                {
+                    SnackbarFinance.MessageQueue.Enqueue($"Keine Ergebnisse für '{_pendingSearchText}' gefunden");
                 }
             }
-            return expanse;
         }
-        private decimal Income()
+
+        private void LoadTransactions()
         {
-            decimal income = 0;
-            foreach (Transaction transaction in transactions)
+            try
             {
-                if (transaction.Amount > 0)
-                {
-                    income += transaction.Amount;
-                }
+                _transactionService.LoadTransactions(UserSession.UserId);
             }
-            return income;
+            catch (Exception ex)
+            {
+                SnackbarFinance.MessageQueue.Enqueue("Fehler beim Laden der Transaktionen: " + ex.Message);
+            }
         }
 
         private void ZurueckButton_Click(object sender, RoutedEventArgs e)
@@ -86,66 +83,27 @@ namespace MyFinance.Pages
 
         private void TransaktionenKalender_SelectedDatesChanged(object sender, SelectionChangedEventArgs e)
         {
-            DateTime date = sender as Calendar != null && (sender as Calendar).SelectedDate.HasValue ? (sender as Calendar).SelectedDate.Value : DateTime.MinValue;
-            try
+           System.Windows.Controls.Calendar calendar = sender as System.Windows.Controls.Calendar;
+            if (calendar.SelectedDate != null)
             {
-                TransactionRespitory transactionRespitory = new TransactionRespitory();
-                List<Transaction> filteredTransactions;
-                filteredTransactions = transactionRespitory.GetTransactionsByDate(UserSession.UserId, date);
-                
-                transactions.Clear();
-                
-                foreach (var transaction in filteredTransactions)
+                try
                 {
-                    transactions.Add(transaction);
+                    _transactionService.FilterByDate(UserSession.UserId,calendar.SelectedDate.Value);
                 }
-            }
-            catch (Exception ex)
-            {
-                SnackbarFinance.MessageQueue.Enqueue("Fehler beim Abrufen der Transaktionen: " + ex.Message);
-                return;
+                catch (Exception ex)
+                {
+                    SnackbarFinance.MessageQueue.Enqueue($"Fehler beim Filtern: {ex.Message}");
+                }
             }
         }
 
         private void SuchTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            string searchText = sender as TextBox != null ? (sender as TextBox).Text.ToLower() : string.Empty;
+            _pendingSearchText = (sender as TextBox)?.Text ?? string.Empty;
 
-            if (searchText != string.Empty)
-            {
-                try
-                {
-                    TransactionRespitory transactionRespitory = new TransactionRespitory();
-                    List<Transaction> filteredTransactions = transactionRespitory.SearchTransactionsByName(UserSession.UserId, searchText);
-
-                    if (filteredTransactions.Count > 0)
-                    {
-                        transactions.Clear();
-                        foreach (var transaction in filteredTransactions)
-                        {
-                            transactions.Add(transaction);
-                        }
-                    }
-                }
-                catch
-                {
-                    return;
-                }
-            }
-            else
-            {
-                TransactionRespitory transactionRespitory = new TransactionRespitory();
-                List<Transaction> allTransactions = transactionRespitory.GetTransactionByUser(UserSession.UserId);
-
-                transactions.Clear();
-
-                foreach (var transaction in allTransactions)
-                {
-                    transactions.Add(transaction);
-                }
-            }
+            _searchTimer.Stop();
+            _searchTimer.Start();
         }
-
         private void TransaktionenGrid_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
 
@@ -168,14 +126,23 @@ namespace MyFinance.Pages
 
         private void ShowAllTransactions_Click(object sender, RoutedEventArgs e)
         {
-            TransactionRespitory transactionRespitory = new TransactionRespitory();
-            List<Transaction> allTransactions = transactionRespitory.GetTransactionByUser(UserSession.UserId);
-
-            transactions.Clear();
-
-            foreach (var transaction in allTransactions)
+            try
             {
-                transactions.Add(transaction);
+                _transactionService.ResetFilters(UserSession.UserId);
+
+                if (TransaktionenKalender != null)
+                {
+                    TransaktionenKalender.SelectedDates.Clear();
+                }
+
+                if (SuchTextBox != null)
+                {
+                    SuchTextBox.Text = string.Empty;
+                }
+            }
+            catch (Exception ex)
+            {
+                SnackbarFinance.MessageQueue.Enqueue($"Fehler: {ex.Message}");
             }
         }
 

@@ -86,7 +86,8 @@
                                 <Button Content="Hilfe"
                         Style="{StaticResource MaterialDesignFlatButton}"
                         Foreground="White"
-                        HorizontalContentAlignment="Left" />
+                        HorizontalContentAlignment="Left" 
+                                        Click="TestPage_Click"/>
                             </StackPanel>
                         </materialDesign:Card>
                     </materialDesign:PopupBox.PopupContent>

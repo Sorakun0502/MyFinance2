@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using System.Globalization;
+using System.Threading;
+using System.Windows;
 
 namespace MyFinance
 {
@@ -11,6 +13,11 @@ namespace MyFinance
         {
             base.OnStartup(e);
 
+            CultureInfo germanCulture = new CultureInfo("de-DE");
+            Thread.CurrentThread.CurrentCulture = germanCulture;
+            Thread.CurrentThread.CurrentUICulture = germanCulture;
+            CultureInfo.DefaultThreadCurrentCulture = germanCulture;
+            CultureInfo.DefaultThreadCurrentUICulture = germanCulture;
         }
     }
 }

@@ -87,7 +87,7 @@ namespace MyFinance
             }
             catch (Exception ex)
             {
-                aSnackbar.MessageQueue.Enqueue($"Fehler bei der Anmeldung: {ex.Message}");
+                aSnackbar.MessageQueue.Enqueue($"Fehler bei der Anmeldung:{ex.Message}",false);
             }
             finally
             {
