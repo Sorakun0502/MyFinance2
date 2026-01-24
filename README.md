@@ -715,6 +715,7 @@ Dieses Projekt wurde zu Ausbildungszwecken erstellt und ist nicht für den produ
 </td>
 </tr>
 </table>
+
 ## 🙏 Danksagungen
 
 - **MaterialDesignThemes** für die exzellenten UI-Komponenten
