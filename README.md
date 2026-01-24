@@ -11,7 +11,7 @@ Eine WPF-Desktop-Anwendung zur Verwaltung persönlicher Finanzen mit Fokus auf S
 
 ## 📋 Über das Projekt
 
-MyFinance wurde im Rahmen meiner Ausbildung entwickelt, um praktische Kenntnisse in der Entwicklung von Desktop-Anwendungen zu demonstrieren. 
+MyFinance wurde im Rahmen unserer Ausbildung entwickelt, um praktische Kenntnisse in der Entwicklung von Desktop-Anwendungen zu demonstrieren. 
 
 **Projektziel:** Eine vollständig funktionsfähige Finanzmanagement-Anwendung zu schaffen, die alle wichtigen Finanzdaten auf einen Blick griffbereit macht. Die Anwendung ermöglicht es Nutzern:
 
@@ -35,42 +35,72 @@ Das Herzstück der Anwendung ist die nahtlose Integration von Hauptkonto und Spa
 <tr>
 <td width="50%">
 
-**Benutzerverwaltung**
-- ✅ Sichere Registrierung und Login
-- ✅ Passwort-Hashing mit SHA-256
-- ✅ Session-Management
-- ✅ Login-Historie
+**💰 Finanzübersicht & Dashboard**
+- ✅ Zentrales Dashboard mit Kontostand
+- ✅ Übersicht aller Transaktionen
+- ✅ Top-5-Sparziele auf einen Blick
+- ✅ Echtzeit-Finanzstatistiken
+- ✅ Einnahmen vs. Ausgaben Tracking
 
-**Transaktionsverwaltung**
+**📊 Intelligente Buchungsverwaltung**
 - ✅ Einnahmen und Ausgaben erfassen
-- ✅ Transaktionshistorie mit Suchfunktion
+- ✅ Detaillierte Transaktionshistorie
+- ✅ Suchfunktion nach Sender/Empfänger
 - ✅ Filterung nach Datum
-- ✅ Kategorisierung
+- ✅ Notizen für jede Transaktion
+- ✅ Monatliche Statistiken
 
 </td>
 <td width="50%">
 
-**Sparplan-Modul**
-- ✅ Sparziele erstellen und verwalten
-- ✅ Fortschrittsanzeige mit ProgressBar
-- ✅ Ein- und Auszahlungen auf Sparziele
-- ✅ Detailansicht mit Transaktionshistorie
+**🎯 Sparziel-Management**
+- ✅ Unbegrenzt Sparziele erstellen
+- ✅ Visuelle Fortschrittsanzeige mit ProgressBar
+- ✅ Automatische Prozentberechnung
+- ✅ Detailansicht mit vollständiger Historie
+- ✅ Sparziele bearbeiten und löschen
+- ✅ Transaktionsverlauf pro Sparziel
 
-**Dashboard**
-- ✅ Kontostand-Übersicht
-- ✅ Aktuelle Transaktionen
-- ✅ Top-5-Sparziele
-- ✅ Finanzstatistiken
+**🔄 Intelligente Kontoverwaltung**
+- ✅ Automatischer Transfer: Hauptkonto ↔ Sparkonto
+- ✅ Ein- und Auszahlungen auf Sparziele
+- ✅ Validierung bei Auszahlungen (Guthabenprüfung)
+- ✅ Warnungen bei großen Auszahlungen
+- ✅ Automatische Bestandsaktualisierung
 
 </td>
 </tr>
 </table>
 
+### 📋 Erweiterte Funktionen
+
+**💳 Fixkosten-Management** *(Geplant)*
+- 📅 Monatliche wiederkehrende Kosten verwalten
+- 🔔 Erinnerungen für fällige Zahlungen
+- 📊 Fixkosten-Übersicht und Analyse
+
+**📄 PDF-Report-System** *(Geplant)*
+- 📈 Monatliche Finanzberichte generieren
+- 📊 Diagramme und Charts (Einnahmen/Ausgaben)
+- 📝 Vollständige Transaktionsliste
+- 💾 Exportfunktion für Archivierung
+
+**👤 Benutzerverwaltung**
+- ✅ Sichere Registrierung und Login
+- ✅ SHA-256 Passwort-Hashing
+- ✅ Session-Management
+- ✅ Login-Historie mit Zeitstempel
+- ✅ Profilbild-Upload (Supabase Storage)
+- ✅ Passwort ändern
+
 ### 🎨 Benutzeroberfläche
-- Material Design UI-Komponenten
-- Responsive Layout
-- Radialer Farbverlauf für moderne Optik
-- Intuitive Navigation
+- ✨ Material Design UI-Komponenten
+- 📱 Responsive Layout
+- 🌈 Radialer Farbverlauf für moderne Optik
+- 🔍 Intuitive Navigation
+- ⚡ Schnelle Suchfunktionen
+- 🎭 Hover-Effekte und Animationen
+- 📊 Echtzeit-Datenaktualisierung
 
 ---
 
@@ -104,46 +134,425 @@ Das Herzstück der Anwendung ist die nahtlose Integration von Hauptkonto und Spa
 </tr>
 </table>
 
-### 📁 Architektur
+### 📁 Architektur und 📊 Projektstruktur
 ```
 MyFinance/
-├── 📂 Models/              # Datenmodelle
-│   ├── User.cs
-│   ├── Transaction.cs
-│   ├── Sparziel.cs
-│   └── BuchungSparziel.cs
-├── 📂 Pages/               # XAML-Seiten
-│   ├── MainWindowPage.xaml
-│   ├── FinancesPage.xaml
-│   └── SparPlaner.xaml
-├── 📂 Repositories/        # Datenbankzugriff
-│   ├── UserRepository.cs
-│   ├── TransactionRepository.cs
-│   └── SparzielRepository.cs
-├── 📂 Properties/          # Projektkonfiguration
-└── 📂 Resources/           # Ressourcen
+├── 📂 Models/                    # Datenmodelle
+│   ├── User.cs                   # Benutzermodell
+│   ├── UserSession.cs            # Session-Management
+│   ├── Transaction.cs            # Transaktionsmodell
+│   ├── TransactionListItem.cs    # UI-Modell für Transaktionsliste
+│   ├── Sparziel.cs              # Sparzielmodell
+│   ├── BuchungSparziel.cs       # Buchungen für Sparziele
+│   └── LoginHistoryItem.cs      # Login-Historie
+│
+├── 📂 Pages/                     # XAML-Seiten & Code-Behind
+│   ├── MainWindowPage.xaml      # Dashboard
+│   ├── FinancesPage.xaml        # Transaktionsübersicht
+│   ├── SparPlaner.xaml          # Sparziel-Verwaltung
+│   ├── SparzielDetailsPage.xaml # Sparziel-Details
+│   ├── SparzielBearbeiten.xaml  # Sparziel bearbeiten
+│   ├── NeuesSparzielPage.xaml   # Neues Sparziel erstellen
+│   ├── BuchungSparzielEinzahlen.xaml # Ein-/Auszahlung auf Sparziel
+│   ├── NeueBuchung.xaml         # Neue Transaktion
+│   ├── ProfilePage.xaml         # Benutzerprofil
+│   └── NullToVisibilityConverter.cs # UI-Converter
+│
+├── 📂 Repositories/              # Datenbankzugriff (Repository Pattern)
+│   ├── DatabaseHelper.cs         # Zentrale Datenbankverbindung
+│   ├── SupaBaseHelper.cs         # Supabase-Client-Helper
+│   ├── UserRepository.cs         # Benutzerverwaltung
+│   ├── TransactionRespitory.cs   # Transaktionsverwaltung
+│   ├── SparzielRepository.cs     # Sparziel-CRUD
+│   ├── BuchungSparzielRepository.cs # Sparziel-Buchungen
+│   └── ProfilePicturesRepository.cs # Profilbild-Verwaltung
+│
+├── 📂 Services/                  # Business Logic Services
+│   └── TransactionService.cs     # Transaktions-Service (Singleton)
+│
+├── 📂 Properties/                # Projektkonfiguration
+│   ├── AssemblyInfo.cs
+│   ├── Resources.resx
+│   ├── Resources.Designer.cs
+│   ├── Settings.settings
+│   └── Settings.Designer.cs
+│
+├── 📄 MainWindow.xaml           # Hauptfenster
+├── 📄 LoginScreen.xaml          # Login-/Registrierungsbildschirm
+├── 📄 App.xaml                  # Application Entry Point
+├── 📄 App.config                # Konfigurationsdatei
+└── 📄 MyFinance.csproj          # Projektdatei
+```
+### 📐 Klassendiagramm
+```mermaid
+classDiagram
+    %% ============================================
+    %% MODELS LAYER
+    %% ============================================
+    namespace Models {
+        class User {
+            +int UserID
+            +string UserName
+            +DateTime RegisteredSince
+            +DateTime LastLogin
+            +decimal Balance
+            +string ProfilePictureUrl
+        }
+
+        class UserSession {
+            -User CurrentUser
+            +int UserId
+            +string UserName
+            +DateTime RegisteredSince
+            +DateTime LoginTime
+            +string Os
+            +Login(User user)
+            +Logout()
+            +GetSessionDuration() TimeSpan
+        }
+
+        class Transaction {
+            +int TransactionId
+            +int UserId
+            +string ReceiverSender
+            +decimal Amount
+            +string Notes
+            +DateTime Date
+            +bool IsIncome
+            +string Currency
+            +string ColorCode
+        }
+
+        class Sparziel {
+            +long SZ_ID
+            +string Bezeichnung
+            +decimal Betrag
+            +decimal Aktuell
+            +long User_ID
+            +double Prozent
+            +string FortschrittText
+            +OnPropertyChanged(string propertyName)
+        }
+
+        class BuchungSparziel {
+            +long B_ID
+            +DateTime Datum
+            +string Sparziel
+            +decimal Betrag
+            +string Typ
+            +string Notiz
+        }
+    }
+
+    %% ============================================
+    %% DATA ACCESS LAYER
+    %% ============================================
+    namespace Repositories {
+        class DatabaseHelper {
+            -string ConnectionString
+            +GetConnection() NpgsqlConnection
+            +TestConnection() bool
+        }
+
+        class UserRepository {
+            +ValidateLogin(username, password) bool
+            +CreateUser(username, password) bool
+            +GetUserByName(username) User
+            +ChangePassword(userid, oldPwd, newPwd) bool
+            +DeleteUser(userid) bool
+            +GetAllLoginsByUserId(userId) List~DateTime~
+            -HashPassword(password) string
+        }
+
+        class TransactionRespitory {
+            +AddTransaction(...) bool
+            +GetTransactionByUser(userid) List~Transaction~
+            +SearchTransactionsByName(...) List~Transaction~
+            +GetBalance(userid) decimal
+            +GetExpanses(userid) decimal
+            +GetIncome(userid) decimal
+            +GetTransactionsByDate(...) List~Transaction~
+        }
+
+        class SparzielRepository {
+            +AddSparziel(...) long
+            +GetSparzielByUser(userid) List~Sparziel~
+            +UpdateSparziel(...) bool
+            +DeleteSparziel(sparzielId) bool
+            +GetErstellungsdatum(sparzielId) DateTime?
+            +GetLetzteEinzahlung(sparzielId) DateTime?
+        }
+
+        class BuchungSparzielRepository {
+            +AddBuchung(...) long
+            +GetBuchungenByUser(userId) List~BuchungSparziel~
+            +GetBuchungenBySparziel(sparzielId) List~BuchungSparziel~
+            +DeleteBuchung(buchungId) bool
+        }
+
+        class ProfilePicturesRepository {
+            +UploadProfilePicture(...) Task~string~
+            +GetProfilePictureUrl(userId) Task~string~
+            +DeleteProfilePicture(userId) Task
+        }
+    }
+
+    %% ============================================
+    %% BUSINESS LOGIC LAYER
+    %% ============================================
+    namespace Services {
+        class TransactionService {
+            -TransactionRespitory _repository
+            +ObservableCollection~Transaction~ Transactions
+            +decimal Balance
+            +decimal Income
+            +decimal Expanse
+            +LoadTransactions(userId)
+            +AddTransaction(...) bool
+            +FilterByDate(userId, date)
+            +SearchByName(userId, searchText)
+            +ResetFilters(userId)
+            -CalculateStatistics()
+        }
+    }
+
+    %% ============================================
+    %% PRESENTATION LAYER
+    %% ============================================
+    namespace Pages {
+        class MainWindowPage {
+            -TransactionService transactionService
+            +ObservableCollection~Transaction~ RecentTransactions
+            +ObservableCollection~Sparziel~ TopFiveSparziel
+            -LoadData()
+            -NewBookingSave_Click()
+        }
+
+        class FinancesPage {
+            -TransactionService _transactionService
+            -LoadTransactions()
+            -TransaktionenKalender_SelectedDatesChanged()
+            -SuchTextBox_TextChanged()
+        }
+
+        class SparPlaner {
+            +ObservableCollection~Sparziel~ SparzieleListe
+            +ObservableCollection~BuchungSparziel~ BuchungsListe
+            -SparzielRepository _sparzielRepository
+            -BuchungSparzielRepository _buchungRepository
+            -LadeSparziele()
+            -LadeBuchungen()
+        }
+
+        class ProfilePage {
+            -UserRepository _userRepo
+            -ProfilePicturesRepository _profilePicturesRepo
+            +ObservableCollection~LoginHistoryItem~ LoginHistory
+            -LoadProfileData()
+            -LoadLoginHistory()
+        }
+    }
+
+    %% ============================================
+    %% RELATIONSHIPS - Models
+    %% ============================================
+    UserSession --> User
+    Transaction --> User
+    Sparziel --> User
+    BuchungSparziel --> Sparziel
+
+    %% ============================================
+    %% RELATIONSHIPS - Repositories use DatabaseHelper
+    %% ============================================
+    UserRepository ..> DatabaseHelper
+    TransactionRespitory ..> DatabaseHelper
+    SparzielRepository ..> DatabaseHelper
+    BuchungSparzielRepository ..> DatabaseHelper
+    ProfilePicturesRepository ..> DatabaseHelper
+
+    %% ============================================
+    %% RELATIONSHIPS - Services use Repositories
+    %% ============================================
+    TransactionService --> TransactionRespitory
+
+    %% ============================================
+    %% RELATIONSHIPS - Pages use Services/Repositories
+    %% ============================================
+    MainWindowPage --> TransactionService
+    MainWindowPage --> SparzielRepository
+    
+    FinancesPage --> TransactionService
+    
+    SparPlaner --> SparzielRepository
+    SparPlaner --> BuchungSparzielRepository
+    
+    ProfilePage --> UserRepository
+    ProfilePage --> ProfilePicturesRepository
+```
+### 🗄️ Datenbank-Schema (ER-Diagramm)
+```mermaid
+erDiagram
+    USERTABLE ||--o{ BUCHUNG : "hat"
+    USERTABLE ||--o{ SPARZIELE : "besitzt"
+    USERTABLE ||--o{ LOGIN_HISTORY : "protokolliert"
+    SPARZIELE ||--o{ BUCHUNG : "zugeordnet"
+
+    USERTABLE {
+        bigint user_id PK "GENERATED ALWAYS AS IDENTITY"
+        varchar username UK "NOT NULL, UNIQUE"
+        varchar password "NOT NULL"
+        timestamptz registered_since
+        text profile_picture_url
+        text profile_picture_path
+    }
+
+    BUCHUNG {
+        bigint b_id PK "GENERATED ALWAYS AS IDENTITY"
+        timestamp datum "NOT NULL"
+        numeric betrag "NOT NULL"
+        bigint user_id FK "NOT NULL"
+        text sender_reciever "NOT NULL"
+        text notiz "NULLABLE"
+        bigint sz_id FK "NULLABLE"
+    }
+
+    SPARZIELE {
+        bigint SZ_ID PK "GENERATED ALWAYS AS IDENTITY"
+        varchar Bezeichnung "NOT NULL"
+        numeric Betrag "NOT NULL"
+        bigint user_id FK "NOT NULL"
+        timestamp erstellt_am
+    }
+
+    LOGIN_HISTORY {
+        bigint login_history_id PK "GENERATED ALWAYS AS IDENTITY"
+        timestamptz login_timestamp "NOT NULL"
+        bigint userid FK "NOT NULL"
+    }
 ```
 
----
+### 📊 Datenbankstruktur-Übersicht
 
+**Tabellen:**
+
+| Tabelle | Beschreibung | Hauptbeziehungen |
+|---------|--------------|------------------|
+| `usertable` | Benutzerstammdaten mit Login-Informationen | Zentrale Tabelle, referenziert von allen anderen |
+| `buchung` | Alle Transaktionen (Normal & Sparziel) | Gehört zu `user` und optional zu `sparziele` |
+| `sparziele` | Sparziele der Benutzer | Gehört zu `user` |
+| `login_history` | Protokollierung aller Login-Vorgänge | Gehört zu `user` |
+
+**Beziehungen:**
+- 🔗 **1:N** - Ein User kann viele Buchungen, Sparziele und Login-Einträge haben
+- 🔗 **1:N** - Ein Sparziel kann viele Buchungen haben
+- 📝 **Optional** - Eine Buchung kann (muss aber nicht) einem Sparziel zugeordnet sein
+
+**Besonderheiten:**
+- ✅ Alle Primary Keys sind `GENERATED ALWAYS AS IDENTITY` (Auto-Increment)
+- ✅ `buchung.sz_id` ist nullable → Unterscheidung zwischen normalen Transaktionen und Sparziel-Buchungen
+- ✅ Foreign Key Constraints sichern referentielle Integrität
+- ✅ `username` hat UNIQUE Constraint
+### 🏗️ Architektur-Übersicht
+
+Die Anwendung folgt einer **3-Schicht-Architektur** mit klarer Trennung der Verantwortlichkeiten:
+
+#### 📊 Layer-Struktur
+```
+┌─────────────────────────────────────────┐
+│     PRESENTATION LAYER (Pages)          │
+│  ┌──────────┐  ┌──────────┐            │
+│  │MainWindow│  │ Finances │  etc...    │
+│  └──────────┘  └──────────┘            │
+└────────────────┬────────────────────────┘
+                 │
+┌────────────────▼────────────────────────┐
+│   BUSINESS LOGIC LAYER (Services)       │
+│  ┌─────────────────────────────┐        │
+│  │   TransactionService        │        │
+│  └─────────────────────────────┘        │
+└────────────────┬────────────────────────┘
+                 │
+┌────────────────▼────────────────────────┐
+│   DATA ACCESS LAYER (Repositories)      │
+│  ┌──────────┐  ┌──────────┐            │
+│  │   User   │  │Transaction│  etc...   │
+│  │Repository│  │Repository │            │
+│  └──────────┘  └──────────┘            │
+└────────────────┬────────────────────────┘
+                 │
+┌────────────────▼────────────────────────┐
+│        DATA LAYER (Database)            │
+│         PostgreSQL (Supabase)           │
+└─────────────────────────────────────────┘
+```
+
+**Design Patterns:**
+- 🔄 **Repository Pattern** - Trennung von Geschäftslogik und Datenzugriff
+- 🎯 **Singleton Pattern** - TransactionService für zentrale Transaktionsverwaltung
+- 📊 **Observer Pattern** - INotifyPropertyChanged für UI-Updates
+- 💾 **Session Management** - UserSession als statische Klasse für Benutzerverwaltung
+
+**Datenfluss:**
+1. **UI-Interaktion** → Page (Code-Behind)
+2. **Page** → Service/Repository
+3. **Repository** → DatabaseHelper → PostgreSQL
+4. **Rückgabe** → Models → ObservableCollection → UI-Update
+
+**Geplante Verbesserungen:**
+- 🔨 **Service Layer Expansion** - Einführung von `SparzielService` und `UserService` zur weiteren Trennung von UI und Datenzugriff
+- 📦 **Zentrale Business-Logik** - Migration von Geschäftslogik aus Pages in dedizierte Service-Klassen
+---
+## 🔒 Sicherheit
+
+| Feature | Implementierung |
+|---------|----------------|
+| **Passwort-Hashing** | SHA-256 für sichere Passwortspeicherung |
+| **SQL-Injection-Schutz** | Parametrisierte Queries |
+| **Session-Management** | Sichere Benutzersessions |
+| **Datenbankverbindung** | SSL-verschlüsselte Verbindung |
+
+> **⚠️ Produktionshinweis:** Für produktive Umgebungen sollten zusätzliche Sicherheitsmaßnahmen wie Salting, Key-Stretching (z.B. PBKDF2, bcrypt) und verschlüsselte Konfigurationsdateien implementiert werden.
+
+---
 ## 🚀 Installation & Setup
 
 ### Voraussetzungen
 ```
 ✅ Windows 10/11
 ✅ .NET Framework 4.7.2 oder höher
-✅ PostgreSQL-Datenbank (oder Supabase-Account)
 ```
 
 ### Installation
 
-#### 1️⃣ Repository klonen
+#### 📦 Option 1: Fertige Anwendung (Empfohlen)
+
+1. **Download der Release-Version**
+   - Besuchen Sie die [Releases-Seite](https://github.com/Sorakun0502/MyFinance/releases)
+   - Laden Sie die neueste Version herunter (z.B. `MyFinance-v1.0.0.zip`)
+
+2. **Entpacken und Starten**
+```
+   📁 MyFinance-v1.0.0.zip entpacken
+   📂 In den entpackten Ordner navigieren
+   ▶️ MyFinance.exe starten
+```
+
+3. **Fertig!**
+   - Die Datenbankverbindung ist bereits konfiguriert
+   - Keine weitere Einrichtung erforderlich
+   - Einfach registrieren und loslegen
+
+---
+
+#### 🔧 Option 2: Aus Quellcode kompilieren (Für Entwickler)
+
+##### 1️⃣ Repository klonen
 ```bash
-git clone https://github.com/IhrUsername/MyFinance.git
+git clone https://github.com/Sorakun0502/MyFinance.git
 cd MyFinance
 ```
 
-#### 2️⃣ Datenbankverbindung konfigurieren
+##### 2️⃣ Datenbankverbindung konfigurieren
 
 Öffnen Sie `Repositories/DatabaseHelper.cs` und passen Sie die Connection-String an:
 ```csharp
@@ -151,7 +560,9 @@ private static readonly string ConnectionString =
     "Host=YOUR_HOST;Database=YOUR_DB;Username=YOUR_USER;Password=YOUR_PASSWORD;SSL Mode=Require;Trust Server Certificate=true;Timeout=30;";
 ```
 
-#### 3️⃣ Datenbank-Schema erstellen
+##### 3️⃣ Datenbank-Schema erstellen
+
+> **💡 Hinweis:** Wenn Sie die vorkonfigurierte Datenbank verwenden möchten, überspringen Sie diesen Schritt.
 
 Führen Sie das folgende SQL-Schema aus:
 ```sql
@@ -191,7 +602,7 @@ CREATE TABLE login_history (
 );
 ```
 
-#### 4️⃣ Projekt kompilieren und starten
+##### 4️⃣ Projekt kompilieren und starten
 
 Öffnen Sie die Solution in Visual Studio und drücken Sie `F5` oder klicken Sie auf "Start".
 
@@ -235,55 +646,6 @@ CREATE TABLE login_history (
 💰 Geben Sie den Betrag ein
 📊 Wählen Sie "Einzahlung" oder "Auszahlung"
 ```
-
----
-
-## 📊 Projektstruktur
-
-### Models
-Enthält alle Datenmodelle der Anwendung:
-
-| Datei | Beschreibung |
-|-------|-------------|
-| `User.cs` | Benutzermodell mit Registration- und Login-Daten |
-| `Transaction.cs` | Transaktionsmodell mit INotifyPropertyChanged |
-| `Sparziel.cs` | Sparzielmodell mit Fortschrittsberechnung |
-| `BuchungSparziel.cs` | Buchungen für Sparziele |
-| `UserSession.cs` | Session-Management für angemeldete Benutzer |
-
-### Repositories
-Implementiert das Repository-Pattern für Datenbankzugriff:
-
-| Repository | Verantwortlichkeit |
-|------------|-------------------|
-| `UserRepository.cs` | Benutzerverwaltung (CRUD, Login, Passwort) |
-| `TransactionRepository.cs` | Transaktionsverwaltung und Statistiken |
-| `SparzielRepository.cs` | Sparziel-CRUD-Operationen |
-| `BuchungSparzielRepository.cs` | Sparziel-Buchungen |
-| `DatabaseHelper.cs` | Zentrale Datenbankverbindung |
-
-### Pages
-Alle UI-Seiten der Anwendung:
-
-- `MainWindowPage.xaml` - 📊 Dashboard
-- `FinancesPage.xaml` - 💰 Transaktionsübersicht
-- `SparPlaner.xaml` - 🎯 Sparziel-Verwaltung
-- `ProfilePage.xaml` - 👤 Benutzerprofil
-- Weitere Detailseiten
-
----
-
-## 🔒 Sicherheit
-
-| Feature | Implementierung |
-|---------|----------------|
-| **Passwort-Hashing** | SHA-256 für sichere Passwortspeicherung |
-| **SQL-Injection-Schutz** | Parametrisierte Queries |
-| **Session-Management** | Sichere Benutzersessions |
-| **Datenbankverbindung** | SSL-verschlüsselte Verbindung |
-
-> **⚠️ Produktionshinweis:** Für produktive Umgebungen sollten zusätzliche Sicherheitsmaßnahmen wie Salting, Key-Stretching (z.B. PBKDF2, bcrypt) und verschlüsselte Konfigurationsdateien implementiert werden.
-
 ---
 
 ## 🎓 Lernziele & Erkenntnisse
@@ -330,21 +692,6 @@ Dieses Projekt nutzt das **Code-Behind-Pattern** anstelle von MVVM (Model-View-V
 ## 📸 Screenshots
 
 > *Screenshots werden nach Fertigstellung hinzugefügt*
-
----
-
-## 🤝 Mitwirken
-
-Da dies ein Lernprojekt ist, sind Feedback und Verbesserungsvorschläge willkommen! 
-
-### Wie kann ich beitragen?
-
-1. 🍴 Forken Sie das Repository
-2. 🔧 Erstellen Sie einen Feature-Branch (`git checkout -b feature/AmazingFeature`)
-3. 💾 Committen Sie Ihre Änderungen (`git commit -m 'Add some AmazingFeature'`)
-4. 📤 Pushen Sie den Branch (`git push origin feature/AmazingFeature`)
-5. 🔍 Öffnen Sie einen Pull Request
-
 ---
 
 ## 📝 Lizenz
@@ -354,15 +701,20 @@ Dieses Projekt wurde zu Ausbildungszwecken erstellt und ist nicht für den produ
 ---
 
 ## 👤 Kontakt
-
-**Ihr Name**
-
-📧 ihre.email@example.com  
-🔗 [LinkedIn](https://linkedin.com/in/ihr-profil)  
-🐙 [GitHub](https://github.com/IhrUsername)
-
----
-
+<table>
+<tr>
+<td >
+    Max Meier<br/>
+    📧 meier.max.leipzig@outlook.de<br/>
+    🐙 [GitHub](https://github.com/Sorakun0502)
+</td>
+<td >
+    Steve Seide<br/>
+    📧 Steve.Hier.Kommt.deine.Mail.Hin.lol<br/>
+    🐙 [GitHub](https://github.com/seiko97x)
+</td>
+</tr>
+</table>
 ## 🙏 Danksagungen
 
 - **MaterialDesignThemes** für die exzellenten UI-Komponenten
