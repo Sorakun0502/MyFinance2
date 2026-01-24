@@ -11,10 +11,20 @@ Eine WPF-Desktop-Anwendung zur Verwaltung persönlicher Finanzen mit Fokus auf S
 
 ## 📋 Über das Projekt
 
-MyFinance wurde im Rahmen meiner Ausbildung entwickelt, um praktische Kenntnisse in der Entwicklung von Desktop-Anwendungen zu demonstrieren. Die Anwendung ermöglicht es Nutzern, ihre Finanzen zu verwalten, Sparziele zu setzen und Transaktionen zu tracken.
+MyFinance wurde im Rahmen meiner Ausbildung entwickelt, um praktische Kenntnisse in der Entwicklung von Desktop-Anwendungen zu demonstrieren. 
+
+**Projektziel:** Eine vollständig funktionsfähige Finanzmanagement-Anwendung zu schaffen, die alle wichtigen Finanzdaten auf einen Blick griffbereit macht. Die Anwendung ermöglicht es Nutzern:
+
+- 📊 **Vollständige Finanzübersicht** - Alle Finanzen auf einen Blick: Hauptkonto, Sparkonten und Transaktionen
+- 💰 **Fixkostenverwaltung** - Monatliche wiederkehrende Kosten erfassen und verwalten
+- 🎯 **Sparziele setzen und verfolgen** - Fortschrittsverfolgung mit visuellen Indikatoren
+- 💸 **Intelligente Buchungen** - Transaktionen erfassen mit automatischer Kontenverwaltung
+- 🔄 **Interne Transfers** - Gelder zwischen Hauptkonto und Sparzielen transferieren
+- 📄 **Monatliche PDF-Reports** - Automatische Generierung von Finanzberichten mit Diagrammen und Transaktionsübersichten
+
+Das Herzstück der Anwendung ist die nahtlose Integration von Hauptkonto und Sparzielen: Bei einer Einzahlung in ein Sparziel wird der Betrag automatisch vom Hauptkonto abgebucht und dem entsprechenden Sparkonto gutgeschrieben, wodurch eine realitätsnahe Finanzverwaltung gewährleistet wird.
 
 > **⚠️ Hinweis:** Dieses Projekt entstand während meiner Lernphase. Es wurde bewusst mit **Code-Behind** entwickelt, da das MVVM-Pattern zum Zeitpunkt der Entwicklung noch nicht im Unterricht behandelt wurde. Als Lernender habe ich mich für eine Architektur entschieden, die ich vollständig verstehe und umsetzen kann, anstatt ein Pattern anzuwenden, mit dem ich noch nicht vertraut bin.
-
 ---
 
 ## ✨ Features
