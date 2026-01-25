@@ -430,8 +430,11 @@ erDiagram
         bigint userid FK "NOT NULL"
     }
 ```
+## 📊 Sequenzdiagramm
 
-### 📊 Datenbankstruktur-Übersicht
+[Ordner Sequenzdiagramme](https://github.com/Sorakun0502/MyFinance/tree/master/Docs_MyFinance/Sequenzdiagramm)
+
+## 📊 Datenbankstruktur-Übersicht
 
 **Tabellen:**
 
