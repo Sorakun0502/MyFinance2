@@ -31,7 +31,6 @@ namespace MyFinance.Pages
 
             RecentTransactions = new ObservableCollection<Transaction>();
             TopFiveSparziel = new ObservableCollection<Sparziel>();
-            TestCurrency();
             LoadData();
             LoadTopFiveSparziel();
 
@@ -41,7 +40,6 @@ namespace MyFinance.Pages
         {
             decimal testBetrag = 1234.56m;
 
-            // Was zeigt C2 bei dir?
             MessageBox.Show(
                 $"Deine Währung: {testBetrag:C2}\n" +
                 $"Kultur: {System.Globalization.CultureInfo.CurrentCulture.Name}\n" +
