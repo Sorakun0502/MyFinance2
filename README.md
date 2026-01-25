@@ -693,11 +693,7 @@ Dieses Projekt nutzt das **Code-Behind-Pattern** anstelle von MVVM (Model-View-V
 ---
 
 ## 📸 Screenshots
-<div class="stackpanel">
-    <img src="Images/Login.png">
-    <img src="Images/MainScreenPage.png">
-</div>
----
+[Screenshots](/Images)
 
 ## 📝 Lizenz
 
