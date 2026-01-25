@@ -1,0 +1,41 @@
+sequenceDiagram
+    participant U as Benutzer
+    participant L as LoginScreen
+    participant UR as UserRepository
+    participant DB as PostgreSQL
+    participant M as MainWindow
+    participant MP as MainWindowPage
+
+    Note over U,MP: 1. Login-Prozess
+
+    U->>L: Benutzername & Passwort eingeben
+    L->>L: ShowLoading(true)
+    
+    L->>UR: ValidateLogin(username, password)
+    UR->>UR: HashPassword(password)
+    UR->>DB: SELECT COUNT(*) FROM usertable<br/>WHERE username = @username<br/>AND password = @hashedPassword
+    DB-->>UR: count
+    
+    alt Login erfolgreich (count > 0)
+        UR-->>L: true
+        
+        L->>UR: GetUserByName(username)
+        UR->>DB: SELECT user_id, username,<br/>registered_since, last_login<br/>FROM usertable
+        DB-->>UR: User-Daten
+        UR-->>L: User-Objekt
+        
+        L->>UR: Log_LoginDateTimeByUserId(userId)
+        UR->>DB: INSERT INTO login_history<br/>(login_timestamp, userid)<br/>VALUES (NOW(), @userId)
+        DB-->>UR: ✓
+        
+        L->>L: UserSession.Login(user)
+        L->>M: new MainWindow(loginScreen)
+        M->>MP: Navigate(MainWindowPage)
+        MP->>U: Dashboard wird angezeigt
+        
+    else Login fehlgeschlagen
+        UR-->>L: false
+        L->>U: SnackBar: "Passwort oder<br/>Nutzername falsch"
+    end
+    
+    L->>L: ShowLoading(false)

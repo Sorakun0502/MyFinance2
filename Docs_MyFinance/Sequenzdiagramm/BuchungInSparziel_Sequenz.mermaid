@@ -1,0 +1,78 @@
+sequenceDiagram
+    participant U as Benutzer
+    participant SP as SparPlaner
+    participant BSE as BuchungSparzielEinzahlen
+    participant SR as SparzielRepository
+    participant BR as BuchungSparzielRepository
+    participant DB as PostgreSQL
+
+    Note over U,DB: 5. Buchung auf Sparziel
+
+    U->>SP: "Buchen" Button klicken
+    SP->>BSE: Navigate(BuchungSparzielEinzahlen)
+    
+    BSE->>SR: GetSparzielByUser(userId)
+    SR->>DB: SELECT sparziele mit Fortschritt
+    DB-->>SR: Sparziel-Liste
+    SR-->>BSE: List<Sparziel>
+    BSE->>BSE: SparzielComboBox.ItemsSource = sparziele
+    
+    BSE->>U: Buchungsmaske anzeigen
+    
+    U->>BSE: Sparziel auswählen
+    U->>BSE: Betrag eingeben
+    U->>BSE: Typ wählen (Einzahlung/Auszahlung)
+    U->>BSE: Notiz eingeben (optional)
+    U->>BSE: "Speichern" Button klicken
+    
+    BSE->>BSE: SpeichernButton_Click()
+    
+    %% Validierung
+    BSE->>BSE: Validiere: Sparziel ausgewählt
+    BSE->>BSE: Validiere: Betrag > 0
+    
+    alt Bei Auszahlung
+        BSE->>BSE: Prüfe: betrag <= aktueller Stand
+        alt Nicht genug Guthaben
+            BSE->>U: MessageBox: "Nicht genug Guthaben"
+            BSE->>BSE: return
+        end
+        
+        alt Große Auszahlung (>80%)
+            BSE->>U: MessageBox: Bestätigung erforderlich
+            U-->>BSE: Ja/Nein
+            alt Nein
+                BSE->>BSE: return
+            end
+        end
+    end
+    
+    BSE->>BSE: finalerBetrag = istEinzahlung ?<br/>betrag : -betrag
+    
+    BSE->>BR: AddBuchung(sparzielId, finalerBetrag, notiz)
+    
+    BR->>DB: SELECT user_id FROM sparziele<br/>WHERE SZ_ID = @sz_id
+    DB-->>BR: userId
+    
+    BR->>DB: SELECT Bezeichnung FROM sparziele<br/>WHERE SZ_ID = @sz_id
+    DB-->>BR: sparzielName
+    
+    BR->>DB: INSERT INTO buchung<br/>(sz_id, betrag, datum, notiz,<br/>user_id, sender_reciever)<br/>VALUES (@sz_id, @betrag, @datum,<br/>@notiz, @user_id, @sender_reciever)<br/>RETURNING b_id
+    DB-->>BR: buchung_id
+    
+    alt Erfolgreich (id > 0)
+        BR-->>BSE: buchung_id
+        BSE->>U: MessageBox: "Buchung erfolgreich erstellt!"
+        BSE->>SP: NavigationService.GoBack()
+        
+        SP->>SR: GetSparzielByUser(userId)
+        SR->>DB: SELECT mit aktualisierten Beträgen
+        DB-->>SR: Aktualisierte Liste
+        SR-->>SP: List<Sparziel>
+        
+        SP->>U: Aktualisierte Sparziel-Ansicht
+        
+    else Fehler
+        BR-->>BSE: Exception
+        BSE->>U: MessageBox: "Fehler beim Erstellen"
+    end

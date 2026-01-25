@@ -1,0 +1,38 @@
+erDiagram
+    USERTABLE ||--o{ BUCHUNG : "hat"
+    USERTABLE ||--o{ SPARZIELE : "besitzt"
+    USERTABLE ||--o{ LOGIN_HISTORY : "protokolliert"
+    SPARZIELE ||--o{ BUCHUNG : "zugeordnet"
+
+    USERTABLE {
+        bigint user_id PK "GENERATED ALWAYS AS IDENTITY"
+        varchar username UK "NOT NULL, UNIQUE"
+        varchar password "NOT NULL"
+        timestamptz registered_since
+        text profile_picture_url
+        text profile_picture_path
+    }
+
+    BUCHUNG {
+        bigint b_id PK "GENERATED ALWAYS AS IDENTITY"
+        timestamp datum "NOT NULL"
+        numeric betrag "NOT NULL"
+        bigint user_id FK "NOT NULL"
+        text sender_reciever "NOT NULL"
+        text notiz "NULLABLE"
+        bigint sz_id FK "NULLABLE"
+    }
+
+    SPARZIELE {
+        bigint SZ_ID PK "GENERATED ALWAYS AS IDENTITY"
+        varchar Bezeichnung "NOT NULL"
+        numeric Betrag "NOT NULL"
+        bigint user_id FK "NOT NULL"
+        timestamp erstellt_am
+    }
+
+    LOGIN_HISTORY {
+        bigint login_history_id PK "GENERATED ALWAYS AS IDENTITY"
+        timestamptz login_timestamp "NOT NULL"
+        bigint userid FK "NOT NULL"
+    }

@@ -1,0 +1,203 @@
+classDiagram
+    %% ============================================
+    %% MODELS LAYER
+    %% ============================================
+    namespace Models {
+        class User {
+            +int UserID
+            +string UserName
+            +DateTime RegisteredSince
+            +DateTime LastLogin
+            +decimal Balance
+            +string ProfilePictureUrl
+        }
+
+        class UserSession {
+            -User CurrentUser
+            +int UserId
+            +string UserName
+            +DateTime RegisteredSince
+            +DateTime LoginTime
+            +string Os
+            +Login(User user)
+            +Logout()
+            +GetSessionDuration() TimeSpan
+        }
+
+        class Transaction {
+            +int TransactionId
+            +int UserId
+            +string ReceiverSender
+            +decimal Amount
+            +string Notes
+            +DateTime Date
+            +bool IsIncome
+            +string Currency
+            +string ColorCode
+        }
+
+        class Sparziel {
+            +long SZ_ID
+            +string Bezeichnung
+            +decimal Betrag
+            +decimal Aktuell
+            +long User_ID
+            +double Prozent
+            +string FortschrittText
+            +OnPropertyChanged(string propertyName)
+        }
+
+        class BuchungSparziel {
+            +long B_ID
+            +DateTime Datum
+            +string Sparziel
+            +decimal Betrag
+            +string Typ
+            +string Notiz
+        }
+    }
+
+    %% ============================================
+    %% DATA ACCESS LAYER
+    %% ============================================
+    namespace Repositories {
+        class DatabaseHelper {
+            -string ConnectionString
+            +GetConnection() NpgsqlConnection
+            +TestConnection() bool
+        }
+
+        class UserRepository {
+            +ValidateLogin(username, password) bool
+            +CreateUser(username, password) bool
+            +GetUserByName(username) User
+            +ChangePassword(userid, oldPwd, newPwd) bool
+            +DeleteUser(userid) bool
+            +GetAllLoginsByUserId(userId) List~DateTime~
+            -HashPassword(password) string
+        }
+
+        class TransactionRespitory {
+            +AddTransaction(...) bool
+            +GetTransactionByUser(userid) List~Transaction~
+            +SearchTransactionsByName(...) List~Transaction~
+            +GetBalance(userid) decimal
+            +GetExpanses(userid) decimal
+            +GetIncome(userid) decimal
+            +GetTransactionsByDate(...) List~Transaction~
+        }
+
+        class SparzielRepository {
+            +AddSparziel(...) long
+            +GetSparzielByUser(userid) List~Sparziel~
+            +UpdateSparziel(...) bool
+            +DeleteSparziel(sparzielId) bool
+            +GetErstellungsdatum(sparzielId) DateTime?
+            +GetLetzteEinzahlung(sparzielId) DateTime?
+        }
+
+        class BuchungSparzielRepository {
+            +AddBuchung(...) long
+            +GetBuchungenByUser(userId) List~BuchungSparziel~
+            +GetBuchungenBySparziel(sparzielId) List~BuchungSparziel~
+            +DeleteBuchung(buchungId) bool
+        }
+
+        class ProfilePicturesRepository {
+            +UploadProfilePicture(...) Task~string~
+            +GetProfilePictureUrl(userId) Task~string~
+            +DeleteProfilePicture(userId) Task
+        }
+    }
+
+    %% ============================================
+    %% BUSINESS LOGIC LAYER
+    %% ============================================
+    namespace Services {
+        class TransactionService {
+            -TransactionRespitory _repository
+            +ObservableCollection~Transaction~ Transactions
+            +decimal Balance
+            +decimal Income
+            +decimal Expanse
+            +LoadTransactions(userId)
+            +AddTransaction(...) bool
+            +FilterByDate(userId, date)
+            +SearchByName(userId, searchText)
+            +ResetFilters(userId)
+            -CalculateStatistics()
+        }
+    }
+
+    %% ============================================
+    %% PRESENTATION LAYER
+    %% ============================================
+    namespace Pages {
+        class MainWindowPage {
+            -TransactionService transactionService
+            +ObservableCollection~Transaction~ RecentTransactions
+            +ObservableCollection~Sparziel~ TopFiveSparziel
+            -LoadData()
+            -NewBookingSave_Click()
+        }
+
+        class FinancesPage {
+            -TransactionService _transactionService
+            -LoadTransactions()
+            -TransaktionenKalender_SelectedDatesChanged()
+            -SuchTextBox_TextChanged()
+        }
+
+        class SparPlaner {
+            +ObservableCollection~Sparziel~ SparzieleListe
+            +ObservableCollection~BuchungSparziel~ BuchungsListe
+            -SparzielRepository _sparzielRepository
+            -BuchungSparzielRepository _buchungRepository
+            -LadeSparziele()
+            -LadeBuchungen()
+        }
+
+        class ProfilePage {
+            -UserRepository _userRepo
+            -ProfilePicturesRepository _profilePicturesRepo
+            +ObservableCollection~LoginHistoryItem~ LoginHistory
+            -LoadProfileData()
+            -LoadLoginHistory()
+        }
+    }
+
+    %% ============================================
+    %% RELATIONSHIPS - Models
+    %% ============================================
+    UserSession --> User
+    Transaction --> User
+    Sparziel --> User
+    BuchungSparziel --> Sparziel
+
+    %% ============================================
+    %% RELATIONSHIPS - Repositories use DatabaseHelper
+    %% ============================================
+    UserRepository ..> DatabaseHelper
+    TransactionRespitory ..> DatabaseHelper
+    SparzielRepository ..> DatabaseHelper
+    BuchungSparzielRepository ..> DatabaseHelper
+    ProfilePicturesRepository ..> DatabaseHelper
+
+    %% ============================================
+    %% RELATIONSHIPS - Services use Repositories
+    %% ============================================
+    TransactionService --> TransactionRespitory
+
+    %% ============================================
+    %% RELATIONSHIPS - Pages use Services/Repositories
+    %% ============================================
+    MainWindowPage --> TransactionService
+    MainWindowPage --> SparzielRepository
+    
+    FinancesPage --> TransactionService
+    
+    SparPlaner --> SparzielRepository
+    SparPlaner --> BuchungSparzielRepository
+    
+    ProfilePage --> UserRepository
+    ProfilePage --> ProfilePicturesRepository

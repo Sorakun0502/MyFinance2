@@ -1,0 +1,54 @@
+sequenceDiagram
+    participant U as Benutzer
+    participant MP as MainWindowPage
+    participant TS as TransactionService
+    participant TR as TransactionRepository
+    participant DB as PostgreSQL
+
+    Note over U,DB: 3. Neue Transaktion erstellen
+
+    U->>MP: Sender/Empfänger eingeben
+    U->>MP: Betrag eingeben
+    U->>MP: Notiz eingeben (optional)
+    U->>MP: Einnahmen/Ausgaben wählen
+    U->>MP: "Speichern" Button klicken
+    
+    MP->>MP: NewBookingSave_Click()
+    
+    %% Validierung
+    MP->>MP: Validiere Eingaben
+    
+    alt Validierung erfolgreich
+        MP->>TS: AddTransaction(userId, recieverSender,<br/>amount, notes, isIncome)
+        
+        TS->>TR: AddTransaction(userId, recieverSender,<br/>amount, notes, isIncome)
+        
+        TR->>TR: if (isIncome)<br/>  amount = Math.Abs(amount)<br/>else<br/>  amount = -Math.Abs(amount)
+        
+        TR->>DB: INSERT INTO buchung<br/>(datum, betrag, user_id,<br/>sender_reciever, notiz)<br/>VALUES (@datum, @betrag,<br/>@user_id, @sender_reciever,<br/>@notiz)<br/>RETURNING b_id
+        DB-->>TR: transaction_id
+        
+        alt Erfolgreich (id > 0)
+            TR-->>TS: true
+            
+            TS->>TR: GetTransactionByUser(userId)
+            TR->>DB: SELECT * FROM buchung<br/>WHERE user_id = @userId
+            DB-->>TR: Aktualisierte Liste
+            TR-->>TS: List<Transaction>
+            
+            TS->>TS: CalculateStatistics()
+            TS-->>MP: success = true
+            
+            MP->>MP: Formular zurücksetzen
+            MP->>MP: Balance aktualisieren
+            MP->>U: SnackBar: "Buchung erfolgreich erstellt"
+            
+        else Fehler
+            TR-->>TS: false
+            TS-->>MP: success = false
+            MP->>U: SnackBar: "Fehler beim Erstellen"
+        end
+        
+    else Validierung fehlgeschlagen
+        MP->>U: SnackBar: "Bitte alle Felder ausfüllen"
+    end

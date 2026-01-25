@@ -1,0 +1,68 @@
+sequenceDiagram
+    participant U as Benutzer
+    participant SP as SparPlaner
+    participant SDP as SparzielDetailsPage
+    participant SR as SparzielRepository
+    participant BR as BuchungSparzielRepository
+    participant DB as PostgreSQL
+
+    Note over U,DB: 6. Sparziel-Details anzeigen
+
+    U->>SP: Sparziel anklicken
+    SP->>SDP: Navigate(SparzielDetailsPage, sparziel)
+    
+    SDP->>SDP: LadeSparzielDetails()
+    
+    %% Basis-Informationen
+    SDP->>SDP: BezeichnungText = sparziel.Bezeichnung
+    SDP->>SDP: FortschrittText = sparziel.FortschrittText
+    SDP->>SDP: FortschrittBar.Value = sparziel.Prozent
+    SDP->>SDP: AktuellerStandText = sparziel.Aktuell
+    
+    %% Erstellungsdatum laden
+    SDP->>SR: GetErstellungsdatum(sparzielId)
+    SR->>DB: SELECT erstellt_am<br/>FROM sparziele<br/>WHERE SZ_ID = @sz_id
+    DB-->>SR: erstellungsdatum
+    SR-->>SDP: DateTime?
+    SDP->>SDP: ErstellungsdatumText = datum.ToString()
+    
+    %% Letzte Einzahlung
+    SDP->>SR: GetLetzteEinzahlung(sparzielId)
+    SR->>DB: SELECT MAX(datum)<br/>FROM buchung<br/>WHERE sz_id = @sz_id<br/>AND betrag > 0
+    DB-->>SR: letzteEinzahlung
+    SR-->>SDP: DateTime?
+    
+    alt Einzahlung vorhanden
+        SDP->>SDP: LetzteEinzahlungText = datum.ToString()
+    else Keine Einzahlung
+        SDP->>SDP: LetzteEinzahlungText = "Keine Einzahlung"
+    end
+    
+    %% Transaktionen laden
+    SDP->>BR: GetBuchungenBySparziel(sparzielId)
+    BR->>DB: SELECT b.b_id, b.datum,<br/>s.Bezeichnung, b.betrag, b.notiz<br/>FROM buchung b<br/>INNER JOIN sparziele s<br/>ON b.sz_id = s.SZ_ID<br/>WHERE b.sz_id = @sz_id<br/>ORDER BY b.datum DESC
+    DB-->>BR: Buchungs-Liste
+    BR-->>SDP: List<BuchungSparziel>
+    
+    SDP->>SDP: TransaktionenGrid.ItemsSource = transaktionen
+    
+    SDP->>U: Detail-Ansicht mit allen Informationen anzeigen
+    
+    %% Benutzerinteraktionen
+    alt Benutzer klickt "Bearbeiten"
+        U->>SDP: BearbeitenButton_Click
+        SDP->>SDP: Navigate(SparzielBearbeitenPage, sparziel)
+    else Benutzer klickt "Einzahlen"
+        U->>SDP: EinzahlenButton_Click
+        SDP->>SDP: Navigate(BuchungSparzielEinzahlen)
+    else Benutzer klickt "Löschen"
+        U->>SDP: LoeschenButton_Click
+        SDP->>U: MessageBox: "Wirklich löschen?"
+        U-->>SDP: Ja
+        SDP->>SR: DeleteSparziel(sparzielId)
+        SR->>DB: DELETE FROM sparziele<br/>WHERE SZ_ID = @sz_id
+        DB-->>SR: rows affected
+        SR-->>SDP: success
+        SDP->>U: MessageBox: "Erfolgreich gelöscht"
+        SDP->>SP: NavigationService.GoBack()
+    end

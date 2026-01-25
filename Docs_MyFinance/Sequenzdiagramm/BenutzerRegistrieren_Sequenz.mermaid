@@ -1,0 +1,64 @@
+sequenceDiagram
+    participant U as Benutzer
+    participant L as LoginScreen
+    participant UR as UserRepository
+    participant DB as PostgreSQL
+
+    Note over U,DB: 7. Benutzer-Registrierung
+
+    U->>L: "Registrieren" Link klicken
+    L->>L: Register.Visibility = Visible<br/>Login.Visibility = Collapsed
+    L->>U: Registrierungsformular anzeigen
+    
+    U->>L: Benutzername eingeben
+    U->>L: Passwort eingeben
+    U->>L: Passwort bestätigen
+    U->>L: "Registrieren" Button klicken
+    
+    L->>L: RegisterButton_Click()
+    L->>L: ShowLoading(true)
+    
+    %% Validierung
+    L->>L: Prüfe: Alle Felder ausgefüllt
+    
+    alt Felder leer
+        L->>L: ShowLoading(false)
+        L->>U: SnackBar: "Bitte alle Felder ausfüllen"
+    else Passwörter stimmen nicht überein
+        L->>L: ShowLoading(false)
+        L->>U: SnackBar: "Passwörter stimmen nicht überein!"
+    else Validierung erfolgreich
+        L->>UR: CreateUser(username, password)
+        
+        UR->>UR: Validiere Parameter
+        
+        UR->>DB: SELECT COUNT(*)<br/>FROM usertable<br/>WHERE username = @username
+        DB-->>UR: count
+        
+        alt Username bereits vergeben
+            UR->>U: MessageBox: "BenutzerName bereits vergeben!"
+            UR-->>L: false
+            L->>L: ShowLoading(false)
+            
+        else Username verfügbar
+            UR->>UR: hashedPassword = HashPassword(password)
+            
+            Note over UR: SHA-256 Hashing:<br/>1. UTF8.GetBytes(password)<br/>2. SHA256.ComputeHash(bytes)<br/>3. Convert.ToBase64String(hash)
+            
+            UR->>DB: INSERT INTO usertable<br/>(username, password, registered_since)<br/>VALUES (@username, @password, @registered_since)
+            DB-->>UR: rows affected
+            
+            alt Erfolgreich (rows > 0)
+                UR-->>L: true
+                L->>L: ShowLoading(false)
+                L->>U: SnackBar: "Benutzerkonto erfolgreich angelegt"
+                L->>L: BackToLogin_Click()<br/>Register.Visibility = Collapsed<br/>Login.Visibility = Visible
+                L->>U: Login-Formular anzeigen
+                
+            else Fehler
+                UR-->>L: false
+                L->>L: ShowLoading(false)
+                L->>U: SnackBar: "Fehler bei der Registrierung"
+            end
+        end
+    end

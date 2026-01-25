@@ -1,0 +1,41 @@
+sequenceDiagram
+    participant U as Benutzer
+    participant MP as MainWindowPage
+    participant TS as TransactionService
+    participant TR as TransactionRepository
+    participant SR as SparzielRepository
+    participant DB as PostgreSQL
+
+    Note over U,DB: 2. Dashboard laden
+
+    U->>MP: Dashboard aufrufen
+    
+    MP->>MP: LoadData()
+    
+    %% Transaktionen laden
+    MP->>TS: LoadTransactions(userId)
+    TS->>TR: GetTransactionByUser(userId)
+    TR->>DB: SELECT * FROM buchung<br/>WHERE user_id = @userId<br/>AND sz_id IS NULL<br/>ORDER BY datum DESC
+    DB-->>TR: Transaction-Liste
+    TR-->>TS: List<Transaction>
+    TS->>TS: CalculateStatistics()
+    TS-->>MP: Transactions aktualisiert
+    
+    %% Sparziele laden
+    MP->>MP: LoadTopFiveSparziel()
+    MP->>SR: GetSparzielByUser(userId)
+    SR->>DB: SELECT s.SZ_ID, s.Bezeichnung,<br/>s.Betrag, COALESCE(SUM(b.betrag), 0)<br/>FROM sparziele s<br/>LEFT JOIN buchung b<br/>GROUP BY s.SZ_ID
+    DB-->>SR: Sparziel-Liste mit Fortschritt
+    SR-->>MP: List<Sparziel>
+    
+    %% Kontostand berechnen
+    MP->>TS: Balance (Property)
+    TS->>TS: Summe aus Transactions
+    TS-->>MP: Kontostand
+    
+    %% UI aktualisieren
+    MP->>MP: BalanceTextBlock.Text = balance
+    MP->>MP: RecentTransactions.Add(...)
+    MP->>MP: TopFiveSparziel.Add(...)
+    
+    MP->>U: Dashboard mit allen Daten anzeigen

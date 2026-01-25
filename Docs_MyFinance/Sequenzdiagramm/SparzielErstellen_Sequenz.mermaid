@@ -1,0 +1,53 @@
+sequenceDiagram
+    participant U as Benutzer
+    participant SP as SparPlaner
+    participant NSP as NeuesSparzielPage
+    participant SR as SparzielRepository
+    participant DB as PostgreSQL
+
+    Note over U,DB: 4. Sparziel erstellen
+
+    U->>SP: "Neues Sparziel" Button klicken
+    SP->>NSP: Navigate(NeuesSparzielPage)
+    NSP->>U: Eingabemaske anzeigen
+    
+    U->>NSP: Bezeichnung eingeben
+    U->>NSP: Zielbetrag (€) eingeben
+    U->>NSP: "Hinzufügen" Button klicken
+    
+    NSP->>NSP: HinzufuegenButton_Click()
+    
+    %% Validierung
+    NSP->>NSP: Prüfe: Bezeichnung nicht leer
+    NSP->>NSP: Prüfe: Betrag > 0
+    
+    alt Validierung erfolgreich
+        NSP->>SR: AddSparziel(userId, name, betrag)
+        
+        SR->>SR: Validiere: string.IsNullOrWhiteSpace(bezeichnung)
+        SR->>SR: Validiere: zielbetrag <= 0
+        
+        SR->>DB: INSERT INTO sparziele<br/>(Bezeichnung, Betrag,<br/>user_id, erstellt_am)<br/>VALUES (@bezeichnung, @betrag,<br/>@user_id, @erstellt_am)<br/>RETURNING SZ_ID
+        DB-->>SR: sparziel_id
+        
+        alt Erfolgreich (id > 0)
+            SR-->>NSP: sparziel_id
+            NSP->>U: MessageBox: "Sparziel erfolgreich erstellt!"
+            NSP->>SP: NavigationService.GoBack()
+            
+            SP->>SP: Page_Loaded Event
+            SP->>SR: GetSparzielByUser(userId)
+            SR->>DB: SELECT s.SZ_ID, s.Bezeichnung,<br/>COALESCE(SUM(b.betrag), 0)<br/>FROM sparziele s<br/>LEFT JOIN buchung b
+            DB-->>SR: Aktualisierte Sparziel-Liste
+            SR-->>SP: List<Sparziel>
+            
+            SP->>U: Aktualisierte Sparziel-Liste anzeigen
+            
+        else Fehler
+            SR-->>NSP: Exception
+            NSP->>U: MessageBox: "Fehler beim Erstellen"
+        end
+        
+    else Validierung fehlgeschlagen
+        NSP->>U: MessageBox: Validierungsfehler
+    end

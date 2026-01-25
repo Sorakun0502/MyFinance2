@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant U as Benutzer
+    participant M as MainWindow
+    participant US as UserSession
+    participant L as LoginScreen
+    participant A as Application
+
+    Note over U,A: 8. Logout und Session-Ende
+
+    U->>M: Fenster schließen (X)
+    M->>M: Window_Closed Event
+    
+    M->>US: UserSession.Logout()
+    
+    Note over US: Session beenden:<br/>CurrentUser = null<br/>LoginTime = DateTime.MinValue
+    
+    US-->>M: Session beendet
+    
+    M->>L: _loginScreen.Close()
+    
+    L->>L: Window_Closed Event
+    
+    L->>A: Application.Current.Shutdown()
+    
+    Note over A: Alle Fenster schließen<br/>Ressourcen freigeben<br/>Anwendung beenden
+    
+    A->>U: Anwendung geschlossen
