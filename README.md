@@ -653,7 +653,7 @@ CREATE TABLE login_history (
 
 ## 🎓 Lernziele & Erkenntnisse
 
-Durch dieses Projekt konnte ich folgende Fähigkeiten entwickeln:
+Durch dieses Projekt konnten wir folgende Fähigkeiten entwickeln:
 ```diff
 + WPF & XAML: Erstellung moderner Desktop-UIs
 + Datenbankanbindung: PostgreSQL mit ADO.NET
@@ -693,8 +693,10 @@ Dieses Projekt nutzt das **Code-Behind-Pattern** anstelle von MVVM (Model-View-V
 ---
 
 ## 📸 Screenshots
-
-> *Screenshots werden nach Fertigstellung hinzugefügt*
+<div class="stackpanel">
+    <img src="Images/Login.png">
+    <img src="Images/MainScreenPage.png">
+</div>
 ---
 
 ## 📝 Lizenz
