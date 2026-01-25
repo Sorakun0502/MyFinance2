@@ -3,6 +3,7 @@ using MyFinance.Repositories;
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using MaterialDesignThemes.Wpf;
 
 namespace MyFinance.Pages
 {
@@ -17,6 +18,8 @@ namespace MyFinance.Pages
         public SparzielBearbeitenPage(Sparziel sparziel)
         {
             InitializeComponent();
+
+            SnackbarSparzielBearbeiten.MessageQueue = new SnackbarMessageQueue();
             _repository = new SparzielRepository();
             _zuBearbeitendesSparziel = sparziel;
 
@@ -44,15 +47,13 @@ namespace MyFinance.Pages
                 string neueBezeichnung = BezeichnungTextBox.Text.Trim();
                 if (string.IsNullOrWhiteSpace(neueBezeichnung))
                 {
-                    MessageBox.Show("Bitte geben Sie eine Bezeichnung ein.",
-                        "Fehler", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    SnackbarSparzielBearbeiten.MessageQueue.Enqueue("Bitte geben Sie eine Bezeichnung ein.");
                     return;
                 }
 
                 if (!decimal.TryParse(ZielbetragTextBox.Text, out decimal neuerZielbetrag) || neuerZielbetrag <= 0)
                 {
-                    MessageBox.Show("Bitte geben Sie einen gültigen Zielbetrag größer als 0 ein.",
-                        "Fehler", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    SnackbarSparzielBearbeiten.MessageQueue.Enqueue("Bitte geben Sie einen gültigen Zielbetrag größer als 0 ein.");
                     return;
                 }
 
@@ -78,8 +79,7 @@ namespace MyFinance.Pages
 
                 if (erfolg)
                 {
-                    MessageBox.Show("Sparziel erfolgreich aktualisiert!",
-                        "Erfolg", MessageBoxButton.OK, MessageBoxImage.Information);
+                    SnackbarSparzielBearbeiten.MessageQueue.Enqueue("Sparziel erfolgreich aktualisiert!");
 
                     // Zurück zur vorherigen Seite
                     if (NavigationService != null && NavigationService.CanGoBack)
@@ -89,14 +89,12 @@ namespace MyFinance.Pages
                 }
                 else
                 {
-                    MessageBox.Show("Fehler beim Aktualisieren des Sparziels.",
-                        "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                    SnackbarSparzielBearbeiten.MessageQueue.Enqueue("Fehler beim Aktualisieren des Sparziels.");
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Fehler beim Aktualisieren des Sparziels:\n{ex.Message}",
-                    "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                SnackbarSparzielBearbeiten.MessageQueue.Enqueue($"Fehler beim Aktualisieren des Sparziels:\n{ex.Message}");
             }
         }
 

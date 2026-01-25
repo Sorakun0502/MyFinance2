@@ -80,7 +80,7 @@ namespace MyFinance.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Es ist ein Fehler beim Holen der Sparziele aufgetreten\n{ex.Message}");
+                SnackbarMainWindowPage.MessageQueue.Enqueue($"Es ist ein Fehler beim Holen der Sparziele aufgetreten\n{ex.Message}");
             }
         }
         private void LoadTransactions()

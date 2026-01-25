@@ -3,6 +3,7 @@ using Npgsql;
 using System;
 using System.CodeDom;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
@@ -227,15 +228,58 @@ namespace MyFinance.Repositories
                 {
                     conn.Open();
 
-                    string query = "DELETE FROM USER WHERE user_id=@user_id";
-
-                    using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
+                    using (NpgsqlTransaction transaction = conn.BeginTransaction())
                     {
-                        cmd.Parameters.AddWithValue("@user_id", userid);
+                        try
+                        {
+                           
+                            string deleteLoginHistory = "DELETE FROM login_history WHERE userid = @user_id";
+                            using (NpgsqlCommand cmd = new NpgsqlCommand(deleteLoginHistory, conn, transaction))
+                            {
+                                cmd.Parameters.AddWithValue("@user_id", userid);
+                                cmd.ExecuteNonQuery();
+                            }
 
-                        int rowsaffected = cmd.ExecuteNonQuery();
+                            
+                            string deleteBuchungen = "DELETE FROM buchung WHERE user_id = @user_id";
+                            using (NpgsqlCommand cmd = new NpgsqlCommand(deleteBuchungen, conn, transaction))
+                            {
+                                cmd.Parameters.AddWithValue("@user_id", userid);
+                                cmd.ExecuteNonQuery();
+                            }
 
-                        return rowsaffected > 0;
+                           
+                            string deleteSparziele = "DELETE FROM sparziele WHERE user_id = @user_id";
+                            using (NpgsqlCommand cmd = new NpgsqlCommand(deleteSparziele, conn, transaction))
+                            {
+                                cmd.Parameters.AddWithValue("@user_id", userid);
+                                cmd.ExecuteNonQuery();
+                            }
+
+                            
+                            string deleteUser = "DELETE FROM usertable WHERE user_id = @user_id";
+                            using (NpgsqlCommand cmd = new NpgsqlCommand(deleteUser, conn, transaction))
+                            {
+                                cmd.Parameters.AddWithValue("@user_id", userid);
+                                int rowsAffected = cmd.ExecuteNonQuery();
+
+                                if (rowsAffected > 0)
+                                {
+                                    transaction.Commit();
+                                    return true;
+                                }
+                                else
+                                {
+                                    transaction.Rollback();
+                                    return false;
+                                }
+                            }
+                        }
+                        catch (Exception)
+                        {
+                            transaction.Rollback();
+                            throw;
+                        }
                     }
                 }
             }

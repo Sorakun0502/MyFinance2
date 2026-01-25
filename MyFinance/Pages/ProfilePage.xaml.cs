@@ -4,15 +4,14 @@ using MyFinance.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Globalization;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
+using MaterialDesignThemes.Wpf;
 
 namespace MyFinance.Pages
 {
@@ -27,6 +26,8 @@ namespace MyFinance.Pages
         public ProfilePage()
         {
             InitializeComponent();
+
+            SnackbarProfilPage.MessageQueue = new SnackbarMessageQueue();
 
             _userRepo = new UserRepository();
             _profilePicturesRepo = new ProfilePicturesRepository();
@@ -90,8 +91,7 @@ namespace MyFinance.Pages
             catch (Exception ex)
             {
                 this.Opacity = 1;
-                MessageBox.Show("Fehler beim Laden des Profils:\n" + ex.Message,
-                    "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                SnackbarProfilPage.MessageQueue.Enqueue("Fehler beim Laden des Profils:\n" + ex.Message);
             }
         }
 
@@ -142,16 +142,14 @@ namespace MyFinance.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Fehler beim Laden des Anmeldeverlaufs:\n" + ex.Message,
-                    "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                SnackbarProfilPage.MessageQueue.Enqueue("Fehler beim Laden des Anmeldeverlaufs:\n" + ex.Message);
             }
         }
 
         private void RefreshLoginHistory_Click(object sender, RoutedEventArgs e)
         {
             LoadLoginHistory();
-            MessageBox.Show("Anmeldeverlauf wurde aktualisiert.", "Info",
-                MessageBoxButton.OK, MessageBoxImage.Information);
+            SnackbarProfilPage.MessageQueue.Enqueue("Anmeldeverlauf wurde aktualisiert.");
         }
 
         private void ChangePassword_Click(object sender, RoutedEventArgs e)
@@ -160,15 +158,13 @@ namespace MyFinance.Pages
                 string.IsNullOrEmpty(NewPasswordBox.Password) ||
                 string.IsNullOrEmpty(ConfirmPasswordBox.Password))
             {
-                MessageBox.Show("Bitte füllen Sie alle Passwortfelder aus.", "Fehler",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                SnackbarProfilPage.MessageQueue.Enqueue("Bitte füllen Sie alle Passwortfelder aus.");
                 return;
             }
 
             if (NewPasswordBox.Password != ConfirmPasswordBox.Password)
             {
-                MessageBox.Show("Die neuen Passwörter stimmen nicht überein.", "Fehler",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                SnackbarProfilPage.MessageQueue.Enqueue("Die neuen Passwörter stimmen nicht überein.");
                 return;
             }
 
@@ -180,8 +176,7 @@ namespace MyFinance.Pages
                     NewPasswordBox.Password
                 );
 
-                MessageBox.Show("Passwort erfolgreich geändert.", "Erfolg",
-                    MessageBoxButton.OK, MessageBoxImage.Information);
+                SnackbarProfilPage.MessageQueue.Enqueue("Passwort erfolgreich geändert.");
 
                 CurrentPasswordBox.Clear();
                 NewPasswordBox.Clear();
@@ -189,8 +184,7 @@ namespace MyFinance.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Fehler beim Ändern des Passworts:\n" + ex.Message,
-                    "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                SnackbarProfilPage.MessageQueue.Enqueue("Fehler beim Ändern des Passworts:\n" + ex.Message);
             }
         }
 
@@ -280,8 +274,7 @@ namespace MyFinance.Pages
 
                         ProfileImage.Source = bitmap;
 
-                        MessageBox.Show("Profilbild erfolgreich aktualisiert!",
-                            "Erfolg", MessageBoxButton.OK, MessageBoxImage.Information);
+                        SnackbarProfilPage.MessageQueue.Enqueue("Profilbild erfolgreich aktualisiert!");
                     }
                     finally
                     {
@@ -292,8 +285,7 @@ namespace MyFinance.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Fehler beim Ändern des Profilbilds:\n" + ex.Message,
-                    "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                SnackbarProfilPage.MessageQueue.Enqueue("Fehler beim Ändern des Profilbilds:\n" + ex.Message);
             }
         }
 
@@ -314,19 +306,35 @@ namespace MyFinance.Pages
                     await _profilePicturesRepo.DeleteProfilePicture(UserSession.UserId);
                     ProfileImage.Source = null;
 
-                    MessageBox.Show("Profilbild erfolgreich gelöscht.",
-                        "Erfolg", MessageBoxButton.OK, MessageBoxImage.Information);
+                    SnackbarProfilPage.MessageQueue.Enqueue("Profilbild erfolgreich gelöscht.");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Fehler beim Löschen des Profilbilds:\n" + ex.Message,
-                        "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                    SnackbarProfilPage.MessageQueue.Enqueue("Fehler beim Löschen des Profilbilds:\n" + ex.Message);
                 }
             }
         }
+        private void DeleteAccount_Click(object sender, RoutedEventArgs e) 
+        { 
+            MessageBoxResult result = MessageBox.Show(
+                "Möchten Sie Ihr Konto wirklich löschen? Dieser Vorgang ist unwiderruflich.",
+                "Konto löschen",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
 
-        // Leere Event-Handler für Vollständigkeit
-        private void DeleteAccount_Click(object sender, RoutedEventArgs e) { }
+            if(result == MessageBoxResult.Yes)
+            {
+                _userRepo.DeleteUser(UserSession.UserId);
+
+                UserSession.Logout();
+
+                MainWindow mainWindow = Application.Current.MainWindow as MainWindow;
+                LoginScreen loginScreen = new LoginScreen();
+                Application.Current.MainWindow = loginScreen;
+                mainWindow.Close();
+                loginScreen.Show();
+            }
+        }
         private void SavePersonalData_Click(object sender, RoutedEventArgs e) { }
     }
 }

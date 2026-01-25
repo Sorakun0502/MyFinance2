@@ -24,7 +24,7 @@
                 <RowDefinition Height="Auto"/>
                 <!-- Action Buttons -->
             </Grid.RowDefinitions>
-
+            <materialDesign:Snackbar MessageQueue="{materialDesign:MessageQueue}" x:Name="SnackbarSparzielDetails"  HorizontalAlignment="Center" VerticalAlignment="Top" Background="#4f0707" MaxHeight="800"/>
             <!-- Zurück Button -->
             <Button Grid.Row="0"
                     Content="← Zurück"

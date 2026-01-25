@@ -6,7 +6,7 @@
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:local="clr-namespace:MyFinance"
         mc:Ignorable="d"
-        Title="MyFinance - Login" 
+        Title="MyFinance" 
         Height="760" 
         Width="400"
         WindowStartupLocation="CenterScreen"

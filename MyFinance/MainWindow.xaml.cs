@@ -7,6 +7,7 @@ using MyFinance.Repositories;
 using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using MaterialDesignThemes.Wpf;
 
 namespace MyFinance
 {
@@ -20,10 +21,13 @@ namespace MyFinance
         public MainWindow(LoginScreen loginScreen)
         {
             InitializeComponent();
+
+            SnackbarMainWindow.MessageQueue = new SnackbarMessageQueue();
+
             // Check if user is logged in
             if (UserSession.UserId == -1)
             {
-                MessageBox.Show("Sie müssen eingeloggt sein um auf das Fenster zuzugreifen.", "Error", MessageBoxButton.OK, MessageBoxImage.Hand);
+                SnackbarMainWindow.MessageQueue.Enqueue("Sie müssen eingeloggt sein um auf das Fenster zuzugreifen.");
                 this.Close();
                 return;
             }
@@ -31,11 +35,24 @@ namespace MyFinance
             _loginScreen = loginScreen;
             _profilePicturesRepo = new ProfilePicturesRepository();
 
+            
+
             LoadHeaderProfilePicturesSync();
 
             ContentFrame.Navigate(new MainWindowPage());
         }
+        public void LogoutAndReturnToLogin()
+        {
+            // Session beenden
+            UserSession.Logout();
 
+            // LoginScreen anzeigen
+            _loginScreen.Show();
+            _loginScreen.Visibility = Visibility.Visible;
+
+            // MainWindow schließen
+            this.Close();
+        }
         private async void LoadHeaderProfilePicturesSync() // Der Name bleibt gleich, damit du nichts anderes ändern musst
         {
             try
@@ -126,9 +143,13 @@ namespace MyFinance
             ContentFrame.Navigate(new FinancesPage());
         }
 
-        private void TestPage_Click(object sender, RoutedEventArgs e)
+        private void Logout_Click(object sender, RoutedEventArgs e)
         {
-
+            UserSession.Logout();
+            LoginScreen loginScreen = new LoginScreen();
+            Application.Current.MainWindow = loginScreen;
+            this.Close();
+            loginScreen.Show();
         }
     }
 }

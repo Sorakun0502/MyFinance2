@@ -15,6 +15,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using MyFinance.Models;
 using MyFinance.Repositories;
+using MaterialDesignThemes.Wpf;
 
 namespace MyFinance.Pages
 {
@@ -28,6 +29,8 @@ namespace MyFinance.Pages
         public NeuesSparzielPage()
         {
             InitializeComponent();
+
+            SnackbarNeuesSparziel.MessageQueue = new SnackbarMessageQueue();
             _repository = new SparzielRepository();
 
             this.KeyDown += NeuesSparzielPage_KeyDown;
@@ -79,26 +82,26 @@ namespace MyFinance.Pages
                 // 2. Validierung
                 if (name == "Bezeichnung eingeben" || string.IsNullOrWhiteSpace(name))
                 {
-                    MessageBox.Show("Bitte eine gültige Bezeichnung eingeben.", "Fehler", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    SnackbarNeuesSparziel.MessageQueue.Enqueue("Bitte eine gültige Bezeichnung eingeben.");
                     return;
                 }
 
                 if (betragText == "Betrag eingeben" || string.IsNullOrWhiteSpace(betragText))
                 {
-                    MessageBox.Show("Bitte einen gültigen Betrag eingeben.", "Fehler", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    SnackbarNeuesSparziel.MessageQueue.Enqueue("Bitte einen gültigen Betrag eingeben.");
                     return;
                 }
 
                 // 3. Umwandeln von Text in Zahl
                 if (!decimal.TryParse(betragText, out decimal betrag))
                 {
-                    MessageBox.Show("Bitte einen gültigen Betrag eingeben.", "Fehler", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    SnackbarNeuesSparziel.MessageQueue.Enqueue("Bitte einen gültigen Betrag eingeben.");
                     return;
                 }
 
                 if (betrag <= 0)
                 {
-                    MessageBox.Show("Der Betrag muss größer als 0 sein.", "Fehler", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    SnackbarNeuesSparziel.MessageQueue.Enqueue("Der Betrag muss größer als 0 sein.");
                     return;
                 }
 
@@ -107,7 +110,7 @@ namespace MyFinance.Pages
 
                 if (neueId > 0)
                 {
-                    MessageBox.Show("Sparziel erfolgreich erstellt!", "Erfolg", MessageBoxButton.OK, MessageBoxImage.Information);
+                    SnackbarNeuesSparziel.MessageQueue.Enqueue("Sparziel erfolgreich erstellt!");
 
                     // 5. Zurück zur SparPlaner-Seite
                     if (NavigationService != null && NavigationService.CanGoBack)
@@ -117,12 +120,12 @@ namespace MyFinance.Pages
                 }
                 else
                 {
-                    MessageBox.Show("Fehler beim Erstellen des Sparziels.", "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                    SnackbarNeuesSparziel.MessageQueue.Enqueue("Fehler beim Erstellen des Sparziels.");
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Fehler beim Erstellen des Sparziels:\n{ex.Message}", "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                SnackbarNeuesSparziel.MessageQueue.Enqueue($"Fehler beim Erstellen des Sparziels:\n{ex.Message}");
             }
         }
 

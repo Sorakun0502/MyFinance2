@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using MaterialDesignThemes.Wpf;
 
 namespace MyFinance.Pages
 {
@@ -20,6 +21,7 @@ namespace MyFinance.Pages
         {
             InitializeComponent();
 
+            SnackbarSparzielDetails.MessageQueue = new SnackbarMessageQueue();
             _sparziel = sparziel;
             _sparzielRepository = new SparzielRepository();
             _buchungRepository = new BuchungSparzielRepository();
@@ -48,7 +50,7 @@ namespace MyFinance.Pages
 
             if (aktuellesSparziel == null)
             {
-                MessageBox.Show("Das Sparziel wurde gelöscht.", "Hinweis", MessageBoxButton.OK, MessageBoxImage.Information);
+                SnackbarSparzielDetails.MessageQueue.Enqueue("Das Sparziel wurde gelöscht.");
 
                 if (NavigationService != null && NavigationService.CanGoBack)
                 {
@@ -109,8 +111,7 @@ namespace MyFinance.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Fehler beim Laden der Sparziel-Details:\n{ex.Message}",
-                    "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                SnackbarSparzielDetails.MessageQueue.Enqueue($"Fehler beim Laden der Sparziel-Details:\n{ex.Message}");
             }
         }
 
@@ -149,8 +150,7 @@ namespace MyFinance.Pages
 
                     if (erfolg)
                     {
-                        MessageBox.Show("Sparziel erfolgreich gelöscht.",
-                            "Erfolg", MessageBoxButton.OK, MessageBoxImage.Information);
+                        SnackbarSparzielDetails.MessageQueue.Enqueue("Sparziel erfolgreich gelöscht.");
 
                         // Zurück zur SparPlaner-Seite
                         if (NavigationService != null && NavigationService.CanGoBack)
@@ -160,15 +160,13 @@ namespace MyFinance.Pages
                     }
                     else
                     {
-                        MessageBox.Show("Fehler beim Löschen des Sparziels.",
-                            "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                        SnackbarSparzielDetails.MessageQueue.Enqueue("Fehler beim Löschen des Sparziels.");
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Fehler beim Löschen des Sparziels:\n{ex.Message}",
-                    "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                SnackbarSparzielDetails.MessageQueue.Enqueue($"Fehler beim Löschen des Sparziels:\n{ex.Message}");
             }
         }
     }
