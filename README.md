@@ -715,7 +715,7 @@ Dieses Projekt wurde zu Ausbildungszwecken erstellt und ist nicht für den produ
 </td>
 <td >
     Steve Seide<br/>
-    📧 Steve.Hier.Kommt.deine.Mail.Hin.lol<br/>
+    📧 seiko97x@gmail.com<br/>
     🐙 [GitHub](https://github.com/seiko97x)
 </td>
 </tr>
