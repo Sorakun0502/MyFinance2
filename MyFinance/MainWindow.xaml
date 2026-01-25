@@ -6,7 +6,7 @@
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:local="clr-namespace:MyFinance"
         mc:Ignorable="d"
-        Title="MyFinance" Height="auto" Width="auto"
+        Title="MainWindow" Height="auto" Width="auto"
         Background="{StaticResource PrimaryRadialGradient}" Closed="Window_Closed">
 
     <Window.Resources>
@@ -19,7 +19,6 @@
         </Style>
     </Window.Resources>
     <Grid>
-        <materialDesign:Snackbar MessageQueue="{materialDesign:MessageQueue}" x:Name="SnackbarMainWindow"  HorizontalAlignment="Center" VerticalAlignment="Top" Background="#4f0707" MaxHeight="800"/>
         <Grid Visibility="Visible">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -101,11 +100,11 @@
                         Style="{StaticResource MaterialDesignFlatButton}"
                         Foreground="White"
                         HorizontalContentAlignment="Left" />
-                                <Button Content="Logout"
+                                <Button Content="Hilfe"
                         Style="{StaticResource MaterialDesignFlatButton}"
                         Foreground="White"
                         HorizontalContentAlignment="Left" 
-                                        Click="Logout_Click"/>
+                                        Click="TestPage_Click"/>
                             </StackPanel>
                         </materialDesign:Card>
                     </materialDesign:PopupBox.PopupContent>

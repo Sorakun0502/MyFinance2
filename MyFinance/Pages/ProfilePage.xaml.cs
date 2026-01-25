@@ -38,6 +38,9 @@ namespace MyFinance.Pages
 
             LoadLoginHistory();
             LoadProfileData();
+
+            // Event-Handler für Klicks auf die gesamte Page
+            this.PreviewMouseDown += Page_PreviewMouseDown;
         }
 
         private async void LoadProfileData()
@@ -274,6 +277,13 @@ namespace MyFinance.Pages
 
                         ProfileImage.Source = bitmap;
 
+                        // Header-Profilbild im MainWindow aktualisieren
+                        MainWindow mainWindow = Application.Current.MainWindow as MainWindow;
+                        if (mainWindow != null)
+                        {
+                            mainWindow.RefreshHeaderProfilePicture();
+                        }
+
                         SnackbarProfilPage.MessageQueue.Enqueue("Profilbild erfolgreich aktualisiert!");
                     }
                     finally
@@ -306,6 +316,13 @@ namespace MyFinance.Pages
                     await _profilePicturesRepo.DeleteProfilePicture(UserSession.UserId);
                     ProfileImage.Source = null;
 
+                    // Header-Profilbild im MainWindow aktualisieren
+                    MainWindow mainWindow = Application.Current.MainWindow as MainWindow;
+                    if (mainWindow != null)
+                    {
+                        mainWindow.RefreshHeaderProfilePicture();
+                    }
+
                     SnackbarProfilPage.MessageQueue.Enqueue("Profilbild erfolgreich gelöscht.");
                 }
                 catch (Exception ex)
@@ -314,15 +331,16 @@ namespace MyFinance.Pages
                 }
             }
         }
-        private void DeleteAccount_Click(object sender, RoutedEventArgs e) 
-        { 
+
+        private void DeleteAccount_Click(object sender, RoutedEventArgs e)
+        {
             MessageBoxResult result = MessageBox.Show(
                 "Möchten Sie Ihr Konto wirklich löschen? Dieser Vorgang ist unwiderruflich.",
                 "Konto löschen",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning);
 
-            if(result == MessageBoxResult.Yes)
+            if (result == MessageBoxResult.Yes)
             {
                 _userRepo.DeleteUser(UserSession.UserId);
 
@@ -335,6 +353,53 @@ namespace MyFinance.Pages
                 loginScreen.Show();
             }
         }
+
         private void SavePersonalData_Click(object sender, RoutedEventArgs e) { }
+
+        /// <summary>
+        /// Schließt das Dropdown, wenn außerhalb geklickt wird
+        /// </summary>
+        private void Page_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            // Prüfen ob das Dropdown sichtbar ist
+            if (ProfileImageDropdown.Visibility != Visibility.Visible)
+                return;
+
+            // Hole die Position des Klicks
+            Point clickPosition = e.GetPosition(this);
+
+            // Hole die Bounds des Dropdown-Menüs
+            Point dropdownPosition = ProfileImageDropdown.TransformToAncestor(this).Transform(new Point(0, 0));
+            Rect dropdownBounds = new Rect(
+                dropdownPosition.X,
+                dropdownPosition.Y,
+                ProfileImageDropdown.ActualWidth,
+                ProfileImageDropdown.ActualHeight
+            );
+
+            // Hole die Bounds des Profilbild-Bereichs (HoverOverlay)
+            Point imagePosition = HoverOverlay.TransformToAncestor(this).Transform(new Point(0, 0));
+            Rect imageBounds = new Rect(
+                imagePosition.X,
+                imagePosition.Y,
+                HoverOverlay.ActualWidth,
+                HoverOverlay.ActualHeight
+            );
+
+            // Wenn außerhalb von beiden geklickt wurde, schließe das Dropdown
+            if (!dropdownBounds.Contains(clickPosition) && !imageBounds.Contains(clickPosition))
+            {
+                ProfileImageDropdown.Visibility = Visibility.Collapsed;
+
+                // Fade-Out Animation für die Overlay-Elemente
+                DoubleAnimation fadeOut = new DoubleAnimation();
+                fadeOut.From = 1;
+                fadeOut.To = 0;
+                fadeOut.Duration = TimeSpan.FromMilliseconds(200);
+
+                DarkOverlay.BeginAnimation(UIElement.OpacityProperty, fadeOut);
+                CameraIcon.BeginAnimation(UIElement.OpacityProperty, fadeOut);
+            }
+        }
     }
 }
