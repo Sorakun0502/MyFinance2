@@ -8,11 +8,11 @@ namespace MyFinance.Models
 {
     public class BuchungSparziel
     {
-        public long B_ID { get; set; } // Eindeutige Buchungs-ID
-        public DateTime Datum {  get; set; } // Datum der Buchung
-        public string Sparziel {  get; set; } // Name des zugehörigen Sparziels
-        public decimal Betrag { get; set; } // Betrag der Buchung
-        public string Typ { get; set; } // Einzahlen oder Auszahlen
-        public string Notiz {  get; set; } // Optionaler Kommentar
+        public long B_ID { get; set; } 
+        public DateTime Datum {  get; set; } 
+        public string Sparziel {  get; set; } 
+        public decimal Betrag { get; set; } 
+        public string Typ { get; set; } 
+        public string Notiz {  get; set; } 
     }
 }

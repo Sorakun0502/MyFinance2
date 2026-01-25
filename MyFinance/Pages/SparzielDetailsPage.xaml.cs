@@ -77,13 +77,11 @@ namespace MyFinance.Pages
         {
             try
             {
-                // Basis-Informationen
                 BezeichnungText.Text = _sparziel.Bezeichnung;
                 FortschrittText.Text = _sparziel.FortschrittText;
                 FortschrittBar.Value = _sparziel.Prozent;
                 AktuellerStandText.Text = $"{_sparziel.Aktuell:F2} €";
 
-                // Erstellungsdatum laden
                 DateTime? erstellungsdatum = _sparzielRepository.GetErstellungsdatum(_sparziel.SZ_ID);
                 if (erstellungsdatum.HasValue)
                 {
@@ -94,7 +92,6 @@ namespace MyFinance.Pages
                     ErstellungsdatumText.Text = "Unbekannt";
                 }
 
-                // Letzte Einzahlung laden
                 DateTime? letzteEinzahlung = _sparzielRepository.GetLetzteEinzahlung(_sparziel.SZ_ID);
                 if (letzteEinzahlung.HasValue)
                 {
@@ -105,7 +102,6 @@ namespace MyFinance.Pages
                     LetzteEinzahlungText.Text = "Keine Einzahlung";
                 }
 
-                // Transaktionen laden
                 List<BuchungSparziel> transaktionen = _buchungRepository.GetBuchungenBySparziel(_sparziel.SZ_ID);
                 TransaktionenGrid.ItemsSource = transaktionen;
             }
@@ -152,7 +148,7 @@ namespace MyFinance.Pages
                     {
                         SnackbarSparzielDetails.MessageQueue.Enqueue("Sparziel erfolgreich gelöscht.");
 
-                        // Zurück zur SparPlaner-Seite
+                        
                         if (NavigationService != null && NavigationService.CanGoBack)
                         {
                             NavigationService.GoBack();

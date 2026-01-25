@@ -75,11 +75,9 @@ namespace MyFinance.Pages
         {
             try
             {
-                // 1. Werte auslesen
                 string name = NameTextBox.Text;
                 string betragText = BetragTextBox.Text;
 
-                // 2. Validierung
                 if (name == "Bezeichnung eingeben" || string.IsNullOrWhiteSpace(name))
                 {
                     SnackbarNeuesSparziel.MessageQueue.Enqueue("Bitte eine gültige Bezeichnung eingeben.");
@@ -92,7 +90,6 @@ namespace MyFinance.Pages
                     return;
                 }
 
-                // 3. Umwandeln von Text in Zahl
                 if (!decimal.TryParse(betragText, out decimal betrag))
                 {
                     SnackbarNeuesSparziel.MessageQueue.Enqueue("Bitte einen gültigen Betrag eingeben.");
@@ -105,14 +102,12 @@ namespace MyFinance.Pages
                     return;
                 }
 
-                // 4. Sparziel in der Datenbank erstellen
                 long neueId = _repository.AddSparziel(UserSession.UserId, name, betrag);
 
                 if (neueId > 0)
                 {
                     SnackbarNeuesSparziel.MessageQueue.Enqueue("Sparziel erfolgreich erstellt!");
 
-                    // 5. Zurück zur SparPlaner-Seite
                     if (NavigationService != null && NavigationService.CanGoBack)
                     {
                         NavigationService.GoBack();

@@ -39,7 +39,6 @@ namespace MyFinance.Pages
             LoadLoginHistory();
             LoadProfileData();
 
-            // Event-Handler für Klicks auf die gesamte Page
             this.PreviewMouseDown += Page_PreviewMouseDown;
         }
 
@@ -47,7 +46,6 @@ namespace MyFinance.Pages
         {
             try
             {
-                // Sicherstellen, dass die Seite unsichtbar startet
                 this.Opacity = 0;
 
                 string profilePictureUrl = await _profilePicturesRepo.GetProfilePictureUrl(UserSession.UserId);
@@ -82,13 +80,11 @@ namespace MyFinance.Pages
                     ProfileImage.Source = bitmap;
                 }
 
-                // Restliche Daten laden
                 RegistrationDateText.Text = UserSession.RegisteredSince.ToString("d");
                 RegistrationTimeText.Text = UserSession.RegisteredSince.ToString("t");
                 LastLoginText.Text = UserSession.LoginTime.ToString("g");
                 UsernameTextbox.Text = UserSession.UserName;
 
-                // Alles geladen? Dann weich einblenden
                 StartPageFadeIn();
             }
             catch (Exception ex)
@@ -277,7 +273,6 @@ namespace MyFinance.Pages
 
                         ProfileImage.Source = bitmap;
 
-                        // Header-Profilbild im MainWindow aktualisieren
                         MainWindow mainWindow = Application.Current.MainWindow as MainWindow;
                         if (mainWindow != null)
                         {
@@ -316,7 +311,6 @@ namespace MyFinance.Pages
                     await _profilePicturesRepo.DeleteProfilePicture(UserSession.UserId);
                     ProfileImage.Source = null;
 
-                    // Header-Profilbild im MainWindow aktualisieren
                     MainWindow mainWindow = Application.Current.MainWindow as MainWindow;
                     if (mainWindow != null)
                     {
@@ -361,14 +355,11 @@ namespace MyFinance.Pages
         /// </summary>
         private void Page_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
-            // Prüfen ob das Dropdown sichtbar ist
             if (ProfileImageDropdown.Visibility != Visibility.Visible)
                 return;
 
-            // Hole die Position des Klicks
             Point clickPosition = e.GetPosition(this);
 
-            // Hole die Bounds des Dropdown-Menüs
             Point dropdownPosition = ProfileImageDropdown.TransformToAncestor(this).Transform(new Point(0, 0));
             Rect dropdownBounds = new Rect(
                 dropdownPosition.X,
@@ -377,7 +368,6 @@ namespace MyFinance.Pages
                 ProfileImageDropdown.ActualHeight
             );
 
-            // Hole die Bounds des Profilbild-Bereichs (HoverOverlay)
             Point imagePosition = HoverOverlay.TransformToAncestor(this).Transform(new Point(0, 0));
             Rect imageBounds = new Rect(
                 imagePosition.X,
@@ -386,12 +376,10 @@ namespace MyFinance.Pages
                 HoverOverlay.ActualHeight
             );
 
-            // Wenn außerhalb von beiden geklickt wurde, schließe das Dropdown
             if (!dropdownBounds.Contains(clickPosition) && !imageBounds.Contains(clickPosition))
             {
                 ProfileImageDropdown.Visibility = Visibility.Collapsed;
 
-                // Fade-Out Animation für die Overlay-Elemente
                 DoubleAnimation fadeOut = new DoubleAnimation();
                 fadeOut.From = 1;
                 fadeOut.To = 0;

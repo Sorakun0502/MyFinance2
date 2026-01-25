@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
-// Aliase gegen Namenskonflikte
+
 using SupabaseClient = Supabase.Client;
 using StorageFile = Supabase.Storage.FileObject;
 
@@ -18,7 +18,7 @@ namespace MyFinance.Repositories
         {
             try
             {
-                // Datei prüfen
+               
                 if (!File.Exists(filePath))
                     throw new FileNotFoundException("Die angegebene Datei wurde nicht gefunden.", filePath);
 
@@ -32,16 +32,16 @@ namespace MyFinance.Repositories
                 if (fileInfo.Length > 5 * 1024 * 1024)
                     throw new InvalidOperationException("Die Datei darf maximal 5MB groß sein.");
 
-                // Supabase Client holen
+                
                 SupabaseClient client = await SupaBaseHelper.GetClient();
 
                 string fileName = $"avatar{extension}";
                 string storagePath = $"{userId}/{fileName}";
 
-                // Alte Bilder löschen (optional, da wir überschreiben)
+                
                 await DeleteOldProfilePicture(userId);
 
-                // Datei hochladen
+                
                 byte[] fileBytes = File.ReadAllBytes(filePath);
 
                 await client.Storage
@@ -52,10 +52,10 @@ namespace MyFinance.Repositories
                         Upsert = true
                     });
 
-                // Speichere nur den Pfad, nicht die URL
+                
                 await SaveProfilePicturePath(userId, storagePath);
 
-                // Gebe eine signierte URL zurück
+                
                 return await GetSignedUrl(storagePath);
             }
             catch (Exception ex)
@@ -70,12 +70,12 @@ namespace MyFinance.Repositories
             {
                 SupabaseClient client = await SupaBaseHelper.GetClient();
 
-                // Liste alle Dateien im Benutzerordner
+                
                 IReadOnlyList<StorageFile> files = await client.Storage
                     .From(BUCKET_NAME)
                     .List($"{userId}");
 
-                // Lösche jede Datei
+                
                 foreach (StorageFile file in files)
                 {
                     try
@@ -104,7 +104,7 @@ namespace MyFinance.Repositories
                 {
                     await conn.OpenAsync();
 
-                    // Überprüfe, ob die Spalte existiert, wenn nicht, füge sie hinzu
+                    
                     string checkColumnQuery = @"
                         SELECT EXISTS (
                             SELECT FROM information_schema.columns 
@@ -129,7 +129,7 @@ namespace MyFinance.Repositories
                         }
                     }
 
-                    // Jetzt den Pfad speichern
+                    
                     string query = @"
                         UPDATE usertable
                         SET profile_picture_path = @path
@@ -150,9 +150,7 @@ namespace MyFinance.Repositories
             }
         }
 
-        /// <summary>
-        /// Holt den Profilbild-Pfad aus der Datenbank und erstellt eine signierte URL
-        /// </summary>
+        
         public async Task<string> GetProfilePictureUrl(int userId)
         {
             try
@@ -161,7 +159,7 @@ namespace MyFinance.Repositories
                 {
                     await conn.OpenAsync();
 
-                    // Überprüfe erst, ob die Spalte existiert
+                    
                     string checkColumnQuery = @"
                         SELECT EXISTS (
                             SELECT FROM information_schema.columns 
@@ -179,7 +177,7 @@ namespace MyFinance.Repositories
                         }
                     }
 
-                    // Hole den Pfad
+                    
                     string query = @"
                         SELECT profile_picture_path
                         FROM usertable
@@ -194,7 +192,7 @@ namespace MyFinance.Repositories
                         if (result != null && result != DBNull.Value)
                         {
                             string path = result.ToString();
-                            // Erstelle eine signierte URL mit 1 Stunde Gültigkeit
+                            
                             return await GetSignedUrl(path);
                         }
 
@@ -208,17 +206,14 @@ namespace MyFinance.Repositories
             }
         }
 
-        /// <summary>
-        /// Erstellt eine signierte URL für den privaten Bucket
-        /// Gültig für 1 Stunde (3600 Sekunden)
-        /// </summary>
+        
         private async Task<string> GetSignedUrl(string path)
         {
             try
             {
                 SupabaseClient client = await SupaBaseHelper.GetClient();
 
-                // Erstelle eine signierte URL mit 1 Stunde Gültigkeit
+                
                 string signedUrl = await client.Storage
                     .From(BUCKET_NAME)
                     .CreateSignedUrl(path, 3600); // 3600 Sekunden = 1 Stunde
@@ -231,10 +226,7 @@ namespace MyFinance.Repositories
             }
         }
 
-        ///<summary>
-        ///Löscht das Profilbild eines Benutzers komplett
-        ///</summary>
-        ///
+        
         public async Task DeleteProfilePicture(int userId)
         {
             try

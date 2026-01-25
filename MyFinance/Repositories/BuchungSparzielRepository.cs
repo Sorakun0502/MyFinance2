@@ -10,13 +10,6 @@ namespace MyFinance.Repositories
     /// </summary>
     public class BuchungSparzielRepository
     {
-        /// <summary>
-        /// Erstellt eine neue Buchung für ein Sparziel
-        /// </summary>
-        /// <param name="sparzielId">Die ID des Sparziels</param>
-        /// <param name="betrag">Der Betrag (positiv für Einzahlung, negativ für Auszahlung)</param>
-        /// <param name="notiz">Optional: Notiz zur Buchung</param>
-        /// <returns>Die ID der neu erstellten Buchung</returns>
         public long AddBuchung(long sparzielId, decimal betrag, string notiz = "")
         {
             if (betrag == 0)
@@ -28,7 +21,6 @@ namespace MyFinance.Repositories
                 {
                     conn.Open();
 
-                    // Erst die user_id vom Sparziel holen
                     string getUserQuery = @"SELECT user_id FROM sparziele WHERE ""SZ_ID"" = @sz_id";
                     long userId;
 
@@ -43,7 +35,6 @@ namespace MyFinance.Repositories
                         userId = Convert.ToInt64(userResult);
                     }
 
-                    // Sparziel-Bezeichnung holen für bessere Nachvollziehbarkeit
                     string getSparzielQuery = @"SELECT ""Bezeichnung"" FROM sparziele WHERE ""SZ_ID"" = @sz_id";
                     string sparzielName;
 
@@ -78,11 +69,7 @@ namespace MyFinance.Repositories
             }
         }
 
-        /// <summary>
-        /// Holt alle Buchungen eines bestimmten Benutzers
-        /// </summary>
-        /// <param name="userId">Die ID des Benutzers</param>
-        /// <returns>Liste aller Buchungen des Benutzers</returns>
+        
         public List<BuchungSparziel> GetBuchungenByUser(long userId)
         {
             List<BuchungSparziel> buchungen = new List<BuchungSparziel>();
@@ -137,11 +124,6 @@ namespace MyFinance.Repositories
             }
         }
 
-        /// <summary>
-        /// Holt alle Buchungen für ein bestimmtes Sparziel
-        /// </summary>
-        /// <param name="sparzielId">Die ID des Sparziels</param>
-        /// <returns>Liste aller Buchungen des Sparziels</returns>
         public List<BuchungSparziel> GetBuchungenBySparziel(long sparzielId)
         {
             List<BuchungSparziel> buchungen = new List<BuchungSparziel>();
@@ -196,11 +178,6 @@ namespace MyFinance.Repositories
             }
         }
 
-        /// <summary>
-        /// Löscht eine Buchung
-        /// </summary>
-        /// <param name="buchungId">Die ID der zu löschenden Buchung</param>
-        /// <returns>True wenn erfolgreich, sonst False</returns>
         public bool DeleteBuchung(long buchungId)
         {
             try

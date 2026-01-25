@@ -36,11 +36,11 @@ namespace MyFinance
             ContentFrame.Navigate(new MainWindowPage());
         }
 
-        private async void LoadHeaderProfilePicturesSync() // Der Name bleibt gleich, damit du nichts anderes ändern musst
+        private async void LoadHeaderProfilePicturesSync() 
         {
             try
             {
-                // 1. URL holen, ohne den UI-Thread zu blockieren
+                
                 string profilePictureUrl = await _profilePicturesRepo.GetProfilePictureUrl(UserSession.UserId);
 
                 if (!string.IsNullOrEmpty(profilePictureUrl))
@@ -48,12 +48,10 @@ namespace MyFinance
                     BitmapImage bitmap = new BitmapImage();
                     bitmap.BeginInit();
                     bitmap.UriSource = new Uri(profilePictureUrl, UriKind.Absolute);
-                    // OnLoad sorgt dafür, dass das Bild sofort in den Speicher geladen wird
                     bitmap.CacheOption = BitmapCacheOption.OnLoad;
                     bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
                     bitmap.EndInit();
 
-                    // 2. Falls das Bild noch lädt, warten wir asynchron darauf
                     if (bitmap.IsDownloading)
                     {
                         TaskCompletionSource<bool> tcs = new TaskCompletionSource<bool>();
@@ -62,7 +60,6 @@ namespace MyFinance
                         await tcs.Task;
                     }
 
-                    // 3. Erst jetzt, wo das Bild fertig im RAM liegt, zeigen wir es an
                     HeaderProfileImage.Source = bitmap;
                     HeaderProfileImage.Visibility = Visibility.Visible;
                     HeaderDefaultAvatar.Visibility = Visibility.Collapsed;
@@ -78,7 +75,6 @@ namespace MyFinance
             }
         }
 
-        // Hilfsmethode für den Standard-Avatar
         private void SetDefaultAvatar()
         {
             HeaderProfileImage.Visibility = Visibility.Collapsed;

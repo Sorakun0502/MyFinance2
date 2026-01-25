@@ -24,7 +24,6 @@ namespace MyFinance.Pages
             _buchungRepository = new BuchungSparzielRepository();
             _sparzielRepository = new SparzielRepository();
 
-            // Sparziele laden
             LadeSparziele();
 
             this.KeyDown += Page_KeyDown;
@@ -38,9 +37,6 @@ namespace MyFinance.Pages
             }
         }
 
-        /// <summary>
-        /// Lädt alle Sparziele des Benutzers in die ComboBox
-        /// </summary>
         private void LadeSparziele()
         {
             try
@@ -63,7 +59,6 @@ namespace MyFinance.Pages
         {
             try
             {
-                // Validierung
                 if (SparzielComboBox.SelectedItem == null)
                 {
                     SnackbarBuchungSparziel.MessageQueue.Enqueue("Bitte wählen Sie ein Sparziel aus.");
@@ -82,13 +77,10 @@ namespace MyFinance.Pages
                     return;
                 }
 
-                // Sparziel holen
                 Sparziel ausgewähltesSparziel = (Sparziel)SparzielComboBox.SelectedItem;
 
-                // Betrag anpassen je nach Typ
                 bool istEinzahlung = EinzahlungRadio.IsChecked == true;
 
-                // Bei Auszahlung prüfen ob genug Geld vorhanden ist
                 if (!istEinzahlung)
                 {
                     if (betrag > ausgewähltesSparziel.Aktuell)
@@ -99,8 +91,7 @@ namespace MyFinance.Pages
                         return;
                     }
 
-                    // Zusätzliche Warnung bei großer Auszahlung
-                    if (betrag >= ausgewähltesSparziel.Aktuell * 0.8m) // Mehr als 80% des Guthabens
+                    if (betrag >= ausgewähltesSparziel.Aktuell * 0.8m) 
                     {
                         var result = MessageBox.Show(
                             $"Sie möchten {betrag:F2} € von Ihrem Sparziel '{ausgewähltesSparziel.Bezeichnung}' auszahlen.\n" +
@@ -117,10 +108,8 @@ namespace MyFinance.Pages
 
                 decimal finalerBetrag = istEinzahlung ? betrag : -betrag;
 
-                // Notiz holen
                 string notiz = NotizTextBox.Text;
 
-                // Buchung erstellen
                 long buchungId = _buchungRepository.AddBuchung(
                     ausgewähltesSparziel.SZ_ID,
                     finalerBetrag,
@@ -130,7 +119,6 @@ namespace MyFinance.Pages
                 {
                     SnackbarBuchungSparziel.MessageQueue.Enqueue("Buchung erfolgreich erstellt!");
 
-                    // Zurück zur vorherigen Seite
                     if (NavigationService != null && NavigationService.CanGoBack)
                     {
                         NavigationService.GoBack();

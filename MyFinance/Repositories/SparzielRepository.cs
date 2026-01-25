@@ -11,23 +11,13 @@ using System.Threading.Tasks;
 
 namespace MyFinance.Repositories
 {
-    /// <summary>
-    /// Repository für die Verwaltung von Sparzielen in der Datenbank.
-    /// Enthält alle Datenbankoperationen für Sparziele.
-    /// </summary>
+    
     public class SparzielRepository
     {
-        /// <summary>
-        /// Erstellt ein neues Sparziel für den angegebenen Benutzer.
-        /// </summary>
-        /// <param name="userId">Die Id des Benutzers, dem das Sparziel gehört</param>
-        /// <param name="bezeichnung">Der Name/Bezeichnung des Sparziels</param>
-        /// <param name="zielbetrag">Der Zielbetrag, der erreicht werden soll</param>
-        /// <returns>Die ID des neu erstellten Sparziels, oder -1 bei Fehler</returns>
-        /// <exception cref="ArgumentException">Wird geworfen wenn Bezeichnung leer ist oder Betrag <= 0</exception>
+        
         public long AddSparziel(long userid, string bezeichnung, decimal zielbetrag)
         {
-            // 1. Validierung: Prüfe ob die eingegebenen Werte gültig sind
+            
             if (string.IsNullOrWhiteSpace(bezeichnung))
                 throw new ArgumentException("Die Bezeichnung des Sparziels darf nicht leer sein.");
 
@@ -36,27 +26,26 @@ namespace MyFinance.Repositories
 
             try
             {
-                // 2. Datenbankverbindung: Holt eine Verbindung zur Datenbank
+                
                 using (NpgsqlConnection conn = DatabaseHelper.GetConnection())
                 {
                     conn.Open();
 
-                    // 3. SQL-Query: Definiert die SQL Anweisung
-                    // RETURNING SZ_ID gibt uns die ID des neu eingefügten Datensatzes zurück.
+                    
                     string query = @"INSERT INTO sparziele (""Bezeichnung"", ""Betrag"", user_id, erstellt_am)
                                    VALUES (@bezeichnung, @betrag, @user_id, @erstellt_am)
                                    RETURNING ""SZ_ID""";
 
-                    // 4. Command: Erstellt das SQL-Command Objekt
+                    
                     using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                     {
-                        // 5. PARAMETER: Fügt die Parameter hinzu (schützt vor SQL_Injection)
+                        
                         cmd.Parameters.AddWithValue("@bezeichnung", bezeichnung);
                         cmd.Parameters.AddWithValue("@betrag", zielbetrag);
                         cmd.Parameters.AddWithValue("@user_id", userid);
                         cmd.Parameters.AddWithValue("@erstellt_am", DateTime.UtcNow);
 
-                        // 6. Ausführung: Führt die Query aus und holt die neue ID
+                        
                         object result = cmd.ExecuteScalar();
                         return Convert.ToInt64(result);
                     }
@@ -68,12 +57,7 @@ namespace MyFinance.Repositories
             }
         }
 
-        /// <summary>
-        /// Ruft alle Sparziele eines bestimmten Benutzers ab.
-        /// Wichtig: der "aktuell" Wert wird aus den Buchungen berechnet.
-        /// </summary>
-        /// <param name="userId">Die ID des Benutzers</param>
-        /// <returns>Liste aller Sparziele des Benutzers mit berechnetem aktuellen Betrag</returns>
+        
         public List<Sparziel> GetSparzielByUser(long userid)
         {
             List<Sparziel> sparziele = new List<Sparziel>();
@@ -84,8 +68,7 @@ namespace MyFinance.Repositories
                 {
                     conn.Open();
 
-                    // Dieses Query berechnet den aktuellen Betrag aus den Buchungen
-                    // COALESCE gibt 0 zurück wenn keine Buchungen vorhanden sind
+                    
                     string query = @"
                         SELECT
                             s.""SZ_ID"",
@@ -103,13 +86,13 @@ namespace MyFinance.Repositories
                     {
                         cmd.Parameters.AddWithValue("@user_id", userid);
 
-                        // DataReader: Liest die Ergebnisse Zeile für Zeile
+                        
                         using (NpgsqlDataReader reader = cmd.ExecuteReader())
                         {
-                            // Solange es noch Zeilen gibt
+                            
                             while (reader.Read())
                             {
-                                // Erstellt ein neues Sparziel-Objekt und füllt es mit Daten
+                                
                                 Sparziel sparziel = new Sparziel
                                 {
                                     SZ_ID = reader.GetInt64(reader.GetOrdinal("SZ_ID")),
@@ -132,13 +115,7 @@ namespace MyFinance.Repositories
             }
         }
 
-        /// <summary>
-        /// Aktualisiert die Bezeichnung und den Zielbetrag eines Sparziels.
-        /// </summary>
-        /// <param name="sparzielId">Die ID des zu aktualisierenden Sparziels</param>
-        /// <param name="neueBezeichnung">Die neue Bezeichnung</param>
-        /// <param name="neuerZielbetrag">Der neue Zielbetrag</param>
-        /// <returns>True wenn erfolgreich sonst False</returns>
+        
         public bool UpdateSparziel(long sparzielId, string neueBezeichnung, decimal neuerZielbetrag)
         {
             // Validierung
@@ -175,11 +152,7 @@ namespace MyFinance.Repositories
             }
         }
 
-        /// <summary>
-        /// Löscht ein Sparziel aus der Datenbank
-        /// </summary>
-        /// <param name="sparzielId">Die ID des zu löschenden Sparziels</param>
-        /// <returns>True wenn erfolgreich gelöscht, sonst False</returns>
+        
         public bool DeleteSparziel(long sparzielId)
         {
             try
@@ -204,11 +177,7 @@ namespace MyFinance.Repositories
             }
         }
 
-        /// <summary>
-        /// Ruft das Erstellungsdatum eines Sparziels ab
-        /// </summary>
-        /// <param name="sparzielId">Die ID des Sparziels</param>
-        /// <returns>Das Erstellungsdatum oder null falls nicht gefunden</returns>
+        
         public DateTime? GetErstellungsdatum(long sparzielId)
         {
             try
@@ -240,11 +209,7 @@ namespace MyFinance.Repositories
             }
         }
 
-        /// <summary>
-        /// Ruft das Datum der letzten Einzahlung für ein Sparziel ab
-        /// </summary>
-        /// <param name="sparzielId">Die ID des Sparziels</param>
-        /// <returns>Das Datum der letzten Einzahlung oder null falls keine Einzahlung vorhanden</returns>
+        
         public DateTime? GetLetzteEinzahlung(long sparzielId)
         {
             try
@@ -253,7 +218,7 @@ namespace MyFinance.Repositories
                 {
                     conn.Open();
 
-                    // Suche nach der letzten Buchung mit positivem Betrag (Einzahlung)
+                    
                     string query = @"SELECT MAX(datum) 
                                    FROM buchung 
                                    WHERE sz_id = @sz_id AND betrag > 0";

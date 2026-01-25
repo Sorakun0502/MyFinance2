@@ -10,34 +10,18 @@
       Title="SparPlaner">
 
     <Grid Margin="20">
-        <!-- 4 Zeilen: Zurück / Überschriften / Rahmen / Buttons -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <!-- Zurück -->
             <RowDefinition Height="Auto"/>
-            <!-- Überschriften -->
             <RowDefinition Height="*"/>
-            <!-- Rahmen -->
-            <RowDefinition Height="Auto"/>
-            <!-- Buttons -->
         </Grid.RowDefinitions>
-        <!-- 2 Spalten -->
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="2*"/>
             <ColumnDefinition Width="3*"/>
         </Grid.ColumnDefinitions>
-        <!-- ========================= -->
-        <!-- ZEILE 0: ZURÜCK BUTTON -->
-        <!-- ========================= -->
         <Button Grid.Row="0" Grid.Column="0" Content="Zurück" Background="Transparent" Foreground="White" Padding="10,5" HorizontalAlignment="Left" Margin="0,0,0,10" Click="Zurueck_Click"/>
-        <!-- ========================= -->
-        <!-- ZEILE 1: ÜBERSCHRIFTEN -->
-        <!-- ========================= -->
         <TextBlock Grid.Row="1" Grid.Column="0" Text="Meine Sparziele" FontSize="26" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
         <TextBlock Grid.Row="1" Grid.Column="1" Text="Buchungsübersicht" FontSize="26" FontWeight="Bold" Foreground="White" Margin="20,0,0,10"/>
-        <!-- ========================= -->
-        <!-- ZEILE 2: RAHMEN LINKS -->
-        <!-- ========================= -->
         <Border Grid.Row="2" Grid.Column="0" BorderBrush="Black" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,20,0">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <ItemsControl x:Name="SparzieleItems">
@@ -73,9 +57,7 @@
                 </ItemsControl>
             </ScrollViewer>
         </Border>
-        <!-- ========================= -->
-        <!-- ZEILE 2: RAHMEN RECHTS -->
-        <!-- ========================= -->
+
         <Border Grid.Row="2" Grid.Column="1" BorderBrush="Black" BorderThickness="1" CornerRadius="8" Padding="10">
             <DataGrid x:Name="BuchungenGrid" 
                       AutoGenerateColumns="False" 
@@ -138,15 +120,11 @@
                 </DataGrid.Columns>
             </DataGrid>
         </Border>
-        <!-- ========================= -->
-        <!-- ZEILE 3: BUTTONS LINKS -->
-        <!-- ========================= -->
+
         <StackPanel Grid.Row="3" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,20,0">
             <Button x:Name="NeuesSparzielButton" Content="Neues Sparziel" Background="Transparent" Foreground="White" Padding="12,6" Click="NeuesSparzielButton_Click"/>
         </StackPanel>
-        <!-- ========================= -->
-        <!-- ZEILE 3: BUTTONS RECHTS -->
-        <!-- ========================= -->
+
         <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
             <Button x:Name="EinzahlenButton" Content="Buchen" Background="Transparent" Foreground="White" Padding="12,6" Margin="0,0,10,0" Click="EinzahlenButton_Click"/>
         </StackPanel>

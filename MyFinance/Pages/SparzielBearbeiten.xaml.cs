@@ -23,7 +23,6 @@ namespace MyFinance.Pages
             _repository = new SparzielRepository();
             _zuBearbeitendesSparziel = sparziel;
 
-            // Felder mit aktuellen Werten füllen
             BezeichnungTextBox.Text = sparziel.Bezeichnung;
             ZielbetragTextBox.Text = sparziel.Betrag.ToString("F2");
             AktuellerStandText.Text = $"Aktueller Stand: {sparziel.Aktuell:F2} €";
@@ -43,7 +42,6 @@ namespace MyFinance.Pages
         {
             try
             {
-                // Validierung
                 string neueBezeichnung = BezeichnungTextBox.Text.Trim();
                 if (string.IsNullOrWhiteSpace(neueBezeichnung))
                 {
@@ -57,7 +55,6 @@ namespace MyFinance.Pages
                     return;
                 }
 
-                // Warnung wenn neuer Zielbetrag kleiner als aktueller Stand
                 if (neuerZielbetrag < _zuBearbeitendesSparziel.Aktuell)
                 {
                     var result = MessageBox.Show(
@@ -71,7 +68,6 @@ namespace MyFinance.Pages
                         return;
                 }
 
-                // Sparziel aktualisieren
                 bool erfolg = _repository.UpdateSparziel(
                     _zuBearbeitendesSparziel.SZ_ID,
                     neueBezeichnung,
@@ -81,7 +77,6 @@ namespace MyFinance.Pages
                 {
                     SnackbarSparzielBearbeiten.MessageQueue.Enqueue("Sparziel erfolgreich aktualisiert!");
 
-                    // Zurück zur vorherigen Seite
                     if (NavigationService != null && NavigationService.CanGoBack)
                     {
                         NavigationService.GoBack();
