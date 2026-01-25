@@ -32,24 +32,41 @@
                 </Grid.ColumnDefinitions>
                 <!-- User Icon & Title -->
                 <StackPanel Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center" Margin="20,0">
-                    <Border Background="#B0B0B0"
-                        Width="50"
-                        Height="50"
-                        CornerRadius="25"
-                        Margin="0,0,15,0"
-                        MouseDown="Avatar_MouseDown" Cursor="Hand">
-                        <materialDesign:PackIcon Kind="Account"
-                                           Width="30"
-                                           Height="30"
-                                           Foreground="White"
-                                           VerticalAlignment="Center"
-                                           HorizontalAlignment="Center" />
+                    <!-- Profilbild statt statischer Avatar -->
+                    <Border Width="50"
+            Height="50"
+            CornerRadius="25"
+            Margin="0,0,15,0"
+            MouseDown="Avatar_MouseDown" 
+            Cursor="Hand"
+            Background="#B0B0B0">
+                        <Border.Clip>
+                            <EllipseGeometry Center="25,25" RadiusX="25" RadiusY="25"/>
+                        </Border.Clip>
+
+                        <!-- Profilbild (wenn vorhanden) -->
+                        <Grid>
+                            <Image x:Name="HeaderProfileImage" 
+                   Stretch="UniformToFill"
+                   Visibility="Collapsed"/>
+
+                            <!-- Default Avatar Icon (wenn kein Bild) -->
+                            <materialDesign:PackIcon Kind="Account"
+                                   Width="30"
+                                   Height="30"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"
+                                   x:Name="HeaderDefaultAvatar"/>
+                        </Grid>
                     </Border>
+
                     <TextBlock Text="MyFinance"
-                          FontSize="32"
-                          FontWeight="Bold"
-                          Foreground="White"
-                          VerticalAlignment="Center" MouseLeftButtonDown="MyFinanceSign_LeftMouseButtonDown"/>
+              FontSize="32"
+              FontWeight="Bold"
+              Foreground="White"
+              VerticalAlignment="Center" 
+              MouseLeftButtonDown="MyFinanceSign_LeftMouseButtonDown"/>
                 </StackPanel>
                 <!-- User Menu Button -->
                 <materialDesign:PopupBox Grid.Column="2"

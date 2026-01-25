@@ -1,6 +1,4 @@
-﻿// ProfilePage.xaml.cs - Pfad: MyFinance/Pages/ProfilePage.xaml.cs
-
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using MyFinance.Models;
 using MyFinance.Repositories;
 using System;
@@ -22,6 +20,7 @@ namespace MyFinance.Pages
     {
         private readonly UserRepository _userRepo;
         private readonly ProfilePicturesRepository _profilePicturesRepo;
+        private TaskCompletionSource<bool> _imageDownloadTcs;
 
         public ObservableCollection<LoginHistoryItem> LoginHistory { get; set; }
 
@@ -44,47 +43,81 @@ namespace MyFinance.Pages
         {
             try
             {
+                // Sicherstellen, dass die Seite unsichtbar startet
+                this.Opacity = 0;
+
                 string profilePictureUrl = await _profilePicturesRepo.GetProfilePictureUrl(UserSession.UserId);
 
                 if (!string.IsNullOrEmpty(profilePictureUrl))
                 {
-                    try
-                    {
-                        BitmapImage bitmap = new BitmapImage();
-                        bitmap.BeginInit();
-                        bitmap.UriSource = new Uri(profilePictureUrl, UriKind.Absolute);
-                        bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                        bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
-                        bitmap.EndInit();
+                    BitmapImage bitmap = new BitmapImage();
+                    bitmap.BeginInit();
+                    bitmap.UriSource = new Uri(profilePictureUrl, UriKind.Absolute);
+                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                    bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
+                    bitmap.EndInit();
 
-                        bitmap.DownloadCompleted += (s, e) =>
-                        {
-                            ProfileImage.Source = bitmap;
-                        };
-
-                        bitmap.DownloadFailed += (s, e) =>
-                        {
-                            MessageBox.Show($"Fehler beim Laden des Profilbilds: {e.ErrorException?.Message}",
-                                "Warnung", MessageBoxButton.OK, MessageBoxImage.Warning);
-                        };
-                    }
-                    catch (Exception ex)
+                    if (bitmap.IsDownloading)
                     {
-                        MessageBox.Show($"Fehler beim Setzen des Profilbilds: {ex.Message}",
-                            "Warnung", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        _imageDownloadTcs = new TaskCompletionSource<bool>();
+
+                        bitmap.DownloadCompleted += OnBitmapDownloadCompleted;
+                        bitmap.DownloadFailed += OnBitmapDownloadFailed;
+
+                        await _imageDownloadTcs.Task;
+
+                        bitmap.DownloadCompleted -= OnBitmapDownloadCompleted;
+                        bitmap.DownloadFailed -= OnBitmapDownloadFailed;
                     }
+
+                    if (bitmap.CanFreeze)
+                    {
+                        bitmap.Freeze();
+                    }
+
+                    ProfileImage.Source = bitmap;
                 }
 
+                // Restliche Daten laden
                 RegistrationDateText.Text = UserSession.RegisteredSince.ToString("d");
                 RegistrationTimeText.Text = UserSession.RegisteredSince.ToString("t");
                 LastLoginText.Text = UserSession.LoginTime.ToString("g");
                 UsernameTextbox.Text = UserSession.UserName;
+
+                // Alles geladen? Dann weich einblenden
+                StartPageFadeIn();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Fehler beim Laden des Profils:\n{ex.Message}",
+                this.Opacity = 1;
+                MessageBox.Show("Fehler beim Laden des Profils:\n" + ex.Message,
                     "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void OnBitmapDownloadCompleted(object sender, EventArgs e)
+        {
+            if (_imageDownloadTcs != null)
+            {
+                _imageDownloadTcs.TrySetResult(true);
+            }
+        }
+
+        private void OnBitmapDownloadFailed(object sender, ExceptionEventArgs e)
+        {
+            if (_imageDownloadTcs != null)
+            {
+                _imageDownloadTcs.TrySetResult(false);
+            }
+        }
+
+        private void StartPageFadeIn()
+        {
+            DoubleAnimation fadeIn = new DoubleAnimation();
+            fadeIn.From = 0;
+            fadeIn.To = 1;
+            fadeIn.Duration = TimeSpan.FromMilliseconds(250);
+            this.BeginAnimation(Page.OpacityProperty, fadeIn);
         }
 
         private void LoadLoginHistory()
@@ -100,17 +133,16 @@ namespace MyFinance.Pages
 
                 foreach (DateTime loginDate in loginDates)
                 {
-                    LoginHistory.Add(new LoginHistoryItem
-                    {
-                        DateTime = loginDate.ToString("g"),
-                        Device = "Windows PC",
-                        Location = "Leipzig, Deutschland"
-                    });
+                    LoginHistoryItem item = new LoginHistoryItem();
+                    item.DateTime = loginDate.ToString("g");
+                    item.Device = "Windows PC";
+                    item.Location = "Leipzig, Deutschland";
+                    LoginHistory.Add(item);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Fehler beim Laden des Anmeldeverlaufs:\n{ex.Message}",
+                MessageBox.Show("Fehler beim Laden des Anmeldeverlaufs:\n" + ex.Message,
                     "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -157,29 +189,17 @@ namespace MyFinance.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Fehler beim Ändern des Passworts:\n{ex.Message}",
+                MessageBox.Show("Fehler beim Ändern des Passworts:\n" + ex.Message,
                     "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
-        private void DeleteAccount_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void SavePersonalData_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void ProfileImageArea_MouseEnter(object sender, MouseEventArgs e)
         {
-            DoubleAnimation fadeIn = new DoubleAnimation
-            {
-                From = 0,
-                To = 1,
-                Duration = TimeSpan.FromMilliseconds(200)
-            };
+            DoubleAnimation fadeIn = new DoubleAnimation();
+            fadeIn.From = 0;
+            fadeIn.To = 1;
+            fadeIn.Duration = TimeSpan.FromMilliseconds(200);
 
             DarkOverlay.BeginAnimation(UIElement.OpacityProperty, fadeIn);
             CameraIcon.BeginAnimation(UIElement.OpacityProperty, fadeIn);
@@ -189,12 +209,10 @@ namespace MyFinance.Pages
         {
             if (ProfileImageDropdown.Visibility != Visibility.Visible)
             {
-                DoubleAnimation fadeOut = new DoubleAnimation
-                {
-                    From = 1,
-                    To = 0,
-                    Duration = TimeSpan.FromMilliseconds(200)
-                };
+                DoubleAnimation fadeOut = new DoubleAnimation();
+                fadeOut.From = 1;
+                fadeOut.To = 0;
+                fadeOut.Duration = TimeSpan.FromMilliseconds(200);
 
                 DarkOverlay.BeginAnimation(UIElement.OpacityProperty, fadeOut);
                 CameraIcon.BeginAnimation(UIElement.OpacityProperty, fadeOut);
@@ -207,12 +225,11 @@ namespace MyFinance.Pages
             {
                 ProfileImageDropdown.Visibility = Visibility.Collapsed;
 
-                DoubleAnimation fadeOut = new DoubleAnimation
-                {
-                    From = 1,
-                    To = 0,
-                    Duration = TimeSpan.FromMilliseconds(200)
-                };
+                DoubleAnimation fadeOut = new DoubleAnimation();
+                fadeOut.From = 1;
+                fadeOut.To = 0;
+                fadeOut.Duration = TimeSpan.FromMilliseconds(200);
+
                 DarkOverlay.BeginAnimation(UIElement.OpacityProperty, fadeOut);
                 CameraIcon.BeginAnimation(UIElement.OpacityProperty, fadeOut);
             }
@@ -228,26 +245,22 @@ namespace MyFinance.Pages
 
             try
             {
-                OpenFileDialog openFileDialog = new OpenFileDialog
-                {
-                    Title = "Profilbild auswählen",
-                    Filter = "Bilddateien (*.jpg;*.jpeg;*.png;*.gif;*.bmp)|*.jpg;*.jpeg;*.png;*.gif;*.bmp",
-                    FilterIndex = 1
-                };
+                OpenFileDialog openFileDialog = new OpenFileDialog();
+                openFileDialog.Title = "Profilbild auswählen";
+                openFileDialog.Filter = "Bilddateien (*.jpg;*.jpeg;*.png;*.gif;*.bmp)|*.jpg;*.jpeg;*.png;*.gif;*.bmp";
+                openFileDialog.FilterIndex = 1;
 
                 if (openFileDialog.ShowDialog() == true)
                 {
                     DarkOverlay.Opacity = 1;
                     CameraIcon.Opacity = 0;
 
-                    TextBlock loadingText = new TextBlock
-                    {
-                        Text = "Wird hochgeladen...",
-                        Foreground = Brushes.White,
-                        FontSize = 12,
-                        HorizontalAlignment = HorizontalAlignment.Center,
-                        VerticalAlignment = VerticalAlignment.Center
-                    };
+                    TextBlock loadingText = new TextBlock();
+                    loadingText.Text = "Wird hochgeladen...";
+                    loadingText.Foreground = Brushes.White;
+                    loadingText.FontSize = 12;
+                    loadingText.HorizontalAlignment = HorizontalAlignment.Center;
+                    loadingText.VerticalAlignment = VerticalAlignment.Center;
 
                     HoverOverlay.Children.Add(loadingText);
 
@@ -279,7 +292,7 @@ namespace MyFinance.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Fehler beim Ändern des Profilbilds:\n{ex.Message}",
+                MessageBox.Show("Fehler beim Ändern des Profilbilds:\n" + ex.Message,
                     "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -288,7 +301,7 @@ namespace MyFinance.Pages
         {
             ProfileImageDropdown.Visibility = Visibility.Collapsed;
 
-            var result = MessageBox.Show(
+            MessageBoxResult result = MessageBox.Show(
                 "Möchten Sie Ihr Profilbild wirklich löschen?",
                 "Profilbild löschen",
                 MessageBoxButton.YesNo,
@@ -306,10 +319,14 @@ namespace MyFinance.Pages
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Fehler beim Löschen des Profilbilds:\n{ex.Message}",
+                    MessageBox.Show("Fehler beim Löschen des Profilbilds:\n" + ex.Message,
                         "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
+
+        // Leere Event-Handler für Vollständigkeit
+        private void DeleteAccount_Click(object sender, RoutedEventArgs e) { }
+        private void SavePersonalData_Click(object sender, RoutedEventArgs e) { }
     }
 }
