@@ -5,9 +5,6 @@ using System.Collections.Generic;
 
 namespace MyFinance.Repositories
 {
-    /// <summary>
-    /// Repository für die Verwaltung von Sparziel-Buchungen in der Datenbank
-    /// </summary>
     public class BuchungSparzielRepository
     {
         public long AddBuchung(long sparzielId, decimal betrag, string notiz = "")
@@ -21,7 +18,7 @@ namespace MyFinance.Repositories
                 {
                     conn.Open();
 
-                    string getUserQuery = @"SELECT user_id FROM sparziele WHERE ""SZ_ID"" = @sz_id";
+                    string getUserQuery = @"SELECT user_id FROM sparziele WHERE sz_id = @sz_id";
                     long userId;
 
                     using (NpgsqlCommand getUserCmd = new NpgsqlCommand(getUserQuery, conn))
@@ -35,7 +32,7 @@ namespace MyFinance.Repositories
                         userId = Convert.ToInt64(userResult);
                     }
 
-                    string getSparzielQuery = @"SELECT ""Bezeichnung"" FROM sparziele WHERE ""SZ_ID"" = @sz_id";
+                    string getSparzielQuery = @"SELECT bezeichnung FROM sparziele WHERE sz_id = @sz_id";
                     string sparzielName;
 
                     using (NpgsqlCommand getSparzielCmd = new NpgsqlCommand(getSparzielQuery, conn))
@@ -44,7 +41,6 @@ namespace MyFinance.Repositories
                         sparzielName = getSparzielCmd.ExecuteScalar()?.ToString() ?? "Sparziel";
                     }
 
-                    // Buchung erstellen
                     string query = @"INSERT INTO buchung (sz_id, betrag, datum, notiz, user_id, sender_reciever)
                                    VALUES (@sz_id, @betrag, @datum, @notiz, @user_id, @sender_reciever)
                                    RETURNING b_id";
@@ -69,7 +65,6 @@ namespace MyFinance.Repositories
             }
         }
 
-        
         public List<BuchungSparziel> GetBuchungenByUser(long userId)
         {
             List<BuchungSparziel> buchungen = new List<BuchungSparziel>();
@@ -84,11 +79,11 @@ namespace MyFinance.Repositories
                         SELECT 
                             b.b_id,
                             b.datum,
-                            s.""Bezeichnung"" as sparziel_name,
+                            s.bezeichnung as sparziel_name,
                             b.betrag,
                             b.notiz
                         FROM buchung b
-                        INNER JOIN sparziele s ON b.sz_id = s.""SZ_ID""
+                        INNER JOIN sparziele s ON b.sz_id = s.sz_id
                         WHERE s.user_id = @user_id AND b.sz_id IS NOT NULL
                         ORDER BY b.datum DESC";
 
@@ -138,11 +133,11 @@ namespace MyFinance.Repositories
                         SELECT 
                             b.b_id,
                             b.datum,
-                            s.""Bezeichnung"" as sparziel_name,
+                            s.bezeichnung as sparziel_name,
                             b.betrag,
                             b.notiz
                         FROM buchung b
-                        INNER JOIN sparziele s ON b.sz_id = s.""SZ_ID""
+                        INNER JOIN sparziele s ON b.sz_id = s.sz_id
                         WHERE b.sz_id = @sz_id
                         ORDER BY b.datum DESC";
 
