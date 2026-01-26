@@ -84,15 +84,17 @@ namespace MyFinance.Repositories
                             .From(BUCKET_NAME)
                             .Remove($"{userId}/{file.Name}");
                     }
-                    catch
+                    catch (Exception ex)
                     {
-                        // Fehler beim Löschen einzelner Dateien ignorieren
+                        System.Diagnostics.Debug.WriteLine(
+                            $"Fehler beim Löschen von {file.Name}: {ex.Message}");
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                // Fehler beim Löschen ignorieren
+                System.Diagnostics.Debug.WriteLine(
+                    $"Fehler beim Löschen alter Profilbilder für User {userId}: {ex.Message}");
             }
         }
 
