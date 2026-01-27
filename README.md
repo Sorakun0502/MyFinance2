@@ -22,7 +22,7 @@ MyFinance wurde im Rahmen unserer Ausbildung entwickelt, um praktische Kenntniss
 - 🔄 **Interne Transfers** - Gelder zwischen Hauptkonto und Sparzielen transferieren
 - 📄 **Monatliche PDF-Reports** - Automatische Generierung von Finanzberichten mit Diagrammen und Transaktionsübersichten
 
-Das Herzstück der Anwendung ist die nahtlose Integration von Hauptkonto und Sparzielen: Bei einer Einzahlung in ein Sparziel wird der Betrag automatisch vom Hauptkonto abgebucht und dem entsprechenden Sparkonto gutgeschrieben, wodurch eine realitätsnahe Finanzverwaltung gewährleistet wird.
+Das Herzstück der Anwendung soll die nahtlose Integration von Hauptkonto und Sparzielen sein: Bei einer Einzahlung in ein Sparziel wird der Betrag automatisch vom Hauptkonto abgebucht und dem entsprechenden Sparkonto gutgeschrieben, wodurch eine realitätsnahe Finanzverwaltung gewährleistet wird. (**Work in Progress**)
 
 > **⚠️ Hinweis:** Dieses Projekt entstand während meiner Lernphase. Es wurde bewusst mit **Code-Behind** entwickelt, da das MVVM-Pattern zum Zeitpunkt der Entwicklung noch nicht im Unterricht behandelt wurde. Als Lernender habe ich mich für eine Architektur entschieden, die ich vollständig verstehe und umsetzen kann, anstatt ein Pattern anzuwenden, mit dem ich noch nicht vertraut bin.
 ---
